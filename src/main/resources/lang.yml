@@ -410,6 +410,11 @@ staffcmds:
     staff: "&5Nearby players (%count%): &e%players%"
     log: "%player% checked for nearby players and found %count%."
 
+  # World command teleports player to the spawn of a world, can use %world% and %player%
+  world:
+    staff: "&5Teleported you to spawn in &e%world%"
+    log: "%player% teleported to spawn of world %world%."
+
 # Extra messages
 msgs:
   playeronly: "&cThis command can only be run by a player."

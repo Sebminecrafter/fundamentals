@@ -1,5 +1,6 @@
-package io.github.sebminecrafter.fundamentals.Commands;
+package io.github.sebminecrafter.fundamentals.Commands.Player;
 
+import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import org.bukkit.command.CommandSender;
 
 import java.util.List;

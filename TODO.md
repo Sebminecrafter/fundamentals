@@ -35,7 +35,6 @@ Each specific category is ordered from easiest to implement to hardest to implem
 
 ### Staff features/commands
 
-- [ ] `/world <world>` to switch worlds
 - [ ] `/vanish` to become invisible to other players
 - [ ] `/staffchat` and `/alert` for staff messaging
 - [ ] `/god [player]` toggles "god mode"
@@ -45,13 +44,14 @@ Each specific category is ordered from easiest to implement to hardest to implem
 
 ### General features
 
-- [ ] Nicknames (`/nick`, `/realname`, etc.)
 - [ ] Commands on first join
 - [ ] Simple custom commands system
 - [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)
+- [ ] Nicknames (`/nick`, `/realname`, etc.)
 - [ ] Proper offline players for invsee/ecsee (hard to implement because of nbt data storage)
 - [ ] Teams (`/faction`(s) or `/group`(s))
 - [ ] Mail commands + system
+- [ ] Plugin unit tests (MockBukkit / JUnit)
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.
 - [ ] Kits? - Feedback wanted
@@ -68,8 +68,7 @@ on GitHub
 
 ### Notices
 
-- Update Checker WIP
-
+- Update Checker untested
 - Full Essentials compatibility is not guaranteed as to not replace default Minecraft commands
 
 ### Future Plans / Roadmap
