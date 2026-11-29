@@ -14,8 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import static io.github.sebminecrafter.fundamentals.Main.lang;
-import static io.github.sebminecrafter.fundamentals.Main.logger;
+import static io.github.sebminecrafter.fundamentals.Main.*;
 
 public class Msg implements FundamentalCommand {
     private final Ignore ignore;
@@ -52,6 +51,10 @@ public class Msg implements FundamentalCommand {
         }
         if (ignore.isIgnoring(receiver.getUniqueId(), player.getUniqueId())) {
             Commands.safeSend(sender, lang.getKey("msgs.ignored"));
+            return true;
+        }
+        if (!playerDataStore.get(receiver.getUniqueId()).getMsgToggle()) {
+            Commands.safeSend(sender, lang.getKey("cmds.msg.toggled", helper.getReplace()));
             return true;
         }
         if (Main.chat.notAllowed(message.toString(), player)) return true;

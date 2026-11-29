@@ -13,6 +13,7 @@ cmds:
     log: "%player% said to %other%: %msg%"
     send: "&5&lYou &9-> &1&l%other%&9: &r%msg%"
     receive: "&1&l%player% &9-> &5&lYou&9: &r%msg%"
+    toggled: "&c&l%player%&c has private messages disabled!"
 
   # Reply (only has error messages, rest is same as msg)
   reply:
@@ -21,6 +22,7 @@ cmds:
   # Tpa/Tpahere/Tpaccept/Tpdeny/Tpacancel
   # Extra placeholders: %other%
   tpa:
+    toggled: "&c&l%other%&c has teleport requests disabled!"
     multiple: "&cYou already have an outgoing tp request! &eCancel it with &l/tpacancel"
     replaced: "&cTp request to &e&l%other%&c was replaced."
     none: "&cYou have no incoming tp requests!"
@@ -204,6 +206,21 @@ cmds:
 
   # HelpOp command, can use %player% and %message%
   helpop: "&5[&dHelpOp&5] &b%player% >> %message%"
+
+  # MsgToggle command, toggles private messages on/off
+  msgtoggle:
+    enable: "&5Private messages are now enabled."
+    disable: "&5Private messages are now disabled."
+
+  # TpAuto command, toggles tp auto on/off
+  tpauto:
+    enable: "&5TpAuto is now on."
+    disable: "&5TpAuto is now off."
+    received: "&5TpAuto accepted tp request!"
+
+  tptoggle:
+    enable: "&5Teleport requests are now enabled."
+    disable: "&5Teleport requests are now disabled."
 
 # Staff commands
 # Placeholders: %player%, and sometimes %victim% (Player might show up as "CONSOLE" in some cases)

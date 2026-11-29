@@ -3,6 +3,7 @@ package io.github.sebminecrafter.fundamentals.Commands.Player;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.IO.*;
+import io.github.sebminecrafter.fundamentals.IO.PlayerData.PlayerData;
 import io.github.sebminecrafter.fundamentals.Main;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -15,9 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import static io.github.sebminecrafter.fundamentals.Main.config;
-import static io.github.sebminecrafter.fundamentals.Main.lang;
-import static io.github.sebminecrafter.fundamentals.Main.logger;
+import static io.github.sebminecrafter.fundamentals.Main.*;
 
 public class Tpa implements FundamentalCommand {
     private final long requestExpiry;
@@ -38,13 +37,14 @@ public class Tpa implements FundamentalCommand {
 
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
+        if (!(sender instanceof Player executor)) {
+            Commands.safeSend(sender, lang.getKey("msgs.playeronly"));
+            return true;
+        }
         switch (label.toLowerCase()) {
             case "tpa" -> {
                 Player player;
-                if (!(sender instanceof Player executor)) {
-                    Commands.safeSend(sender, lang.getKey("msgs.playeronly"));
-                    return true;
-                } else if (args.length != 1) {
+                if (args.length != 1) {
                     return false;
                 } else {
                     player = Bukkit.getPlayerExact(args[0]);
@@ -69,10 +69,7 @@ public class Tpa implements FundamentalCommand {
                     return true;
                 }
                 Player player;
-                if (!(sender instanceof Player executor)) {
-                    Commands.safeSend(sender, lang.getKey("msgs.playeronly"));
-                    return true;
-                } else if (args.length != 1) {
+                if (args.length != 1) {
                     return false;
                 } else {
                     player = Bukkit.getPlayerExact(args[0]);
@@ -92,30 +89,21 @@ public class Tpa implements FundamentalCommand {
                 return true;
             }
             case "tpaccept" -> {
-                if (!(sender instanceof Player executor)) {
-                    Commands.safeSend(sender, lang.getKey("msgs.playeronly"));
-                    return true;
-                } else if (args.length != 0) {
+                if (args.length != 0) {
                     return false;
                 }
                 acceptTpRequest(executor);
                 return true;
             }
             case "tpdeny" -> {
-                if (!(sender instanceof Player executor)) {
-                    Commands.safeSend(sender, lang.getKey("msgs.playeronly"));
-                    return true;
-                } else if (args.length != 0) {
+                if (args.length != 0) {
                     return false;
                 }
                 denyTpRequest(executor);
                 return true;
             }
             case "tpacancel" -> {
-                if (!(sender instanceof Player executor)) {
-                    Commands.safeSend(sender, lang.getKey("msgs.playeronly"));
-                    return true;
-                } else if (args.length != 0) {
+                if (args.length != 0) {
                     return false;
                 }
                 removeTpRequest(executor);
@@ -140,6 +128,11 @@ public class Tpa implements FundamentalCommand {
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", sender.getName());
         helper.add("other", receiver.getName());
+        PlayerData data = playerDataStore.get(receiver.getUniqueId());
+        if (data != null && !data.getTpToggle()) {
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.toggled", helper.getReplace()));
+            return;
+        }
         if (tparequests.containsValue(sender.getUniqueId()) ||
                 tpahererequests.containsValue(sender.getUniqueId())) {
             Commands.safeSend(sender, lang.getKey("cmds.tpa.multiple", helper.getReplace()));
@@ -152,9 +145,13 @@ public class Tpa implements FundamentalCommand {
             FundamentalSounds.tPSFCSimpler(receiver, "sounds.tpa-receive");
             Commands.safeSend(receiver, lang.getKey("cmds.tpa.request.tpa.receive", helper.getReplace()));
 
-            BukkitTask task = Bukkit.getScheduler().runTaskLater(Main.getPlugin(Main.class), () ->
-                    expireTpRequest(receiver.getUniqueId(), sender.getUniqueId()), requestExpiry);
-            tpatasks.put(receiver.getUniqueId(), task);
+            if (data != null && data.getTpAuto()) {
+                acceptTpRequest(receiver);
+            } else {
+                BukkitTask task = Bukkit.getScheduler().runTaskLater(Main.getPlugin(Main.class), () ->
+                        expireTpRequest(receiver.getUniqueId(), sender.getUniqueId()), requestExpiry);
+                tpatasks.put(receiver.getUniqueId(), task);
+            }
         }
     }
 
@@ -162,6 +159,11 @@ public class Tpa implements FundamentalCommand {
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", sender.getName());
         helper.add("other", receiver.getName());
+        PlayerData data = playerDataStore.get(receiver.getUniqueId());
+        if (data != null && !data.getTpToggle()) {
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.toggled", helper.getReplace()));
+            return;
+        }
         if (tparequests.containsValue(sender.getUniqueId()) ||
                 tpahererequests.containsValue(sender.getUniqueId())) {
             Commands.safeSend(sender, lang.getKey("cmds.tpa.multiple", helper.getReplace()));

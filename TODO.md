@@ -23,9 +23,6 @@ Each specific category is ordered from easiest to implement to hardest to implem
 
 ### Player features/commands
 
-- [ ] `/tpauto` to auto-accept tpa requests
-- [ ] `/tptoggle` to enable/disable tp requests (toggle)
-- [ ] `/msgtoggle` to toggle receiving messages
 - [ ] `/trade` to trade between players
 
 ### Privileged Commands
