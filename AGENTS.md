@@ -23,7 +23,7 @@ and is planned to migrate to Paper in the future.
 
 - All AI-generated changes must be reviewed by a human maintainer before being merged.
   Never merge your own work or bypass review.
-- Never push directly to `main`. Work on a branch and open a pull request.
+- Never push directly to `main` - work on a branch and open a pull request or create a `.PATCH`.
 - Do not alter CI workflows, release workflows, or repository settings
   to skip checks or reviews.
 - If you are unsure about something, **stop and ask**. Do not guess and hope the review catches it.
@@ -73,7 +73,7 @@ and is planned to migrate to Paper in the future.
 - Permissions follow the existing scheme (`fundamentals.player.*`, `fundamentals.staff.*`, etc.).
   Always check permissions and sender type (player vs. console).
 - All player-facing text goes in `lang.yml` and is read through the `Lang` class.
-  Do not hardcode messages in Java.
+  Do not hardcode messages in Java (unless they load before `Lang`).
 - Anything an admin may want to change belongs in `config.yml`. When adding or changing keys,
   make sure the config updater handles existing installs and do not silently reset user config.
 - Use the plugin's existing logger/utilities (`Logging`, `Commands.safeSend`, etc.)
@@ -84,8 +84,8 @@ and is planned to migrate to Paper in the future.
   and no unsafe Bukkit API calls from async tasks.
 - Clean up after yourself: cancel tasks, clear per-player maps on quit, and avoid memory leaks.
 - Do not add new dependencies without approval. Keep the shaded jar lean.
-- Never hardcode secrets, tokens, or personal data. Do not add telemetry
-  or network calls beyond what already exists (bStats, update checker).
+- Never hardcode secrets, tokens, or personal data. Do not add telemetry or network
+  calls beyond what already exists (bStats, updates) unless instructed to do so.
 
 ## Docs and tracking
 
