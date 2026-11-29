@@ -4,8 +4,10 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -39,6 +41,7 @@ public class PlayerDataStore implements Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
+    /** Get the given {@link PlayerData} for the {@code UUID} */
     public PlayerData get(UUID player) {
         return cache.computeIfAbsent(player, this::load);
     }
@@ -101,6 +104,13 @@ public class PlayerDataStore implements Listener {
 
     private Path fileFor(UUID player) {
         return folder.resolve(player + ".json");
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        PlayerData data = get(player.getUniqueId());
+        data.update(player);
     }
 
     @EventHandler

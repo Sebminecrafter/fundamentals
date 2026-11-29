@@ -3,7 +3,7 @@ package io.github.sebminecrafter.fundamentals.Commands.Staff;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.IO.PlaceholderHelper;
-import io.github.sebminecrafter.fundamentals.IO.PlayerInfo;
+import io.github.sebminecrafter.fundamentals.IO.PlayerData.PlayerData;
 import io.github.sebminecrafter.fundamentals.IO.Time;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -23,7 +23,7 @@ public class Seen implements FundamentalCommand {
         if (Bukkit.getPlayerExact(args[0]) != null) {
             millis = Instant.now().toEpochMilli();
         } else {
-            Optional<OfflinePlayer> target = PlayerInfo.getOfflinePlayer(args[0]);
+            Optional<OfflinePlayer> target = PlayerData.getOfflinePlayer(args[0]);
             if (target.isPresent()) millis = target.get().getLastPlayed();
         }
 

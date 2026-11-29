@@ -396,10 +396,10 @@ staffcmds:
     &6Worlds:&e %worlds%
     &6Uptime:&e %uptime% seconds
     &6TPS (1m, 5m, 15m):&e %tps1m%, %tps5m%, %tps15m%
-  # Whois command, can use %target% / %ip% / %port% / %pos%
+  # Whois command, can use %target% / %ip% / %pos%
   whois: |
     &5&lInformation on %target%:
-    &6IP address: &e%ip% (port %port%)
+    &6IP address: &e%ip%
     &6Position: &e%pos%
 
   # Remove command removes nearby entities, can use %player% and %entities% for count

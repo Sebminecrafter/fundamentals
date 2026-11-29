@@ -3,7 +3,7 @@ package io.github.sebminecrafter.fundamentals.Commands.Staff;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.IO.PlaceholderHelper;
-import io.github.sebminecrafter.fundamentals.IO.PlayerInfo;
+import io.github.sebminecrafter.fundamentals.IO.PlayerData.PlayerData;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
@@ -23,7 +23,7 @@ public class Tpo implements FundamentalCommand {
         } else if (args.length != 1) {
             return false;
         }
-        Optional<OfflinePlayer> targetOptional = PlayerInfo.getOfflinePlayer(args[0]);
+        Optional<OfflinePlayer> targetOptional = PlayerData.getOfflinePlayer(args[0]);
 
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", executor.getName());

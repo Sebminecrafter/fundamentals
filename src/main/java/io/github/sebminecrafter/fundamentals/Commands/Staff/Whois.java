@@ -3,7 +3,8 @@ package io.github.sebminecrafter.fundamentals.Commands.Staff;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.IO.PlaceholderHelper;
-import io.github.sebminecrafter.fundamentals.IO.PlayerInfo;
+import io.github.sebminecrafter.fundamentals.IO.PlayerData.PlayerData;
+import io.github.sebminecrafter.fundamentals.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
@@ -23,7 +24,7 @@ public class Whois implements FundamentalCommand {
             return true;
         }
 
-        PlayerInfo playerInfo = new PlayerInfo(target);
+        PlayerData playerData = Main.playerData.get(target.getUniqueId());
         PlaceholderHelper helper = new PlaceholderHelper();
 
         Location loc = target.getLocation();
@@ -34,9 +35,8 @@ public class Whois implements FundamentalCommand {
                 loc.getBlockZ() + ", in world: " +
                 target.getWorld().getName();
 
-        helper.add("target", playerInfo.getName());
-        helper.add("ip", playerInfo.getIP());
-        helper.add("port", Integer.toString(playerInfo.getPort()));
+        helper.add("target", playerData.getName());
+        helper.add("ip", playerData.getIP());
         helper.add("pos", position);
 
         Commands.safeSend(sender, lang.getKey("staffcmds.whois", helper.getReplace()));
