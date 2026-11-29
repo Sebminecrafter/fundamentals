@@ -44,7 +44,7 @@ None currently in development
 ### General features
 
 - [ ] Commands on first join
-- [ ] Simple custom commands system
+- [ ] Simple custom commands system - Feedback wanted
 - [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)
 - [ ] Nicknames (`/nick`, `/realname`, etc.)
 - [ ] Proper offline players for invsee/ecsee (hard to implement because of nbt data storage)
