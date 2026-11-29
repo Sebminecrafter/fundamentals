@@ -24,7 +24,7 @@ public class Whois implements FundamentalCommand {
             return true;
         }
 
-        PlayerData playerData = Main.playerData.get(target.getUniqueId());
+        PlayerData playerData = Main.playerDataStore.get(target.getUniqueId());
         PlaceholderHelper helper = new PlaceholderHelper();
 
         Location loc = target.getLocation();

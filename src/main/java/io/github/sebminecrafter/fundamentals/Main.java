@@ -22,7 +22,7 @@ public final class Main extends JavaPlugin {
     public static Logging logger;
     public static Lang lang;
     public static Config config;
-    public static PlayerDataStore playerData;
+    public static PlayerDataStore playerDataStore;
     public static GlobalChat chat;
     public static Commands commands;
     public static UpdateChecker updateChecker;
@@ -42,7 +42,7 @@ public final class Main extends JavaPlugin {
         lang = new Lang(this);
         config = new Config(this);
         try {
-            playerData = new PlayerDataStore(this);
+            playerDataStore = new PlayerDataStore(this);
         } catch (java.io.IOException e) {
             logger.log(java.util.logging.Level.SEVERE, "Could not create playerdata folder, disabling. Error:" + e.getMessage());
             getServer().getPluginManager().disablePlugin(this);
@@ -88,7 +88,7 @@ public final class Main extends JavaPlugin {
         if (opchecker != null) opchecker.stopTask();
         if (metrics != null) metrics.shutdown();
 
-        if (playerData != null) playerData.saveAll();
+        if (playerDataStore != null) playerDataStore.saveAll();
 
         if (commands != null) {
             // Persist data that is only written on change/quit

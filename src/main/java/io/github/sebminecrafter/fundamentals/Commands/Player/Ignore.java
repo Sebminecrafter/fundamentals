@@ -35,21 +35,21 @@ public class Ignore implements FundamentalCommand {
         helper.add("player", sender.getName());
         helper.add("other", other.getName());
         if (isIgnoring(playerUUID, otherUUID)) {
-            playerData.get(playerUUID).unignore(otherUUID);
+            playerDataStore.get(playerUUID).unignore(otherUUID);
             logger.log(lang.getKey("cmds.ignore.unignore.log", helper.getReplace()));
             Commands.safeSend(player, lang.getKey("cmds.ignore.unignore.send", helper.getReplace()));
         } else {
-            playerData.get(playerUUID).ignore(otherUUID);
+            playerDataStore.get(playerUUID).ignore(otherUUID);
             logger.log(lang.getKey("cmds.ignore.ignore.log", helper.getReplace()));
             Commands.safeSend(player, lang.getKey("cmds.ignore.ignore.send", helper.getReplace()));
         }
-        if (!playerData.save(playerUUID)) {
+        if (!playerDataStore.save(playerUUID)) {
             Commands.safeSend(sender, lang.getKey("msgs.fileerror"));
         }
         return true;
     }
 
     public boolean isIgnoring(UUID player, UUID other) {
-        return playerData.get(player).isIgnoring(other);
+        return playerDataStore.get(player).isIgnoring(other);
     }
 }
