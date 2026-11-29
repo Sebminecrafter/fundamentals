@@ -497,13 +497,14 @@ permissions:
         description: "Delete warps created by other players"
       fundamentals.staff.warps.unlimited:
         description: "Bypass the per-player warp limit"
+      fundamentals.staff.sudo.exempt:
+        description: "Cannot be targeted by /sudo from non-ops"
+      fundamentals.staff.helper:
+        description: "Recieves messages from /helpop"
   # Not child permission on purpose
   fundamentals.staff.sudo:
     description: "WARNING: ALLOWS HIGHER PRIVILEGE EXECUTION OF COMMANDS. Run a command as another player"
     default: op
-  fundamentals.staff.sudo.exempt:
-    description: "Cannot be targeted by /sudo from non-operators (give this to admin groups)"
-    default: false
   fundamentals.player:
     description: "Player commands parent permission"
     default: true

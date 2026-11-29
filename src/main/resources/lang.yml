@@ -202,6 +202,9 @@ cmds:
     # When used on another player (/playtime player)
     other: "&d%player%&5's playtime is &e%days%d %hours%h %minutes%m %seconds%s"
 
+  # HelpOp command, can use %player% and %message%
+  helpop: "&5[&dHelpOp&5] &b%player% >> %message%"
+
 # Staff commands
 # Placeholders: %player%, and sometimes %victim% (Player might show up as "CONSOLE" in some cases)
 staffcmds:

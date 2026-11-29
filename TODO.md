@@ -23,7 +23,6 @@ Each specific category is ordered from easiest to implement to hardest to implem
 
 ### Player features/commands
 
-- [ ] `/helpop` to message admins
 - [ ] `/tpauto` to auto-accept tpa requests
 - [ ] `/tptoggle` to enable/disable tp requests (toggle)
 - [ ] `/msgtoggle` to toggle receiving messages
@@ -31,7 +30,7 @@ Each specific category is ordered from easiest to implement to hardest to implem
 
 ### Privileged Commands
 
-(suggest some!)
+None currently in development
 
 ### Staff features/commands
 

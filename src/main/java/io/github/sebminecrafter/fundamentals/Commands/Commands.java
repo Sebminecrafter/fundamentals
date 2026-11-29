@@ -82,6 +82,7 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("playtime", new Playtime());
         commands.put("info", new Info(plugin));
         commands.put("back", new Back(plugin));
+        commands.put("helpop", new HelpOp());
 
         // Privileged commands
         commands.put("workbench", new Workbench());
