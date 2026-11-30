@@ -35,6 +35,7 @@ public class More implements FundamentalCommand {
         } else {
             return false;
         }
+        amount = Math.clamp(amount, 0, 99);
 
         if (item.getType().isAir()) {
             Commands.safeSend(player, lang.getKey("msgs.no-item"));
