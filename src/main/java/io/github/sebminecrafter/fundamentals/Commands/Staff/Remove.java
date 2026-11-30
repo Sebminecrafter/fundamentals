@@ -27,6 +27,7 @@ public class Remove implements FundamentalCommand {
                 distance = Integer.parseInt(args[0]);
             } catch (NumberFormatException e) {
                 Commands.safeSend(sender, lang.getKey("msgs.invalid"));
+                return true;
             }
         }
         int count = 0;
