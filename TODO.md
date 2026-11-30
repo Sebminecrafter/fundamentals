@@ -23,7 +23,7 @@ Each specific category is ordered from easiest to implement to hardest to implem
 
 ### Player features/commands
 
-- [ ] `/trade` to trade between players
+- [ ] `/trade` to trade between players - Feedback wanted
 
 ### Privileged Commands
 

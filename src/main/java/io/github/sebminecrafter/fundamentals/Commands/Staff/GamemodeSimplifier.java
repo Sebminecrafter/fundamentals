@@ -10,25 +10,17 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
 public class GamemodeSimplifier implements FundamentalCommand {
-    private GameMode switchGm(String string) {
-        GameMode gamemode;
-        switch (string) {
-            case "s", "survival" -> gamemode = GameMode.SURVIVAL;
-            case "c", "creative" -> gamemode = GameMode.CREATIVE;
-            case "a", "adventure" -> gamemode = GameMode.ADVENTURE;
-            case "sp", "spectator" -> gamemode = GameMode.SPECTATOR;
-            default -> gamemode = null;
-        }
-        return gamemode;
-    }
 
-    /*   WARNING!!!
-     *   ABSOLUTE SPAGHETTI CODE AHEAD!!!  */
+    /*
+     * WARNING
+     * ABSOLUTE SPAGHETTI CODE AHEAD
+     */
 
     /// Spaghetti code
     @Override
@@ -119,4 +111,17 @@ public class GamemodeSimplifier implements FundamentalCommand {
         }
         return list;
     }
+
+    private GameMode switchGm(String string) {
+        GameMode gamemode;
+        switch (string.toLowerCase(Locale.ROOT)) {
+            case "s", "survival" -> gamemode = GameMode.SURVIVAL;
+            case "c", "creative" -> gamemode = GameMode.CREATIVE;
+            case "a", "adventure" -> gamemode = GameMode.ADVENTURE;
+            case "sp", "spectator" -> gamemode = GameMode.SPECTATOR;
+            default -> gamemode = null;
+        }
+        return gamemode;
+    }
+
 }
