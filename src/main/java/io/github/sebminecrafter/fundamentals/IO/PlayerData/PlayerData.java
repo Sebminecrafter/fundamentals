@@ -1,7 +1,5 @@
 package io.github.sebminecrafter.fundamentals.IO.PlayerData;
 
-import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.net.InetSocketAddress;
@@ -99,19 +97,5 @@ public final class PlayerData {
     /** Get a lock on the object and supply it to {@code action} */
     synchronized <T> T locked(java.util.function.Supplier<T> action) {
         return action.get();
-    }
-
-    /**
-     * Get an offline player, if their profile exists.
-     * @return an {@link Optional} of an {@link OfflinePlayer} or an empty {@link Optional}
-     */
-    public static Optional<OfflinePlayer> getOfflinePlayer(String name) {
-        Player online = Bukkit.getPlayerExact(name);
-        if (online != null) return Optional.of(online);
-
-        return Arrays.stream(Bukkit.getOfflinePlayers())
-                .filter(player -> player.getName() != null)
-                .filter(player -> player.getName().equalsIgnoreCase(name))
-                .findFirst();
     }
 }

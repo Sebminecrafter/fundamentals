@@ -3,7 +3,6 @@ package io.github.sebminecrafter.fundamentals.Commands.Player;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.IO.PlaceholderHelper;
-import io.github.sebminecrafter.fundamentals.IO.PlayerData.PlayerData;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Statistic;
 import org.bukkit.command.CommandSender;
@@ -13,6 +12,7 @@ import java.time.Duration;
 import java.util.Optional;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
+import static io.github.sebminecrafter.fundamentals.Main.offlinePlayerCache;
 
 public class Playtime implements FundamentalCommand {
     @Override
@@ -25,7 +25,7 @@ public class Playtime implements FundamentalCommand {
 
             return true;
         } else if (args.length == 1) {
-            Optional<OfflinePlayer> target = PlayerData.getOfflinePlayer(args[0]);
+            Optional<OfflinePlayer> target = offlinePlayerCache.getOfflinePlayer(args[0]);
 
             if (target.isEmpty()) {
                 PlaceholderHelper tempHelper = new PlaceholderHelper();

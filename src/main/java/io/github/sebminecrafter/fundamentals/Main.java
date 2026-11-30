@@ -11,6 +11,7 @@ import io.github.sebminecrafter.fundamentals.Commands.Staff.Staffmode;
 import io.github.sebminecrafter.fundamentals.IO.Config;
 import io.github.sebminecrafter.fundamentals.IO.Lang;
 import io.github.sebminecrafter.fundamentals.IO.Logging;
+import io.github.sebminecrafter.fundamentals.IO.OfflinePlayerCache;
 import io.github.sebminecrafter.fundamentals.IO.PlayerData.PlayerDataStore;
 import io.github.sebminecrafter.fundamentals.Checks.UpdateChecker;
 import io.github.sebminecrafter.fundamentals.Other.ServerMotd;
@@ -19,6 +20,7 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Main extends JavaPlugin {
+    public final static int pluginId = 34782;
     public static Logging logger;
     public static Lang lang;
     public static Config config;
@@ -26,7 +28,7 @@ public final class Main extends JavaPlugin {
     public static GlobalChat chat;
     public static Commands commands;
     public static UpdateChecker updateChecker;
-    public final static int pluginId = 34782;
+    public static OfflinePlayerCache offlinePlayerCache;
     private OpChecker opchecker;
     private Metrics metrics;
 
@@ -51,6 +53,7 @@ public final class Main extends JavaPlugin {
         commands = new Commands(this);
         chat = new GlobalChat(this, (Ignore) commands.getCommand("ignore"));
         updateChecker = new UpdateChecker(this, "fundamentalswastaken");
+        offlinePlayerCache = new OfflinePlayerCache(this);
 
         if (config.isEnabled("chat.motd")) new Motd(this);
         if (config.isEnabled("server-motd")) new ServerMotd(this) ;
@@ -104,6 +107,16 @@ public final class Main extends JavaPlugin {
             // Close logger
             logger.closeFileHandler();
         }
+
+        // Null statics
+        logger = null;
+        lang = null;
+        config = null;
+        playerDataStore = null;
+        chat = null;
+        commands = null;
+        updateChecker = null;
+        offlinePlayerCache = null;
     }
 
     public String getJarName() {

@@ -43,6 +43,7 @@ public class PlayerDataStore implements Listener {
 
     /** Get the given {@link PlayerData} for the {@code UUID} */
     public PlayerData get(UUID player) {
+        if (Bukkit.getPlayer(player) == null) return load(player); // if the player isn't online, don't cache
         return cache.computeIfAbsent(player, this::load);
     }
 
