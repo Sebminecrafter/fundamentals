@@ -347,7 +347,17 @@ public class UpdateChecker {
 
             sendKey(sender, Level.INFO, "update-checker.downloading", Map.of("new", versionNumber));
             Path verified = downloadAndVerify(file);
-            stageUpdate(verified);
+            try {
+                stageUpdate(verified);
+            } catch (IOException | RuntimeException e) {
+                // Don't leave the download behind in the update folder
+                try {
+                    Files.deleteIfExists(verified);
+                } catch (IOException cleanupError) {
+                    e.addSuppressed(cleanupError);
+                }
+                throw e;
+            }
 
             stagedVersion = versionNumber;
             sendKey(sender, Level.INFO, "update-checker.downloaded", Map.of("new", versionNumber));
