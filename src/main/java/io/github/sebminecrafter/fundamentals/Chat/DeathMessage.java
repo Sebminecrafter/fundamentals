@@ -28,8 +28,8 @@ public class DeathMessage implements Listener {
 
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", playerName);
-        helper.add("death", deathMsg);
+        helper.addLiteral("death", deathMsg);
 
-        event.setDeathMessage(lang.getKey("chat.death", helper.getReplace()));
+        event.setDeathMessage(lang.getKey("chat.death", helper));
     }
 }

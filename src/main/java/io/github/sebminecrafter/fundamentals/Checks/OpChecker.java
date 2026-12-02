@@ -54,10 +54,10 @@ public class OpChecker implements Listener {
         if (type == null) {return;}
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("cmd", cmd);
+        helper.addLiteral("cmd", cmd);
         helper.add("executor", player);
 
-        logger.logBoth(Level.WARNING, lang.getKey("ops.player." + type, helper.getReplace()));
+        logger.logBoth(Level.WARNING, lang.getKey("ops.player." + type, helper));
     }
 
     @EventHandler
