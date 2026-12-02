@@ -22,14 +22,17 @@ import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
 public class Freeze implements FundamentalCommand, Listener {
-    private final JavaPlugin plugin;
-    private final Map<UUID, BukkitTask> frozenPlayers;
+    /** Frozen players stay frozen if they relog, so they can't leave to get out of it. */
+    private final Set<UUID> frozenPlayers;
+    private final BukkitTask messageTask;
 
     public Freeze(JavaPlugin plugin) {
-        this.plugin = plugin;
-        this.frozenPlayers = new HashMap<>();
+        this.frozenPlayers = new HashSet<>();
 
         Bukkit.getPluginManager().registerEvents(this, plugin);
+
+        // Shared task for all freeze messages
+        this.messageTask = Bukkit.getScheduler().runTaskTimer(plugin, this::sendMessages, 60L, 60L);
     }
 
     @Override
@@ -49,24 +52,28 @@ public class Freeze implements FundamentalCommand, Listener {
         helper.add("player", sender.getName());
         helper.add("victim", target.getName());
 
-        if (frozenPlayers.containsKey(uuid)) {
-            // Remove task and unfreeze
-            frozenPlayers.get(uuid).cancel();
-            frozenPlayers.remove(uuid);
+        if (frozenPlayers.remove(uuid)) {
+            // Unfreeze
 
             logger.log(lang.getKey("staffcmds.freeze.log.stop", helper.getReplace()));
             Commands.safeSend(sender, lang.getKey("staffcmds.freeze.staff.stop", helper.getReplace()));
             Commands.safeSend(target, lang.getKey("staffcmds.freeze.player.stop", helper.getReplace()));
         } else {
-            // Schedule message task and freeze
-            BukkitTask task = Bukkit.getScheduler().runTaskTimer(plugin, () -> sendMsg(Bukkit.getPlayer(uuid)), 0L, 60L);
-            frozenPlayers.put(uuid, task);
+            // Freeze
+            frozenPlayers.add(uuid);
+            sendMsg(target);
 
             logger.log(lang.getKey("staffcmds.freeze.log.start", helper.getReplace()));
             Commands.safeSend(sender, lang.getKey("staffcmds.freeze.staff.start", helper.getReplace()));
             Commands.safeSend(target, lang.getKey("staffcmds.freeze.player.start", helper.getReplace()));
         }
         return true;
+    }
+
+    private void sendMessages() {
+        for (UUID uuid : frozenPlayers) {
+            sendMsg(Bukkit.getPlayer(uuid));
+        }
     }
 
     private void sendMsg(Player player) {
@@ -77,7 +84,7 @@ public class Freeze implements FundamentalCommand, Listener {
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
-        if (!frozenPlayers.containsKey(player.getUniqueId())) return;
+        if (!frozenPlayers.contains(player.getUniqueId())) return;
         Location from = event.getFrom();
         Location to = event.getTo();
         // Only block pos changes, not cam
@@ -92,15 +99,13 @@ public class Freeze implements FundamentalCommand, Listener {
     @EventHandler
     public void onPlayerTeleportEvent(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
-        if (frozenPlayers.containsKey(player.getUniqueId())) {
+        if (frozenPlayers.contains(player.getUniqueId())) {
             event.setCancelled(true);
         }
     }
 
     public void cleanup() {
-        for (UUID uuid : frozenPlayers.keySet()) {
-            frozenPlayers.get(uuid).cancel();
-        }
+        messageTask.cancel();
         frozenPlayers.clear();
     }
 }
