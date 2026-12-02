@@ -102,39 +102,39 @@ public class Homes implements FundamentalCommand, Listener {
                 Location home = homes.get(args[0]);
                 PlaceholderHelper helper = new PlaceholderHelper();
                 int homeDelay = config.getInt("home.delay");
-                helper.add("home", args[0]);
+                helper.addLiteral("home", args[0]);
                 helper.add("secs", Integer.toString(homeDelay));
 
                 if (home != null) {
                     World world = Bukkit.getWorld(home.world());
                     if (world == null) {
-                        Commands.safeSend(player, lang.getKey("cmds.home.worldmissing", helper.getReplace()));
+                        Commands.safeSend(player, lang.getKey("cmds.home.worldmissing", helper));
                         return true;
                     }
                     org.bukkit.Location destination = new org.bukkit.Location(world, home.x(), home.y(), home.z(),
                             home.yaw(), home.pitch());
 
                     Cooldowns.start("home", player.getUniqueId(), cooldown);
-                    Commands.safeSend(player, lang.getKey("cmds.home.teleporting", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.home.teleporting", helper));
                     TeleportCountdown teleportCountdown = new TeleportCountdown(player, destination, homeDelay);
                     teleportCountdown.start(
                             seconds -> sendCountdownActionBar(player, seconds),
                             () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled"))
                     );
                 } else {
-                    Commands.safeSend(player, lang.getKey("cmds.home.missing", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.home.missing", helper));
                 }
             }
             case "sethome" -> {
                 if (args.length != 1)
                     return false;
                 PlaceholderHelper helper = new PlaceholderHelper();
-                helper.add("home", args[0]);
+                helper.addLiteral("home", args[0]);
                 if (homes.containsKey(args[0])) {
-                    Commands.safeSend(player, lang.getKey("cmds.home.conflict", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.home.conflict", helper));
                 } else if (homes.size() >= config.getInt("home.max")) {
                     helper.add("max", Integer.toString(config.getInt("home.max")));
-                    Commands.safeSend(player, lang.getKey("cmds.home.max", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.home.max", helper));
                 } else {
                     org.bukkit.Location loc = player.getLocation();
                     homes.put(args[0], new Location(
@@ -143,24 +143,24 @@ public class Homes implements FundamentalCommand, Listener {
                             loc.getYaw(), loc.getPitch()        // Yaw, Pitch - Camera angle
                     ));
                     saveHomes(player.getUniqueId());
-                    Commands.safeSend(player, lang.getKey("cmds.home.set", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.home.set", helper));
                     helper.add("player", player.getName());
-                    logger.log(lang.getKey("cmds.home.setlog", helper.getReplace()));
+                    logger.log(lang.getKey("cmds.home.setlog", helper));
                 }
             }
             case "delhome" -> {
                 if (args.length != 1)
                     return false;
                 PlaceholderHelper helper = new PlaceholderHelper();
-                helper.add("home", args[0]);
+                helper.addLiteral("home", args[0]);
                 if (homes.containsKey(args[0])) {
                     homes.remove(args[0]);
                     saveHomes(player.getUniqueId());
-                    Commands.safeSend(player, lang.getKey("cmds.home.deleted", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.home.deleted", helper));
                     helper.add("player", player.getName());
-                    logger.log(lang.getKey("cmds.home.deletedlog", helper.getReplace()));
+                    logger.log(lang.getKey("cmds.home.deletedlog", helper));
                 } else {
-                    Commands.safeSend(player, lang.getKey("cmds.home.missing", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.home.missing", helper));
                 }
             }
         }

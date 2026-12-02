@@ -90,33 +90,33 @@ public class Warps implements FundamentalCommand {
                 PlaceholderHelper helper = new PlaceholderHelper();
                 int warpDelay = config.getInt("warp.delay");
 
-                helper.add("warp", args[0]);
+                helper.addLiteral("warp", args[0]);
                 helper.add("secs", Integer.toString(warpDelay));
                 if (warp != null) {
                     World world = Bukkit.getWorld(warp.world());
                     if (world == null) {
-                        Commands.safeSend(player, lang.getKey("cmds.warp.worldmissing", helper.getReplace()));
+                        Commands.safeSend(player, lang.getKey("cmds.warp.worldmissing", helper));
                         return true;
                     }
                     org.bukkit.Location destination = new org.bukkit.Location(world, warp.x(), warp.y(), warp.z(),
                             warp.yaw(), warp.pitch());
 
                     Cooldowns.start("warp", player.getUniqueId(), cooldown);
-                    Commands.safeSend(player, lang.getKey("cmds.warp.teleporting", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.warp.teleporting", helper));
                     TeleportCountdown teleportCountdown = new TeleportCountdown(player, destination, warpDelay);
                     teleportCountdown.start(
                             seconds -> sendCountdownActionBar(player, seconds),
                             () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled"))
                     );
                 } else {
-                    Commands.safeSend(player, lang.getKey("cmds.warp.missing", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.warp.missing", helper));
                 }
             }
             case "setwarp" -> {
                 if (args.length != 1)
                     return false;
                 PlaceholderHelper helper = new PlaceholderHelper();
-                helper.add("warp", args[0]);
+                helper.addLiteral("warp", args[0]);
                 if (!player.hasPermission("fundamentals.staff.setwarp")) {
                     Commands.safeSend(player, lang.getKey("msgs.noperms"));
                     return true;
@@ -126,11 +126,11 @@ public class Warps implements FundamentalCommand {
                         .filter(w -> player.getUniqueId().equals(w.owner()))
                         .count();
                 if (warps.containsKey(args[0])) {
-                    Commands.safeSend(player, lang.getKey("cmds.warp.conflict", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.warp.conflict", helper));
                 } else if (maxWarps >= 0 && owned >= maxWarps
                         && !player.hasPermission("fundamentals.staff.warps.unlimited")) {
                     helper.add("max", Integer.toString(maxWarps));
-                    Commands.safeSend(player, lang.getKey("cmds.warp.max", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.warp.max", helper));
                 } else {
                     org.bukkit.Location loc = player.getLocation();
                     warps.put(args[0], new Warp(
@@ -140,16 +140,16 @@ public class Warps implements FundamentalCommand {
                                     loc.getYaw(), loc.getPitch()        // Yaw, Pitch - Camera angle
                             ), player.getUniqueId()));
                     saveWarps();
-                    Commands.safeSend(player, lang.getKey("cmds.warp.set", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.warp.set", helper));
                     helper.add("player", player.getName());
-                    logger.log(lang.getKey("cmds.warp.setlog", helper.getReplace()));
+                    logger.log(lang.getKey("cmds.warp.setlog", helper));
                 }
             }
             case "delwarp" -> {
                 if (args.length != 1)
                     return false;
                 PlaceholderHelper helper = new PlaceholderHelper();
-                helper.add("warp", args[0]);
+                helper.addLiteral("warp", args[0]);
                 Warp existing = warps.get(args[0]);
                 if (existing != null
                         && !player.getUniqueId().equals(existing.owner())
@@ -160,11 +160,11 @@ public class Warps implements FundamentalCommand {
                 if (existing != null) {
                     warps.remove(args[0]);
                     saveWarps();
-                    Commands.safeSend(player, lang.getKey("cmds.warp.deleted", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.warp.deleted", helper));
                     helper.add("player", player.getName());
-                    logger.log(lang.getKey("cmds.warp.deletedlog", helper.getReplace()));
+                    logger.log(lang.getKey("cmds.warp.deletedlog", helper));
                 } else {
-                    Commands.safeSend(player, lang.getKey("cmds.warp.missing", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("cmds.warp.missing", helper));
                 }
             }
         }
