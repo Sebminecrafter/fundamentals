@@ -11,13 +11,18 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.WorldBorder;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.logging.Level;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
@@ -38,6 +43,18 @@ public class Rtp implements FundamentalCommand {
         suggestions.addAll(Arrays.asList("world", "world_nether", "world_the_end"));
         TAB_SUGGESTIONS = Collections.unmodifiableList(suggestions);
     }
+
+    /** How long to wait for the main thread to check one candidate location */
+    private static final long CANDIDATE_TIMEOUT_SECONDS = 10;
+
+    /** Blocks that are never a safe place to land on */
+    private static final Set<Material> UNSAFE_FLOORS = EnumSet.of(
+            Material.AIR, Material.CAVE_AIR, Material.VOID_AIR,
+            Material.WATER, Material.LAVA, Material.BUBBLE_COLUMN,
+            Material.FIRE, Material.SOUL_FIRE, Material.CAMPFIRE, Material.SOUL_CAMPFIRE,
+            Material.MAGMA_BLOCK, Material.CACTUS, Material.POWDER_SNOW,
+            Material.SWEET_BERRY_BUSH, Material.WITHER_ROSE, Material.POINTED_DRIPSTONE
+    );
 
     public Rtp(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -91,24 +108,42 @@ public class Rtp implements FundamentalCommand {
         }
 
         int max = config.getInt("rtp.max");
+        WorldBorder border = targetWorld.getWorldBorder();
 
+        // With max -1 the whole world border is searched, around its center. Otherwise around 0, 0.
+        int originX = (max == -1) ? border.getCenter().getBlockX() : 0;
+        int originZ = (max == -1) ? border.getCenter().getBlockZ() : 0;
         int range = (max == -1)
-                ? (int) targetWorld.getWorldBorder().getSize() / 2
+                ? (int) border.getSize() / 2
                 : max;
+        int noGo = Math.max(0, config.getInt("rtp.no-go"));
+        int maxAttempts = config.getInt("rtp.max-attempts");
+
+        if (range <= noGo) {
+            logger.log(Level.WARNING, "/rtp: the search range (" + range + ") must be larger than rtp.no-go ("
+                    + noGo + "). Check rtp.max, rtp.no-go and the world border of '" + targetWorld.getName() + "'.");
+            Commands.safeSend(sender, lang.getKey("cmds.rtp.no-safe-location", helper.getReplace()));
+            return true;
+        }
 
         Cooldowns.start("rtp", player.getUniqueId(), cooldown);
-        findSafeLocationAsync(targetWorld, range).thenAccept(randomLocation -> Bukkit.getScheduler().runTask(plugin, () -> {
-            if (randomLocation == null) {
-                Commands.safeSend(sender, lang.getKey("cmds.rtp.no-safe-location", helper.getReplace()));
-                return;
-            }
-            Commands.safeSend(sender, lang.getKey("cmds.rtp.teleporting", helper.getReplace()));
-            TeleportCountdown teleportCountdown = new TeleportCountdown(player, randomLocation, countdownTime);
-            teleportCountdown.start(
-                    seconds -> sendCountdownActionBar(player, seconds),
-                    () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled"))
-            );
-        }));
+        findSafeLocationAsync(targetWorld, originX, originZ, range, noGo, maxAttempts)
+                .exceptionally(error -> {
+                    logger.log(Level.SEVERE, "/rtp search failed: " + error);
+                    return null;
+                })
+                .thenAccept(randomLocation -> Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (randomLocation == null) {
+                        Commands.safeSend(sender, lang.getKey("cmds.rtp.no-safe-location", helper.getReplace()));
+                        return;
+                    }
+                    Commands.safeSend(sender, lang.getKey("cmds.rtp.teleporting", helper.getReplace()));
+                    TeleportCountdown teleportCountdown = new TeleportCountdown(player, randomLocation, countdownTime);
+                    teleportCountdown.start(
+                            seconds -> sendCountdownActionBar(player, seconds),
+                            () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled"))
+                    );
+                }));
         return true;
     }
 
@@ -123,78 +158,95 @@ public class Rtp implements FundamentalCommand {
         return matches;
     }
 
-    private CompletableFuture<Location> findSafeLocationAsync(World world, int range) {
+    /**
+     * Looks for a safe location. Config values are passed in so this never reads the config off the main thread.
+     * Completes with {@code null} if nothing was found, or exceptionally if the search itself failed.
+     */
+    private CompletableFuture<Location> findSafeLocationAsync(World world, int originX, int originZ,
+                                                              int range, int noGo, int maxAttempts) {
         CompletableFuture<Location> result = new CompletableFuture<>();
 
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
-            boolean isNether = world.getEnvironment() == World.Environment.NETHER;
-            int maxAttempts = config.getInt("rtp.max-attempts");
+            try {
+                boolean isNether = world.getEnvironment() == World.Environment.NETHER;
 
-            for (int attempt = 1; attempt <= maxAttempts; attempt++) {
-                final int x = randomCoord(range);
-                final int z = randomCoord(range);
-                final int attemptNum = attempt;
+                for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+                    final int x = originX + randomOffset(range, noGo);
+                    final int z = originZ + randomOffset(range, noGo);
+                    final int attemptNum = attempt;
 
-                // Block reads MUST happen on the main thread — use a future to hop there and back
-                CompletableFuture<Location> candidateFuture = new CompletableFuture<>();
-                Bukkit.getScheduler().runTask(plugin, () -> {
-                    int y = isNether
-                            ? findNetherY(world, x, z)
-                            : world.getHighestBlockYAt(x, z);
+                    // Block reads MUST happen on the main thread — use a future to hop there and back
+                    CompletableFuture<Location> candidateFuture = new CompletableFuture<>();
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        // Don't touch (and generate) chunks outside the world border
+                        if (!world.getWorldBorder().isInside(new Location(world, x, 0, z))) {
+                            candidateFuture.complete(null);
+                            return;
+                        }
 
-                    if (y == -1) {
-                        candidateFuture.complete(null);
+                        int y = isNether
+                                ? findNetherY(world, x, z)
+                                : world.getHighestBlockYAt(x, z);
+
+                        if (y == -1) {
+                            candidateFuture.complete(null);
+                            return;
+                        }
+
+                        Material floor = world.getBlockAt(x, y, z).getType();
+                        if (UNSAFE_FLOORS.contains(floor)) {
+                            candidateFuture.complete(null);
+                            return;
+                        }
+                        if (!world.getBlockAt(x, y + 1, z).getType().isAir() ||
+                                !world.getBlockAt(x, y + 2, z).getType().isAir()) {
+                            candidateFuture.complete(null);
+                            return;
+                        }
+
+                        PlaceholderHelper helper = new PlaceholderHelper();
+                        helper.add("attempts", Integer.toString(attemptNum));
+                        logger.log(lang.getKey("cmds.rtp.log.found", helper.getReplace()));
+                        candidateFuture.complete(new Location(world, x + 0.5, y + 1, z + 0.5));
+                    });
+
+                    // Block the async thread (not the main thread) until this candidate is evaluated.
+                    // The timeout stops it waiting forever if the task is dropped, like on shutdown.
+                    Location candidate;
+                    try {
+                        candidate = candidateFuture.get(CANDIDATE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        result.complete(null);
+                        return;
+                    } catch (ExecutionException | TimeoutException e) {
+                        result.complete(null);
                         return;
                     }
 
-                    Material floor = world.getBlockAt(x, y, z).getType();
-                    if (floor == Material.LAVA || floor == Material.WATER || floor == Material.AIR) {
-                        candidateFuture.complete(null);
+                    if (candidate != null) {
+                        result.complete(candidate);
                         return;
                     }
-                    if (!world.getBlockAt(x, y + 1, z).getType().isAir() ||
-                            !world.getBlockAt(x, y + 2, z).getType().isAir()) {
-                        candidateFuture.complete(null);
-                        return;
-                    }
-
-                    PlaceholderHelper helper = new PlaceholderHelper();
-                    helper.add("attempts", Integer.toString(attemptNum));
-                    logger.log(lang.getKey("cmds.rtp.log.found", helper.getReplace()));
-                    candidateFuture.complete(new Location(world, x + 0.5, y + 1, z + 0.5));
-                });
-
-                // Block the async thread (not the main thread) until this candidate is evaluated
-                Location candidate;
-                try {
-                    candidate = candidateFuture.get();
-                } catch (Exception e) {
-                    Thread.currentThread().interrupt();
-                    result.complete(null);
-                    return;
                 }
 
-                if (candidate != null) {
-                    result.complete(candidate);
-                    return;
-                }
+                PlaceholderHelper helper = new PlaceholderHelper();
+                helper.add("attempts", Integer.toString(maxAttempts));
+                logger.log(lang.getKey("cmds.rtp.log.failed", helper.getReplace()));
+                result.complete(null);
+            } catch (RuntimeException e) {
+                // For example, the plugin was disabled while searching
+                result.completeExceptionally(e);
             }
-
-            PlaceholderHelper helper = new PlaceholderHelper();
-            helper.add("attempts", Integer.toString(maxAttempts));
-            logger.log(lang.getKey("cmds.rtp.log.failed", helper.getReplace()));
-            result.complete(null);
         });
 
         return result;
     }
 
-    private int randomCoord(int range) {
-        int nogo = config.getInt("rtp.no-go");
-
-        // Total span on one side = range - nogo
-        int span = range - nogo;
-        int offset = ThreadLocalRandom.current().nextInt(span) + nogo; // nogo..range
+    /** A random distance between {@code noGo} (inclusive) and {@code range} (exclusive), in a random direction. */
+    private int randomOffset(int range, int noGo) {
+        // Callers make sure that range > noGo >= 0
+        int offset = ThreadLocalRandom.current().nextInt(range - noGo) + noGo;
         return ThreadLocalRandom.current().nextBoolean() ? offset : -offset;
     }
 
@@ -202,7 +254,7 @@ public class Rtp implements FundamentalCommand {
         for (int y = 118; y > 4; y--) {
             Material mat = world.getBlockAt(x, y, z).getType();
             if (mat.isSolid()
-                    && mat != Material.LAVA
+                    && !UNSAFE_FLOORS.contains(mat)
                     && mat != Material.BEDROCK
                     && world.getBlockAt(x, y + 1, z).getType().isAir()
                     && world.getBlockAt(x, y + 2, z).getType().isAir()) {

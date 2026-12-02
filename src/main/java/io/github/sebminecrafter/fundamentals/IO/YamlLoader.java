@@ -7,10 +7,10 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import java.util.Objects;
 import java.util.logging.Level;
 
 public final class YamlLoader {
@@ -27,28 +27,28 @@ public final class YamlLoader {
             plugin.saveResource(resourceName, false);
         }
 
+        YamlConfiguration defaults = loadDefaults(plugin, logger, resourceName);
         YamlConfiguration configuration = new YamlConfiguration();
-        YamlConfiguration defaults;
+        if (defaults != null) configuration.setDefaults(defaults);
 
         try {
             configuration.options().parseComments(true);
             configuration.load(file);
-
-            InputStreamReader reader = new InputStreamReader(
-                    Objects.requireNonNull(plugin.getResource(resourceName)),
-                    StandardCharsets.UTF_8
-            );
-
-            defaults = YamlConfiguration.loadConfiguration(reader);
-            defaults.options().parseComments(true);
-            configuration.setDefaults(defaults);
-            reader.close();
-        } catch (IOException | InvalidConfigurationException | NullPointerException e) {
-            logger.log(Level.SEVERE, "Error loading " + resourceName + " or its defaults!");
-            logger.log(Level.SEVERE, e.getMessage());
+        } catch (IOException | InvalidConfigurationException e) {
+            logger.log(Level.SEVERE, "Error loading " + resourceName + "!");
+            logger.log(Level.SEVERE, String.valueOf(e.getMessage()));
             logger.log(Level.SEVERE, Arrays.toString(e.getStackTrace()));
-            return configuration;
+            logger.log(Level.SEVERE, "Using the built-in defaults for " + resourceName
+                    + " until the file is fixed. The file itself has not been changed.");
+
+            // Don't use a partially loaded file, fall back to defaults only
+            YamlConfiguration fallback = new YamlConfiguration();
+            if (defaults != null) fallback.setDefaults(defaults);
+            return fallback;
         }
+
+        // Without defaults there is nothing to update from
+        if (defaults == null) return configuration;
 
         // No version
         if (!configuration.contains("version", true)) {
@@ -89,7 +89,7 @@ public final class YamlLoader {
                 configuration.save(file);
             } catch (IOException e) {
                 logger.log(Level.SEVERE, "Error saving updated config file " + resourceName);
-                logger.log(Level.SEVERE, e.getMessage());
+                logger.log(Level.SEVERE, String.valueOf(e.getMessage()));
             }
 
             return configuration;
@@ -97,6 +97,24 @@ public final class YamlLoader {
 
         // Version is same / fallback case
         return configuration;
+    }
+
+    /** Loads the default copy of {@code resourceName} in the jar, or {@code null} if it can't be read. */
+    private static YamlConfiguration loadDefaults(JavaPlugin plugin, Logging logger, String resourceName) {
+        try (InputStream stream = plugin.getResource(resourceName)) {
+            if (stream == null) {
+                logger.log(Level.SEVERE, "Default " + resourceName + " is missing from the plugin jar!");
+                return null;
+            }
+            YamlConfiguration defaults = new YamlConfiguration();
+            defaults.options().parseComments(true);
+            defaults.load(new InputStreamReader(stream, StandardCharsets.UTF_8));
+            return defaults;
+        } catch (IOException | InvalidConfigurationException e) {
+            logger.log(Level.SEVERE, "Error loading the default " + resourceName + "!");
+            logger.log(Level.SEVERE, String.valueOf(e.getMessage()));
+            return null;
+        }
     }
 
     private static void update(ConfigurationSection configuration, ConfigurationSection defaults) {

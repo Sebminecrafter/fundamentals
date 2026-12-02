@@ -12,7 +12,11 @@ import io.github.sebminecrafter.fundamentals.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.Arrays;
 import java.util.function.Function;
+import java.util.logging.Level;
+
+import static io.github.sebminecrafter.fundamentals.Main.logger;
 
 public class Countdown {
 
@@ -25,16 +29,23 @@ public class Countdown {
 
     public void start(Function<Integer, Void> eachTime, Runnable onComplete) {
         task = Bukkit.getScheduler().runTaskTimer(Main.getPlugin(Main.class), () -> {
-            if (seconds <= 0) {
-                // Countdown is complete
+            try {
+                if (seconds <= 0) {
+                    // Countdown is complete
+                    task.cancel();
+                    onComplete.run();
+                    return;
+                }
+
+                eachTime.apply(seconds);
+
+                seconds -= 1;
+            } catch (RuntimeException e) {
+                // Cancel task if throwing
                 task.cancel();
-                onComplete.run();
-                return;
+                logger.log(Level.SEVERE, "Countdown cancelled because of an error: " + e);
+                logger.log(Level.SEVERE, Arrays.toString(e.getStackTrace()));
             }
-
-            eachTime.apply(seconds);
-
-            seconds -= 1;
         }, 0L, 20L);
     }
 
