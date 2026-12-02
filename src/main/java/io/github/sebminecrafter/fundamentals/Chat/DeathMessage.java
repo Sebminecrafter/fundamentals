@@ -8,6 +8,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.plugin.Plugin;
 
+import java.util.regex.Pattern;
+
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
 public class DeathMessage implements Listener {
@@ -23,7 +25,7 @@ public class DeathMessage implements Listener {
         String deathMsg = event.getDeathMessage();
 
         deathMsg = deathMsg == null ? "" : deathMsg;
-        deathMsg = deathMsg.replaceFirst(playerName, "");
+        deathMsg = deathMsg.replaceFirst(Pattern.quote(playerName), "");
         deathMsg = deathMsg.trim();
 
         PlaceholderHelper helper = new PlaceholderHelper();
