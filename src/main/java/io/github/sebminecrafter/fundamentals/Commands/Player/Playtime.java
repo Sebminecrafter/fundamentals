@@ -29,8 +29,8 @@ public class Playtime implements FundamentalCommand {
 
             if (target.isEmpty()) {
                 PlaceholderHelper tempHelper = new PlaceholderHelper();
-                tempHelper.add("player", args[0]);
-                Commands.safeSend(sender, lang.getKey("msgs.playernotfound", tempHelper.getReplace()));
+                tempHelper.addLiteral("player", args[0]);
+                Commands.safeSend(sender, lang.getKey("msgs.playernotfound", tempHelper));
                 return true;
             }
 

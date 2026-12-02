@@ -55,11 +55,12 @@ public class Msg implements FundamentalCommand, Listener {
         Player receiver = Bukkit.getPlayerExact(args[0]);
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", sender.getName());
-        helper.add("other", args[0]);
         if (receiver == null) {
-            Commands.safeSend(sender, lang.getKey("msgs.offline", helper.getReplace()));
+            helper.addLiteral("other", args[0]);
+            Commands.safeSend(sender, lang.getKey("msgs.offline", helper));
             return true;
         }
+        helper.add("other", receiver.getName());
         if (ignore.isIgnoring(receiver.getUniqueId(), player.getUniqueId())) {
             Commands.safeSend(sender, lang.getKey("msgs.ignored"));
             return true;

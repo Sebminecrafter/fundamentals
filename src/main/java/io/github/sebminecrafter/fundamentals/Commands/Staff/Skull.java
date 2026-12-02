@@ -70,12 +70,12 @@ public class Skull implements FundamentalCommand {
 
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", player.getName());
-        helper.add("target", args[0]);
+        helper.addLiteral("target", args[0]);
 
         fetchProfile(args[0]).thenAccept(updated ->
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     if (updated == null || updated.getTextures().isEmpty()) {
-                        Commands.safeSend(player, lang.getKey("staffcmds.skull.fail", helper.getReplace()));
+                        Commands.safeSend(player, lang.getKey("staffcmds.skull.fail", helper));
                         return;
                     }
                     ItemStack head = new ItemStack(Material.PLAYER_HEAD);
@@ -87,13 +87,13 @@ public class Skull implements FundamentalCommand {
                     // drop head if full like /give
                     player.getInventory().addItem(head).values()
                             .forEach(leftover -> player.getWorld().dropItem(player.getLocation(), leftover));
-                    Commands.safeSend(player, lang.getKey("staffcmds.skull.staff", helper.getReplace()));
-                    logger.log(lang.getKey("staffcmds.skull.log", helper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("staffcmds.skull.staff", helper));
+                    logger.log(lang.getKey("staffcmds.skull.log", helper));
                 })
         ).exceptionally(ex -> {
             logger.log(Level.WARNING, "Profile lookup exception looking up player '" + args[0] + "' for player " + player.getName() + "\n" + ex.toString());
             Bukkit.getScheduler().runTask(plugin, () ->
-                    Commands.safeSend(player, lang.getKey("staffcmds.skull.fail", helper.getReplace())));
+                    Commands.safeSend(player, lang.getKey("staffcmds.skull.fail", helper)));
             return null;
         });
         return true;

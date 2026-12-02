@@ -25,15 +25,15 @@ public class Staffmsg implements FundamentalCommand {
         Player receiver = Bukkit.getPlayerExact(args[0]);
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", sender.getName());
-        helper.add("victim", args[0]);
+        helper.addLiteral("victim", args[0]);
         helper.add("msg", message.toString());
         if (receiver == null) {
-            Commands.safeSend(sender, lang.getKey("msgs.offline", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("msgs.offline", helper));
             return true;
         }
-        Commands.safeSend(receiver, lang.getKey("staffcmds.staffmsg.player", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.staffmsg.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.staffmsg.log", helper.getReplace()));
+        Commands.safeSend(receiver, lang.getKey("staffcmds.staffmsg.player", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.staffmsg.staff", helper));
+        logger.log(lang.getKey("staffcmds.staffmsg.log", helper));
         FundamentalSounds.tPSFCSimpler(receiver, "sounds.msg");
         return true;
     }
