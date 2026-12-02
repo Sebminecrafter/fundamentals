@@ -42,10 +42,6 @@ public class PlaceholderHelper {
         return literals;
     }
 
-    public String parse(String text) {
-        return apply(text, replace);
-    }
-
     /**
      * Replace every {@code %name%} in {@code text} with the corresponding value in {@code values}
      *
