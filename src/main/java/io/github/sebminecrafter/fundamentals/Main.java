@@ -6,6 +6,7 @@ import io.github.sebminecrafter.fundamentals.Checks.OpChecker;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.Player.Homes;
 import io.github.sebminecrafter.fundamentals.Commands.Staff.Freeze;
+import io.github.sebminecrafter.fundamentals.Commands.Staff.Skull;
 import io.github.sebminecrafter.fundamentals.Commands.Player.Ignore;
 import io.github.sebminecrafter.fundamentals.Commands.Staff.Staffmode;
 import io.github.sebminecrafter.fundamentals.IO.Config;
@@ -100,6 +101,7 @@ public final class Main extends JavaPlugin {
             // Cleanup commands
             if (commands.getCommand("staffmode") instanceof Staffmode s) s.restoreAll();
             if (commands.getCommand("freeze")    instanceof Freeze f)    f.cleanup();
+            if (commands.getCommand("skull")     instanceof Skull sk)    sk.cleanup();
         }
 
         if (logger != null) {
