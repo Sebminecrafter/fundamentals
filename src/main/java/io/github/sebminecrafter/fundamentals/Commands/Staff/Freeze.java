@@ -11,6 +11,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -22,8 +23,11 @@ import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
 public class Freeze implements FundamentalCommand, Listener {
-    /** Frozen players stay frozen if they relog, so they can't leave to get out of it. */
-    private final Set<UUID> frozenPlayers;
+    /**
+     * Frozen players stay frozen if they relog, so they can't leave to get out of
+     * it.
+     */
+    private final Set<FrozenState> frozenPlayers;
     private final BukkitTask messageTask;
 
     public Freeze(JavaPlugin plugin) {
@@ -52,7 +56,9 @@ public class Freeze implements FundamentalCommand, Listener {
         helper.add("player", sender.getName());
         helper.add("victim", target.getName());
 
-        if (frozenPlayers.remove(uuid)) {
+        FrozenState frozenState = getFrozenState(uuid);
+        if (frozenState != null) {
+            frozenPlayers.remove(frozenState);
             // Unfreeze
 
             logger.log(lang.getKey("staffcmds.freeze.log.stop", helper.getReplace()));
@@ -60,7 +66,7 @@ public class Freeze implements FundamentalCommand, Listener {
             Commands.safeSend(target, lang.getKey("staffcmds.freeze.player.stop", helper.getReplace()));
         } else {
             // Freeze
-            frozenPlayers.add(uuid);
+            frozenPlayers.add(new FrozenState(target, uuid, target.getLocation().clone()));
             sendMsg(target);
 
             logger.log(lang.getKey("staffcmds.freeze.log.start", helper.getReplace()));
@@ -71,25 +77,49 @@ public class Freeze implements FundamentalCommand, Listener {
     }
 
     private void sendMessages() {
-        for (UUID uuid : frozenPlayers) {
-            sendMsg(Bukkit.getPlayer(uuid));
+        for (FrozenState frozenState : frozenPlayers) {
+            sendMsg(frozenState.player());
         }
     }
 
+    private FrozenState getFrozenState(UUID uuid) {
+        return frozenPlayers.stream()
+                .filter(frozenState -> frozenState.uuid().equals(uuid))
+                .findFirst()
+                .orElse(null);
+    }
+
     private void sendMsg(Player player) {
-        if (player == null || !player.isOnline()) return;
-        player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(lang.getKey("staffcmds.freeze.player.actionbar")));
+        if (player == null || !player.isOnline())
+            return;
+        player.spigot().sendMessage(ChatMessageType.ACTION_BAR,
+                TextComponent.fromLegacy(lang.getKey("staffcmds.freeze.player.actionbar")));
+    }
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        FrozenState frozenState = getFrozenState(player.getUniqueId());
+        if (frozenState != null) {
+            frozenPlayers.remove(frozenState);
+            frozenPlayers.add(new FrozenState(player, frozenState.uuid(), frozenState.location()));
+        }
     }
 
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
-        if (!frozenPlayers.contains(player.getUniqueId())) return;
-        Location from = event.getFrom();
+        FrozenState frozenState = getFrozenState(player.getUniqueId());
+        if (frozenState == null)
+            return;
         Location to = event.getTo();
         // Only block pos changes, not cam
-        if (to != null && (from.getX() != to.getX() || from.getY() != to.getY() || from.getZ() != to.getZ())) {
-            Location corrected = from.clone();
+        Location frozenLocation = frozenState.location();
+        if (to != null && (!Objects.equals(frozenLocation.getWorld(), to.getWorld())
+                || frozenLocation.getX() != to.getX()
+                || frozenLocation.getY() != to.getY()
+                || frozenLocation.getZ() != to.getZ())) {
+            Location corrected = frozenLocation.clone();
             corrected.setYaw(to.getYaw());
             corrected.setPitch(to.getPitch());
             event.setTo(corrected);
@@ -99,7 +129,7 @@ public class Freeze implements FundamentalCommand, Listener {
     @EventHandler
     public void onPlayerTeleportEvent(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
-        if (frozenPlayers.contains(player.getUniqueId())) {
+        if (getFrozenState(player.getUniqueId()) != null) {
             event.setCancelled(true);
         }
     }
@@ -107,5 +137,11 @@ public class Freeze implements FundamentalCommand, Listener {
     public void cleanup() {
         messageTask.cancel();
         frozenPlayers.clear();
+    }
+}
+
+record FrozenState(Player player, UUID uuid, Location location) {
+    FrozenState {
+        location = location.clone();
     }
 }
