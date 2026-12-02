@@ -7,6 +7,10 @@ import java.util.UUID;
 public final class Cooldowns {
     private static final Map<String, Map<UUID, Long>> COOLDOWNS = new HashMap<>();
 
+    /** How often expired cooldowns are removed. Cooldowns are not cleared on quit, so relogging can't skip them. */
+    private static final long SWEEP_INTERVAL_MS = 60_000L;
+    private static long lastSweep = System.currentTimeMillis();
+
     private Cooldowns() {
         throw new UnsupportedOperationException("Cannot instantiate utility class");
     }
@@ -21,7 +25,19 @@ public final class Cooldowns {
 
     public static void start(String key, UUID player, int cooldownSeconds) {
         if (cooldownSeconds <= 0) return;
+        long now = System.currentTimeMillis();
+        sweepExpired(now);
         COOLDOWNS.computeIfAbsent(key, ignored -> new HashMap<>())
-                .put(player, System.currentTimeMillis() + cooldownSeconds * 1000L);
+                .put(player, now + cooldownSeconds * 1000L);
+    }
+
+    /** Removes cooldowns that have run out, at most once per {@link #SWEEP_INTERVAL_MS}. */
+    private static void sweepExpired(long now) {
+        if (now - lastSweep < SWEEP_INTERVAL_MS) return;
+        lastSweep = now;
+        COOLDOWNS.values().removeIf(perPlayer -> {
+            perPlayer.values().removeIf(expires -> expires <= now);
+            return perPlayer.isEmpty();
+        });
     }
 }
