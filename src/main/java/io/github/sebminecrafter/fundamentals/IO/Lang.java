@@ -113,6 +113,11 @@ public class Lang {
         return string;
     }
 
+    /** Gets a key with the placeholders and the literals (see {@link PlaceholderHelper#addLiteral}) of {@code helper}. */
+    public String getKey(String key, PlaceholderHelper helper) {
+        return getKey(key, helper.getReplace(), helper.getLiterals());
+    }
+
     /**
      * Get the translation for `key`, with different placeholders.
      *

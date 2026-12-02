@@ -11,9 +11,11 @@ public class PlaceholderHelper {
     private static final Pattern PLACEHOLDER = Pattern.compile("%([A-Za-z0-9_-]+)%");
 
     private final Map<String, String> replace;
+    private final Map<String, String> literals;
 
     public PlaceholderHelper() {
         replace = new HashMap<>();
+        literals = new HashMap<>();
     }
 
     /** @param placeholder bare placeholder name, without the surrounding % signs */
@@ -21,8 +23,23 @@ public class PlaceholderHelper {
         replace.put(placeholder, value);
     }
 
+    /**
+     * Adds a placeholder whose value is inserted as plain text, after the message has been formatted.
+     * Use this for anything a player typed (names, messages), so it can't use colors, formatting or
+     * placeholders of its own. Only used by {@link Lang#getKey(String, PlaceholderHelper)}.
+     *
+     * @param placeholder bare placeholder name, without the surrounding % signs
+     */
+    public void addLiteral(String placeholder, String value) {
+        literals.put(placeholder, value);
+    }
+
     public Map<String, String> getReplace() {
         return replace;
+    }
+
+    public Map<String, String> getLiterals() {
+        return literals;
     }
 
     public String parse(String text) {
