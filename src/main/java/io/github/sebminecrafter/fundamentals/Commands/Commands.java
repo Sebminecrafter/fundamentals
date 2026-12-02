@@ -36,7 +36,7 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("tpo", new Tpo());
         commands.put("fly", new Fly());
         commands.put("fundamentals", new Fundamentals());
-        commands.put("socialspy", new Socialspy());
+        commands.put("socialspy", new Socialspy(plugin));
         commands.put("nuke", new Nuke());
         commands.put("bignuke", new BigNuke());
         commands.put("rename", new Rename());
@@ -59,7 +59,7 @@ public class Commands implements CommandExecutor, TabCompleter {
 
         // Player commands
         commands.put("ignore", new Ignore());
-        commands.put("msg", new Msg((Ignore) commands.get("ignore"), (Socialspy) commands.get("socialspy")));
+        commands.put("msg", new Msg(plugin, (Ignore) commands.get("ignore"), (Socialspy) commands.get("socialspy")));
         commands.put("reply", new Reply((Msg) commands.get("msg")));
         commands.put("tpa", new Tpa(config.getInt("tpa.expiresafter"), (Ignore) commands.get("ignore")));
         commands.put("rtp", new Rtp(plugin));

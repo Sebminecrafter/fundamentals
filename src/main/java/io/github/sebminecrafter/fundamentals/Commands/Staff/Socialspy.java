@@ -6,17 +6,29 @@ import io.github.sebminecrafter.fundamentals.IO.PlaceholderHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.*;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-public class Socialspy implements FundamentalCommand {
+public class Socialspy implements FundamentalCommand, Listener {
     private final List<UUID> spyingPlayers;
 
-    public Socialspy() {
+    public Socialspy(JavaPlugin plugin) {
         spyingPlayers = new ArrayList<>();
+
+        Bukkit.getPluginManager().registerEvents(this, plugin);
+    }
+
+    /** Socialspy ends when the staff member leaves. */
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        spyingPlayers.remove(event.getPlayer().getUniqueId());
     }
 
     @Override

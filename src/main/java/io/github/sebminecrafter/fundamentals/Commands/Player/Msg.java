@@ -9,6 +9,10 @@ import io.github.sebminecrafter.fundamentals.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,15 +20,22 @@ import java.util.UUID;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-public class Msg implements FundamentalCommand {
+public class Msg implements FundamentalCommand, Listener {
     private final Ignore ignore;
     private final Socialspy socialspy;
     private final Map<UUID, UUID> lastMessaged;
 
-    public Msg(Ignore ignore, Socialspy socialspy) {
+    public Msg(JavaPlugin plugin, Ignore ignore, Socialspy socialspy) {
         this.ignore = ignore;
         this.socialspy = socialspy;
         this.lastMessaged = new HashMap<>();
+
+        Bukkit.getPluginManager().registerEvents(this, plugin);
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        lastMessaged.remove(event.getPlayer().getUniqueId());
     }
 
     @Override
