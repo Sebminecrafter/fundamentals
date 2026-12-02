@@ -10,6 +10,10 @@ import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
@@ -18,7 +22,7 @@ import java.util.UUID;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-public class Tpa implements FundamentalCommand {
+public class Tpa implements FundamentalCommand, Listener {
     private final long requestExpiry;
     private final HashMap<UUID, UUID> tparequests;
     private final HashMap<UUID, UUID> tpahererequests;
@@ -26,13 +30,39 @@ public class Tpa implements FundamentalCommand {
     private final HashMap<UUID, BukkitTask> tpaheretasks;
     private final Ignore ignore;
 
-    public Tpa(long requestExpiry, Ignore ignore) {
+    public Tpa(JavaPlugin plugin, long requestExpiry, Ignore ignore) {
         this.requestExpiry = requestExpiry;
         this.tparequests = new HashMap<>();
         this.tpahererequests = new HashMap<>();
         this.tpatasks = new HashMap<>();
         this.tpaheretasks = new HashMap<>();
         this.ignore = ignore;
+
+        Bukkit.getPluginManager().registerEvents(this, plugin);
+    }
+
+    /** Drops requests sent to or by a player who leaves, so nothing is left waiting for them. */
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        UUID uuid = event.getPlayer().getUniqueId();
+
+        // As the receiver
+        tparequests.remove(uuid);
+        cancelTask(tpatasks, uuid);
+        tpahererequests.remove(uuid);
+        cancelTask(tpaheretasks, uuid);
+
+        // As the sender
+        UUID tpaReceiver = findKeyByValue(tparequests, uuid);
+        if (tpaReceiver != null) {
+            tparequests.remove(tpaReceiver);
+            cancelTask(tpatasks, tpaReceiver);
+        }
+        UUID tpaHereReceiver = findKeyByValue(tpahererequests, uuid);
+        if (tpaHereReceiver != null) {
+            tpahererequests.remove(tpaHereReceiver);
+            cancelTask(tpaheretasks, tpaHereReceiver);
+        }
     }
 
     @Override
