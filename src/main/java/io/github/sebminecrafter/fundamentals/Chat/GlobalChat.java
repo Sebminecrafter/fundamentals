@@ -23,7 +23,8 @@ import static io.github.sebminecrafter.fundamentals.Main.*;
 public class GlobalChat implements Listener {
     private final Ignore ignore;
     private final Pattern urlRegex;
-    private final Pattern disallowedRegex;
+    /** Compiled from the config, replaced when the config is reloaded. */
+    private volatile Pattern disallowedRegex;
 
     public GlobalChat(JavaPlugin plugin, Ignore ignore) {
         this.ignore = ignore;
@@ -77,6 +78,11 @@ public class GlobalChat implements Listener {
         return text.replace("\n", "").replace("\r", "");
     }
 
+    /** Applies changes to the chat filter in the config. */
+    public void reload() {
+        this.disallowedRegex = compileDisallowedRegex();
+    }
+
     private Pattern compileDisallowedRegex() {
         String regex = config.getString("enabled.chat.disallowedregex");
         // empty = no filter
@@ -108,7 +114,8 @@ public class GlobalChat implements Listener {
             return true;
         }
 
-        if (disallowedRegex != null && disallowedRegex.matcher(message).find()) {
+        Pattern disallowed = disallowedRegex;
+        if (disallowed != null && disallowed.matcher(message).find()) {
             Commands.safeSend(player, lang.getKey("chat.disallowed"));
             return true;
         }

@@ -32,6 +32,7 @@ public class Fundamentals implements FundamentalCommand {
                 }
                 config.loadConfig();
                 lang.loadConfig();
+                chat.reload();
                 ((Rules) commands.getCommand("rules")).reload();
                 ((Info) commands.getCommand("info")).reload();
                 logger.log(lang.getKey("staffcmds.fundamentals.reloadconfig.log", helper.getReplace()));
