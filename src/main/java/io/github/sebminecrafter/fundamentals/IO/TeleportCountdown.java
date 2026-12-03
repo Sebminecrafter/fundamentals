@@ -11,6 +11,7 @@ import java.util.function.Consumer;
  * Wrap for {@link Countdown} to run a movement/damage-check countdown
  * to teleport a player to (world, x, y, z, yaw, pitch)
  */
+@SuppressWarnings("unused")
 public class TeleportCountdown {
 
     private final Player player;
@@ -93,7 +94,10 @@ public class TeleportCountdown {
         Location now = player.getLocation();
         boolean moved = cancelOnMove && (now.getWorld() != startLocation.getWorld()
                 || now.distanceSquared(startLocation) > moveThresholdSquared);
-        boolean damaged = cancelOnDamage && player.getHealth() < startHealth;
+        double health = player.getHealth();
+        boolean damaged = cancelOnDamage && health < startHealth;
+        // Healing raises the mark, so damage is still noticed if the player regenerated first
+        startHealth = Math.max(startHealth, health);
         return moved || damaged;
     }
 
