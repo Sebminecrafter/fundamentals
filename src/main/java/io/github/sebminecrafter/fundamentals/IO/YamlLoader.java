@@ -119,6 +119,9 @@ public final class YamlLoader {
 
     private static void update(ConfigurationSection configuration, ConfigurationSection defaults) {
         for (String key : configuration.getKeys(false).toArray(new String[0])) {
+            // "removed" is where obsolete values are kept, it's not obsolete itself
+            if (key.equals("removed")) continue;
+
             if (!defaults.contains(key)) {
                 // Preserve obsolete values in a separate section
                 Object value = configuration.get(key);
@@ -141,7 +144,8 @@ public final class YamlLoader {
                 }
 
                 update(existingSection, defaultSection);
-            } else if (!configuration.contains(key)) {
+            } else if (!configuration.contains(key, true)) {
+                // (ignoring defaults, or this would be true for every key that is in the defaults)
                 configuration.set(key, defaults.get(key));
 
                 configuration.setComments(key, defaults.getComments(key));
