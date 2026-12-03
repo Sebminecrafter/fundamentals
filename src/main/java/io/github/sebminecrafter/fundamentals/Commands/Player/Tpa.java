@@ -23,15 +23,13 @@ import java.util.UUID;
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
 public class Tpa implements FundamentalCommand, Listener {
-    private final long requestExpiry;
     private final HashMap<UUID, UUID> tparequests;
     private final HashMap<UUID, UUID> tpahererequests;
     private final HashMap<UUID, BukkitTask> tpatasks;
     private final HashMap<UUID, BukkitTask> tpaheretasks;
     private final Ignore ignore;
 
-    public Tpa(JavaPlugin plugin, long requestExpiry, Ignore ignore) {
-        this.requestExpiry = requestExpiry;
+    public Tpa(JavaPlugin plugin, Ignore ignore) {
         this.tparequests = new HashMap<>();
         this.tpahererequests = new HashMap<>();
         this.tpatasks = new HashMap<>();
@@ -179,7 +177,7 @@ public class Tpa implements FundamentalCommand, Listener {
                 acceptTpRequest(receiver);
             } else {
                 BukkitTask task = Bukkit.getScheduler().runTaskLater(Main.getPlugin(Main.class), () ->
-                        expireTpRequest(receiver.getUniqueId(), sender.getUniqueId()), requestExpiry);
+                        expireTpRequest(receiver.getUniqueId(), sender.getUniqueId()), config.getInt("tpa.expiresafter"));
                 tpatasks.put(receiver.getUniqueId(), task);
             }
         }
@@ -207,7 +205,7 @@ public class Tpa implements FundamentalCommand, Listener {
             Commands.safeSend(receiver, lang.getKey("cmds.tpa.request.tpahere.receive", helper.getReplace()));
 
             BukkitTask task = Bukkit.getScheduler().runTaskLater(Main.getPlugin(Main.class), () ->
-                    expireTpHereRequest(receiver.getUniqueId(), sender.getUniqueId()), requestExpiry);
+                    expireTpHereRequest(receiver.getUniqueId(), sender.getUniqueId()), config.getInt("tpa.expiresafter"));
             tpaheretasks.put(receiver.getUniqueId(), task);
         }
     }

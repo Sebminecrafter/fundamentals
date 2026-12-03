@@ -61,7 +61,7 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("ignore", new Ignore());
         commands.put("msg", new Msg(plugin, (Ignore) commands.get("ignore"), (Socialspy) commands.get("socialspy")));
         commands.put("reply", new Reply((Msg) commands.get("msg")));
-        commands.put("tpa", new Tpa(plugin, config.getInt("tpa.expiresafter"), (Ignore) commands.get("ignore")));
+        commands.put("tpa", new Tpa(plugin, (Ignore) commands.get("ignore")));
         commands.put("rtp", new Rtp(plugin));
         commands.put("home", new Homes(plugin));
         commands.put("warp", new Warps(plugin));
