@@ -5,10 +5,17 @@ import org.jspecify.annotations.NonNull;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
 import java.util.logging.*;
 
 public class Logging {
+    /** The log file is moved to Fundamentals.log.1 on startup when it is larger than this */
+    private static final long MAX_LOG_BYTES = 5L * 1024 * 1024;
+    /** How many old log files (Fundamentals.log.1, .2, ...) are kept */
+    private static final int OLD_LOGS_TO_KEEP = 3;
+
     private final Logger logger;
     private final Logger secondaryLogger;
     private FileHandler fileHandler;
@@ -19,6 +26,7 @@ public class Logging {
         // This logger is only for the log file, the console already gets the message from the plugin logger
         secondaryLogger.setUseParentHandlers(false);
         File logFile = new File(plugin.getDataFolder(), "Fundamentals.log");
+        rotateIfLarge(logFile);
         try {
             if (logFile.createNewFile()) {
                 log("Created log file.");
@@ -34,6 +42,28 @@ public class Logging {
         } catch (SecurityException | IOException e) {
             logger.severe(Arrays.toString(e.getStackTrace()));
         }
+    }
+
+    /** Starts a new log file if the current one is large, so it doesn't grow forever. */
+    private void rotateIfLarge(File logFile) {
+        if (!logFile.exists() || logFile.length() < MAX_LOG_BYTES) return;
+
+        try {
+            Files.deleteIfExists(oldLog(logFile, OLD_LOGS_TO_KEEP).toPath());
+            for (int i = OLD_LOGS_TO_KEEP - 1; i >= 1; i--) {
+                File older = oldLog(logFile, i);
+                if (older.exists()) {
+                    Files.move(older.toPath(), oldLog(logFile, i + 1).toPath(), StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+            Files.move(logFile.toPath(), oldLog(logFile, 1).toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            log(Level.WARNING, "Failed to rotate the log file: " + e.getMessage());
+        }
+    }
+
+    private static File oldLog(File logFile, int number) {
+        return new File(logFile.getParentFile(), logFile.getName() + "." + number);
     }
 
     public void closeFileHandler() {
