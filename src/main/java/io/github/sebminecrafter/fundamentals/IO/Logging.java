@@ -16,6 +16,8 @@ public class Logging {
     public Logging(@NonNull JavaPlugin plugin) {
         logger = plugin.getLogger();
         secondaryLogger = Logger.getLogger("Fundamentals Logger");
+        // This logger is only for the log file, the console already gets the message from the plugin logger
+        secondaryLogger.setUseParentHandlers(false);
         File logFile = new File(plugin.getDataFolder(), "Fundamentals.log");
         try {
             if (logFile.createNewFile()) {
@@ -62,8 +64,8 @@ public class Logging {
     public void log(Level level, String message) {
         message = stripColors(message);
 
-        if (logger != null && logger.isLoggable(level)) {
-            logger.log(level, message);
+        if (logger != null) {
+            if (logger.isLoggable(level)) logger.log(level, message);
         } else {
             System.out.println("[Fundamentals - " + level + "]: " + message);
         }
