@@ -113,16 +113,13 @@ public class Freeze implements FundamentalCommand, Listener {
         if (frozenState == null)
             return;
         Location to = event.getTo();
-        // Only block pos changes, not cam
+        // Rotation-only events are still allowed.
         Location frozenLocation = frozenState.location();
         if (to != null && (!Objects.equals(frozenLocation.getWorld(), to.getWorld())
                 || frozenLocation.getX() != to.getX()
                 || frozenLocation.getY() != to.getY()
                 || frozenLocation.getZ() != to.getZ())) {
-            Location corrected = frozenLocation.clone();
-            corrected.setYaw(to.getYaw());
-            corrected.setPitch(to.getPitch());
-            event.setTo(corrected);
+            event.setCancelled(true);
         }
     }
 

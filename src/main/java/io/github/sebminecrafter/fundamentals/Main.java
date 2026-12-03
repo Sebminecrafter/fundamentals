@@ -104,6 +104,8 @@ public final class Main extends JavaPlugin {
             if (commands.getCommand("skull")     instanceof Skull sk)    sk.cleanup();
         }
 
+        if (offlinePlayerCache != null) offlinePlayerCache.close();
+
         if (logger != null) {
             if (lang != null) logger.log(lang.getKey("stopped"));
             // Close logger
