@@ -9,6 +9,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.function.Supplier;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
@@ -16,12 +17,16 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 public class BookLoader {
     private final static int MAX_LENGTH = 1024;
     private final File file;
-    private final String title;
-    private final String author;
+    private final Supplier<String> title;
+    private final Supplier<String> author;
     private String text;
     private ItemStack currentBook;
 
-    public BookLoader(File file, String title, String author) {
+    /**
+     * @param title  gets the title each time the book is loaded, so a lang reload applies to it
+     * @param author gets the author each time the book is loaded
+     */
+    public BookLoader(File file, Supplier<String> title, Supplier<String> author) {
         this.file = file;
         this.title = title;
         this.author = author;
@@ -43,8 +48,8 @@ public class BookLoader {
             currentBook = currentBook == null ? book : currentBook;
             return;
         }
-        meta.setTitle(title);
-        meta.setAuthor(author);
+        meta.setTitle(title.get());
+        meta.setAuthor(author.get());
 
         // Iterate through rules text and form book
         int length = 0;

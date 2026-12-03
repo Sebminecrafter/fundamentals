@@ -19,7 +19,7 @@ public class Info implements FundamentalCommand {
         File infoFile = new File(plugin.getDataFolder(), "info.txt");
         if (!infoFile.exists()) plugin.saveResource("info.txt", false);
 
-        bookLoader = new BookLoader(infoFile, lang.getKey("cmds.info.title"), lang.getKey("cmds.info.author"));
+        bookLoader = new BookLoader(infoFile, () -> lang.getKey("cmds.info.title"), () -> lang.getKey("cmds.info.author"));
         bookLoader.load();
     }
 

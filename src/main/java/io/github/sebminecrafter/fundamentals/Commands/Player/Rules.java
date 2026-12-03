@@ -19,7 +19,7 @@ public class Rules implements FundamentalCommand {
         File rulesFile = new File(plugin.getDataFolder(), "rules.txt");
         if (!rulesFile.exists()) plugin.saveResource("rules.txt", false);
 
-        bookLoader = new BookLoader(rulesFile, lang.getKey("cmds.rules.title"), lang.getKey("cmds.rules.author"));
+        bookLoader = new BookLoader(rulesFile, () -> lang.getKey("cmds.rules.title"), () -> lang.getKey("cmds.rules.author"));
         bookLoader.load();
     }
 
