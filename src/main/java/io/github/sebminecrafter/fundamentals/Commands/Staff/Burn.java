@@ -28,7 +28,7 @@ public class Burn implements FundamentalCommand {
 
         // Using a long so a large number of seconds doesn't overflow
         long fireTicks = target.getFireTicks() + secs * 20L;
-        target.setFireTicks((int) Math.max(0, Math.min(Integer.MAX_VALUE, fireTicks)));
+        target.setFireTicks(Math.clamp(fireTicks, 0, Integer.MAX_VALUE));
 
         return true;
     }
