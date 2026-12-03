@@ -31,7 +31,7 @@ public class Heal implements FundamentalCommand {
         AttributeInstance healthAttribute = player.getAttribute(Attribute.MAX_HEALTH);
         double health = 20;
         if (healthAttribute != null) {
-            health = healthAttribute.getBaseValue();
+            health = healthAttribute.getValue();
         }
         player.setHealth(health);
         PlaceholderHelper helper = new PlaceholderHelper();
