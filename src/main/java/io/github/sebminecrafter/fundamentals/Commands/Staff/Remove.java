@@ -63,7 +63,8 @@ public class Remove implements FundamentalCommand {
         } else if (args.length == 1) {
             String input = args[0];
 
-            if (!input.matches("\\d*")) {
+            // Digits only, and short enough to not overflow below
+            if (!input.matches("\\d{0,6}")) {
                 return List.of();
             }
 
