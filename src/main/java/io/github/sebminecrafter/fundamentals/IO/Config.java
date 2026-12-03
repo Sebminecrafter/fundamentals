@@ -11,6 +11,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
 
+/**
+ * The plugin config. Chat and server list ping handlers read it from other threads while the main thread can
+ * change it (reloading, enabling and disabling commands), so everything that touches the YAML is synchronized.
+ */
 public class Config {
     private YamlConfiguration config;
     private final File file;
@@ -25,7 +29,11 @@ public class Config {
     }
 
     public void loadConfig() {
-        this.config = YamlLoader.load(plugin, logger, "config.yml");
+        // Read the file outside the lock, so other threads aren't blocked by it
+        YamlConfiguration loaded = YamlLoader.load(plugin, logger, "config.yml");
+        synchronized (this) {
+            this.config = loaded;
+        }
     }
 
     public boolean isEnabled(String path) {
@@ -33,12 +41,12 @@ public class Config {
         return getBoolean("enabled."+path);
     }
 
-    public void setEnabled(String path, boolean value) {
+    public synchronized void setEnabled(String path, boolean value) {
         config.set("enabled."+path, value);
         saveConfig();
     }
 
-    public void saveConfig() {
+    public synchronized void saveConfig() {
         try {
             config.save(file);
         } catch (IOException e) {
@@ -47,19 +55,19 @@ public class Config {
         }
     }
 
-    public String getString(String path) {
+    public synchronized String getString(String path) {
         return config.getString(path);
     }
-    public int getInt(String path) {
+    public synchronized int getInt(String path) {
         return config.getInt(path);
     }
-    public boolean getBoolean(String path) {
+    public synchronized boolean getBoolean(String path) {
         return config.getBoolean(path);
     }
-    public ConfigurationSection getConfigurationSection(String s) {
+    public synchronized ConfigurationSection getConfigurationSection(String s) {
         return config.getConfigurationSection(s);
     }
-    public List<String> getStringList(String path) {
+    public synchronized List<String> getStringList(String path) {
         return config.getStringList(path);
     }
 }

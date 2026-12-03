@@ -23,7 +23,8 @@ public class Lang {
     private final LegacyComponentSerializer legacy;
     private final Pattern GRADIENT;
     private final boolean papi_enabled;
-    private YamlConfiguration config;
+    /** Replaced as a whole when reloading and never changed after, so it can be read from other threads. */
+    private volatile YamlConfiguration config;
 
     public Lang(JavaPlugin plugin) {
         this.plugin = plugin;
