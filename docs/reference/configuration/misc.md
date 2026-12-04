@@ -11,11 +11,19 @@ time-format: "EEEE, LLLL d, yyyy, h:mm a (zz)"
 
 | Key               | Purpose                                                           |
 |-------------------|-------------------------------------------------------------------|
-| `log-time-format` | Timestamp format used by the console log formatter                |
+| `log-time-format` | Timestamp format used in the log file (`Fundamentals.log`)        |
 | `time-format`     | Human-readable date format used in commands and time placeholders |
 
 The values follow Java `SimpleDateFormat` patterns.
 For example, `MM` is the month, `dd` is the day, and `yyyy` is the four-digit year.
+
+If `log-time-format` is missing or isn't a valid pattern, `MM/dd/yyyy HH:mm:ss` is used instead.
+
+## Log file
+
+Fundamentals writes what it logs to `plugins/Fundamentals/Fundamentals.log`.
+When the server starts and this file is larger than 5 MB, it is renamed to `Fundamentals.log.1`
+and a new file is started. The three most recent old files (`.1` to `.3`) are kept.
 
 ## Config version
 
