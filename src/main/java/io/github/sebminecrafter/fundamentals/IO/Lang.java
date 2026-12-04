@@ -8,8 +8,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.jspecify.annotations.NonNull;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -49,8 +49,8 @@ public class Lang {
         StringBuilder gb = new StringBuilder();
         while (m.find()) {
             String[] stopHex = m.group(1).substring(1).split(":");
-            List<Color> stops = new ArrayList<>();
-            for (String h : stopHex) stops.add(new Color(Integer.parseInt(h.substring(1), 16)));
+            List<Integer> stops = new ArrayList<>();
+            for (String h : stopHex) stops.add(Integer.parseInt(h.substring(1), 16));
 
             String text = m.group(2);
             List<Integer> vis = new ArrayList<>();
@@ -64,15 +64,7 @@ public class Lang {
             for (int p = 0; p < vis.size(); p++) {
                 int idx = vis.get(p);
                 grad.append(text, last, idx);
-                double t = vis.size() == 1 ? 0 : (double) p / (vis.size() - 1);
-                double s = t * (stops.size() - 1);
-                int lo = (int) s, hi = Math.min(lo + 1, stops.size() - 1);
-                double f = s - lo;
-                Color a = stops.get(lo), b = stops.get(hi);
-                int r = (int) Math.round(a.getRed()   + (b.getRed()   - a.getRed())   * f);
-                int g = (int) Math.round(a.getGreen() + (b.getGreen() - a.getGreen()) * f);
-                int bl = (int) Math.round(a.getBlue()  + (b.getBlue()  - a.getBlue())  * f);
-                String hex = String.format("%06X", new Color(r, g, bl).getRGB() & 0xFFFFFF);
+                String hex = getHex(vis, p, stops);
                 StringBuilder code = new StringBuilder("§x");
                 for (char ch : hex.toCharArray()) code.append('§').append(ch);
                 grad.append(code).append(text.charAt(idx));
@@ -90,6 +82,23 @@ public class Lang {
 
         // 3. Translate & codes last so § never enters MiniMessage's parser
         return ChatColor.translateAlternateColorCodes('&', afterMini);
+    }
+
+    private static @NonNull String getHex(List<Integer> vis, double p, List<Integer> stops) {
+        double t = vis.size() == 1 ? 0 : p / (vis.size() - 1);
+        double s = t * (stops.size() - 1);
+        int lo = (int) s, hi = Math.min(lo + 1, stops.size() - 1);
+        double f = s - lo;
+        int a = stops.get(lo), b = stops.get(hi);
+        int r = lerp((a >> 16) & 0xFF, (b >> 16) & 0xFF, f);
+        int g = lerp((a >> 8) & 0xFF, (b >> 8) & 0xFF, f);
+        int bl = lerp(a & 0xFF, b & 0xFF, f);
+        return String.format("%06X", (r << 16) | (g << 8) | bl);
+    }
+
+    /** The value {@code f} (0 to 1) of the way from {@code from} to {@code to}, for one color channel */
+    private static int lerp(int from, int to, double f) {
+        return (int) Math.round(from + (to - from) * f);
     }
 
     /** Get the translation for `key`
