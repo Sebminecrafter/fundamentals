@@ -58,6 +58,6 @@ class PlaceholderHelperTest {
 
         assertEquals(Map.of("trusted", "1"), helper.getReplace());
         assertEquals(Map.of("typed", "2"), helper.getLiterals());
-        assertTrue(helper.getReplace().get("typed") == null);
+        assertNull(helper.getReplace().get("typed"));
     }
 }
