@@ -15,18 +15,17 @@ and is planned to migrate to Paper in the future.
   (`Commands/`, `Chat/`, `IO/`, `Checks/`, `Other/`)
 - Resources: `src/main/resources/` (`plugin.yml`, `config.yml`, `lang.yml`)
 - Docs: `docs/` (built with Zensical, see `zensical.toml`)
-- Roadmap: `TODO.md`
+- Roadmap + Plans: `TODO.md`
 
 ## Core rules
 
 ### 1. Human audit is required
 
 - All AI-generated changes must be reviewed by a human maintainer before being merged.
-  Never merge your own work or bypass review.
+  Never merge/push your own work or bypass review.
 - Never push directly to `main` - work on a branch and open a pull request or create a `.PATCH`.
-- Do not alter CI workflows, release workflows, or repository settings
-  to skip checks or reviews.
-- If you are unsure about something, **stop and ask**. Do not guess and hope the review catches it.
+- Do not alter any workflows or settings to avoid checks or reviews.
+- If you are unsure about something, **stop and ask**. Do not make guesses and hope a review catches it.
 - Flag anything the reviewer should look at closely: security-sensitive code, permission checks,
   file/data handling, and anything you could not test.
 
