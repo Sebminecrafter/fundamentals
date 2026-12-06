@@ -1,5 +1,6 @@
 package io.github.sebminecrafter.fundamentals.IO;
 
+import io.github.sebminecrafter.fundamentals.TestLog;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
@@ -12,11 +13,13 @@ class CooldownsTest {
 
     @Test
     void thereIsNoCooldownBeforeOneStarts() {
+        TestLog.log("Cooldowns: there is no cooldown before one starts");
         assertEquals(0, Cooldowns.remainingSeconds("no-cooldown", UUID.randomUUID(), 10));
     }
 
     @Test
     void aStartedCooldownCountsDown() {
+        TestLog.log("Cooldowns: a started cooldown counts down");
         UUID player = UUID.randomUUID();
         Cooldowns.start("started", player, 10);
 
@@ -26,6 +29,7 @@ class CooldownsTest {
 
     @Test
     void cooldownsAreSeparatePerPlayerAndPerKey() {
+        TestLog.log("Cooldowns: cooldowns are separate per player and per key");
         UUID player = UUID.randomUUID();
         Cooldowns.start("separate-a", player, 10);
 
@@ -35,6 +39,7 @@ class CooldownsTest {
 
     @Test
     void aCooldownOfZeroOrLessIsDisabled() {
+        TestLog.log("Cooldowns: a cooldown of zero or less is disabled");
         UUID player = UUID.randomUUID();
 
         Cooldowns.start("disabled", player, 0);
@@ -48,6 +53,7 @@ class CooldownsTest {
 
     @Test
     void aCooldownEndsOnceItsTimeIsUp() throws InterruptedException {
+        TestLog.log("Cooldowns: a cooldown ends once its time is up");
         UUID player = UUID.randomUUID();
         Cooldowns.start("expires", player, 1);
         assertTrue(Cooldowns.remainingSeconds("expires", player, 1) >= 1);
