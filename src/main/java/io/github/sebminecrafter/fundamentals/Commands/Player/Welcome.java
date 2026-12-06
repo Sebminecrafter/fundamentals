@@ -59,7 +59,7 @@ public class Welcome implements FundamentalCommand, Listener {
             return true;
         }
         UUID welcomer = sender instanceof Player senderPlayer ? senderPlayer.getUniqueId() : CONSOLE;
-        if (!welcomedBy.computeIfAbsent(player.getUniqueId(), id -> new HashSet<>()).add(welcomer)) {
+        if (!welcomedBy.computeIfAbsent(player.getUniqueId(), _ -> new HashSet<>()).add(welcomer)) {
             Commands.safeSend(sender, lang.getKey("cmds.welcome.alreadywelcomed"));
             return true;
         }
