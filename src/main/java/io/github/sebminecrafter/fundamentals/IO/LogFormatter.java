@@ -16,8 +16,12 @@ class LogFormatter extends java.util.logging.Formatter {
 
     /** The time in the configured format. A missing or invalid format must not stop messages from being logged. */
     private static String timestamp() {
+        return timestamp(config == null ? null : config.getString("log-time-format"));
+    }
+
+    /** The time in {@code pattern}, or in the default format if the pattern is {@code null} or invalid. */
+    static String timestamp(String pattern) {
         try {
-            String pattern = config == null ? null : config.getString("log-time-format");
             if (pattern != null) return new Time(pattern).toString();
         } catch (IllegalArgumentException e) {
             // Invalid pattern, use the default

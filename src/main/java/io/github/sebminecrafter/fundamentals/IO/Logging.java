@@ -46,20 +46,31 @@ public class Logging {
 
     /** Starts a new log file if the current one is large, so it doesn't grow forever. */
     private void rotateIfLarge(File logFile) {
-        if (!logFile.exists() || logFile.length() < MAX_LOG_BYTES) return;
-
         try {
-            Files.deleteIfExists(oldLog(logFile, OLD_LOGS_TO_KEEP).toPath());
-            for (int i = OLD_LOGS_TO_KEEP - 1; i >= 1; i--) {
-                File older = oldLog(logFile, i);
-                if (older.exists()) {
-                    Files.move(older.toPath(), oldLog(logFile, i + 1).toPath(), StandardCopyOption.REPLACE_EXISTING);
-                }
-            }
-            Files.move(logFile.toPath(), oldLog(logFile, 1).toPath(), StandardCopyOption.REPLACE_EXISTING);
+            rotateIfLarge(logFile, MAX_LOG_BYTES, OLD_LOGS_TO_KEEP);
         } catch (IOException e) {
             log(Level.WARNING, "Failed to rotate the log file: " + e.getMessage());
         }
+    }
+
+    /**
+     * If {@code logFile} is at least {@code maxBytes}, renames it to {@code <name>.1}. The old log files are moved
+     * up one number first (.1 to .2, and so on), and the one that would pass {@code oldLogsToKeep} is deleted.
+     *
+     * @return whether the file was rotated
+     */
+    static boolean rotateIfLarge(File logFile, long maxBytes, int oldLogsToKeep) throws IOException {
+        if (!logFile.exists() || logFile.length() < maxBytes) return false;
+
+        Files.deleteIfExists(oldLog(logFile, oldLogsToKeep).toPath());
+        for (int i = oldLogsToKeep - 1; i >= 1; i--) {
+            File older = oldLog(logFile, i);
+            if (older.exists()) {
+                Files.move(older.toPath(), oldLog(logFile, i + 1).toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+        }
+        Files.move(logFile.toPath(), oldLog(logFile, 1).toPath(), StandardCopyOption.REPLACE_EXISTING);
+        return true;
     }
 
     private static File oldLog(File logFile, int number) {
@@ -75,7 +86,8 @@ public class Logging {
         }
     }
 
-    private String stripColors(String message) {
+    /** Removes the formatting codes (§c, §l, ...) so the logs are plain text. */
+    static String stripColors(String message) {
         return message.replaceAll("(?i)§[0-9A-FK-ORX]", "");
     }
 
