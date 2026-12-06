@@ -47,7 +47,7 @@ None currently in development
 - [ ] Proper offline players for invsee/ecsee (hard to implement because of nbt data storage)
 - [ ] Teams (`/faction`(s) or `/group`(s))
 - [ ] Mail commands + system
-- [ ] Plugin unit tests (MockBukkit / JUnit)
+- [x] Plugin unit tests - Currently only JUnit, need to add MockBukkit (commands/events)
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.
 - [ ] Kits? - Feedback wanted
@@ -64,7 +64,7 @@ on GitHub
 
 ### Notices
 
-- Update Checker untested
+- Update Checker's download and install steps are untested (version/file logic has tests)
 - Full Essentials compatibility is not guaranteed as to not replace default Minecraft commands
 
 ### Future Plans / Roadmap
