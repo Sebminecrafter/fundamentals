@@ -183,7 +183,10 @@ cmds:
   seen: "&d%player%&5 was last seen at &e%time%"
 
   # Hat command, puts item in hand on head
-  hat: "&5Plop!"
+  hat:
+    success: "&5Plop!"
+    # When the current helmet has Curse of Binding and the player isn't in Creative, they can't use /hat
+    binding: "&cYour helmet has Curse of Binding!"
 
   # Depth command, can use %depth% placeholder
   depth: "&5Your current distance from sea level is: &e&l%depth%"
