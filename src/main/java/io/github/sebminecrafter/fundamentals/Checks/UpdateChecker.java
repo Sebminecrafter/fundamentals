@@ -73,9 +73,7 @@ public class UpdateChecker {
     }
 
     private void run(CommandSender sender, boolean install) {
-        String serverVersion = Bukkit.getBukkitVersion()
-                .split("-")[0]
-                .replaceFirst("\\.build\\.\\d+$", "");
+        String serverVersion = serverVersionFrom(Bukkit.getBukkitVersion());
         String currentVersion = plugin.getDescription().getVersion();
 
         if (!MC_VERSION.matcher(serverVersion).matches()
@@ -166,34 +164,13 @@ public class UpdateChecker {
             JsonArray versions = JsonParser.parseString(response.body())
                     .getAsJsonArray();
 
-            String latestVersion = null;
-            JsonObject latestObject = null;
+            JsonObject latestObject = findLatestCompatible(versions, serverVersion);
 
-            for (int i = 0; i < versions.size(); i++) {
-                JsonObject version = versions.get(i).getAsJsonObject();
-                String versionNumber = version.get("version_number").getAsString();
-
-                if (!VERSION.matcher(versionNumber).matches()) {
-                    continue;
-                }
-
-                JsonArray gameVersions = version.getAsJsonArray("game_versions");
-
-                if (!supportsServer(gameVersions, serverVersion)) {
-                    continue;
-                }
-
-                if (latestVersion == null
-                        || isNewerPluginVersion(versionNumber, latestVersion)) {
-                    latestVersion = versionNumber;
-                    latestObject = version;
-                }
-            }
-
-            if (latestVersion == null) {
+            if (latestObject == null) {
                 sendKey(sender, Level.INFO, "update-checker.none-compatible");
                 return Optional.empty();
             }
+            String latestVersion = latestObject.get("version_number").getAsString();
 
             if (isNewerPluginVersion(latestVersion, currentVersion)) {
                 if (latestVersion.equals(stagedVersion)) {
@@ -224,7 +201,51 @@ public class UpdateChecker {
         }
     }
 
-    private boolean supportsServer(JsonArray gameVersions, String serverVersion) {
+    /**
+     * Gets the Minecraft version from {@link Bukkit#getBukkitVersion()}, like {@code 1.21.3} from
+     * {@code 1.21.3-R0.1-SNAPSHOT}.
+     */
+    static String serverVersionFrom(String bukkitVersion) {
+        return bukkitVersion
+                .split("-")[0]
+                .replaceFirst("\\.build\\.\\d+$", "");
+    }
+
+    /**
+     * Finds the newest release in {@code versions} (the version list of a Modrinth project)
+     * that supports {@code serverVersion}. Versions with a version number that isn't valid are skipped.
+     *
+     * @return the version, or {@code null} if there is none
+     */
+    static JsonObject findLatestCompatible(JsonArray versions, String serverVersion) {
+        String latestVersion = null;
+        JsonObject latestObject = null;
+
+        for (int i = 0; i < versions.size(); i++) {
+            JsonObject version = versions.get(i).getAsJsonObject();
+            String versionNumber = version.get("version_number").getAsString();
+
+            if (!VERSION.matcher(versionNumber).matches()) {
+                continue;
+            }
+
+            JsonArray gameVersions = version.getAsJsonArray("game_versions");
+
+            if (!supportsServer(gameVersions, serverVersion)) {
+                continue;
+            }
+
+            if (latestVersion == null
+                    || isNewerPluginVersion(versionNumber, latestVersion)) {
+                latestVersion = versionNumber;
+                latestObject = version;
+            }
+        }
+
+        return latestObject;
+    }
+
+    static boolean supportsServer(JsonArray gameVersions, String serverVersion) {
         if (gameVersions == null) {
             return false;
         }
@@ -244,7 +265,7 @@ public class UpdateChecker {
         return false;
     }
 
-    private int compareVersion(String a, String b) {
+    static int compareVersion(String a, String b) {
         return Long.compare(
                 minecraftVersionNumber(a),
                 minecraftVersionNumber(b)
@@ -260,7 +281,7 @@ public class UpdateChecker {
     }
 
     /** Get time-like number from mc version string */
-    private long minecraftVersionNumber(String version) {
+    static long minecraftVersionNumber(String version) {
         String lower = version.toLowerCase(Locale.ROOT);
 
         Matcher snapshot = SNAPSHOT.matcher(lower);
@@ -292,7 +313,7 @@ public class UpdateChecker {
                 + stage;
     }
 
-    private boolean isNewerPluginVersion(String a, String b) {
+    static boolean isNewerPluginVersion(String a, String b) {
         Matcher first = VERSION.matcher(a);
         Matcher second = VERSION.matcher(b);
 
@@ -370,7 +391,7 @@ public class UpdateChecker {
         }
     }
 
-    private JsonObject getPrimaryFile(JsonObject version) throws IOException {
+    static JsonObject getPrimaryFile(JsonObject version) throws IOException {
         JsonArray files = version.getAsJsonArray("files");
         if (files == null || files.isEmpty()) throw new IOException("Version has no files");
 
@@ -422,7 +443,7 @@ public class UpdateChecker {
         }
     }
 
-    private static String sha512(Path file) throws IOException {
+    static String sha512(Path file) throws IOException {
         try (InputStream in = Files.newInputStream(file)) {
             MessageDigest md = MessageDigest.getInstance("SHA-512");
             byte[] buf = new byte[8192];
