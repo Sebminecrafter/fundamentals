@@ -72,6 +72,8 @@ cmds:
     send: "&1%player% &5welcomes &1&l%other%&5!"
     # No placeholders, error message
     hasplayedbefore: "&cIt's not the player's first time!"
+    # No placeholders, error message - the same player can only welcome the same newcomer once
+    alreadywelcomed: "&cYou've already welcomed that player!"
 
   # Home command
   home:

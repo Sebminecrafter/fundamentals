@@ -65,7 +65,7 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("rtp", new Rtp(plugin));
         commands.put("home", new Homes(plugin));
         commands.put("warp", new Warps(plugin));
-        commands.put("welcome", new Welcome());
+        commands.put("welcome", new Welcome(plugin));
         commands.put("enderchest", new Enderchest());
         commands.put("ping", new Ping());
         commands.put("sudo", new Sudo());
