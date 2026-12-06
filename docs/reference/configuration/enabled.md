@@ -3,27 +3,15 @@
 The `enabled` section controls which major modules and commands Fundamentals loads.
 Set a value to `true` to enable it or `false` to disable it.
 
-```yaml
-enabled:
-  server-motd: true
-  checks:
-    opchecker: true
-    updatechecker: true
-    autoupdate: false
-  cmds:
-    tpa: true
-    rtp: true
-  chat:
-    globalchat: true
-```
+{{ config_snippet("enabled.checks", 2, 10) }}
 
 ## Server checks
 
-| Key                            | Default | Purpose                                |
-|--------------------------------|---------|----------------------------------------|
-| `enabled.checks.opchecker`     | `true`  | Checks for player operator changes     |
-| `enabled.checks.updatechecker` | `true`  | Checks for updates at plugin startup   |
-| `enabled.checks.autoupdate`    | `false` | Downloads updates for the next restart |
+| Key                            | Default                                            | Purpose                                |
+|--------------------------------|----------------------------------------------------|----------------------------------------|
+| `enabled.checks.opchecker`     | {{ config_value("enabled.checks.opchecker") }}     | Checks for player operator changes     |
+| `enabled.checks.updatechecker` | {{ config_value("enabled.checks.updatechecker") }} | Checks for updates at plugin startup   |
+| `enabled.checks.autoupdate`    | {{ config_value("enabled.checks.autoupdate") }}    | Downloads updates for the next restart |
 
 See [OpChecker](../../features/opchecker/) and [Update Checker](../../features/updatechecker/).
 

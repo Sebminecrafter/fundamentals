@@ -16,8 +16,8 @@ Each specific category is ordered from easiest to implement to hardest to implem
 |       Meaning       |    Symbol    |
 |:-------------------:|:------------:|
 | Already implemented | **not here** |
-|         WIP         |      ☑      |
-|     Not started     |      ☐      |
+|         WIP         |      ☑       |
+|     Not started     |      ☐       |
 
 ## Features
 
@@ -40,6 +40,8 @@ None currently in development
 
 ### General features
 
+- [ ] Separate regex filters for chat instead of one long one,
+      also make the default regex more lenient.
 - [ ] Commands on first join
 - [ ] Simple custom commands system - Feedback wanted
 - [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)

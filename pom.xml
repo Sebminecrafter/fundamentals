@@ -91,6 +91,8 @@
                                         quiet="true"/>
                                 <delete dir="${project.build.directory}"
                                         quiet="true"/>
+                                <delete dir="**/__pycache__"
+                                        quiet="true"/>
                             </target>
                         </configuration>
                     </execution>

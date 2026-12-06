@@ -2,30 +2,18 @@
 
 Chat features and filtering are configured under `enabled.chat`.
 
-```yaml
-enabled:
-  # ...
-  chat:
-    globalchat: true
-    customjl: true
-    customdeaths: true
-    motd: true
-    allowlinks: false
-    colors: true
-    needpermforcolors: false
-    disallowedregex: "..."
-```
+{{ config_snippet("enabled.chat", 1, 12) }}
 
-| Key                 | Default          | Purpose                                                   |
-|---------------------|------------------|-----------------------------------------------------------|
-| `globalchat`        | `true`           | Enables Fundamentals global chat handling                 |
-| `customjl`          | `true`           | Enables custom join/leave messages                        |
-| `customdeaths`      | `true`           | Enables custom death messages                             |
-| `motd`              | `true`           | Enables the join MOTD (message of the day)                |
-| `allowlinks`        | `false`          | Allows messages matching a URL pattern                    |
-| `colors`            | `true`           | Enables automatic MiniMessage and legacy color formatting |
-| `needpermforcolors` | `false`          | Whether to require a permission to use colors in chat     |
-| `disallowedregex`   | check config.yml | Regex used to block disallowed language                   |
+| Key                 | Default                                              | Purpose                                                   |
+|---------------------|------------------------------------------------------|-----------------------------------------------------------|
+| `globalchat`        | {{ config_value("enabled.chat.globalchat") }}        | Enables Fundamentals global chat handling                 |
+| `customjl`          | {{ config_value("enabled.chat.customjl") }}          | Enables custom join/leave messages                        |
+| `customdeaths`      | {{ config_value("enabled.chat.customdeaths") }}      | Enables custom death messages                             |
+| `motd`              | {{ config_value("enabled.chat.motd") }}              | Enables the join MOTD (message of the day)                |
+| `allowlinks`        | {{ config_value("enabled.chat.allowlinks") }}        | Allows messages matching a URL pattern                    |
+| `colors`            | {{ config_value("enabled.chat.colors") }}            | Enables automatic MiniMessage and legacy color formatting |
+| `needpermforcolors` | {{ config_value("enabled.chat.needpermforcolors") }} | Whether to require a permission to use colors in chat     |
+| `disallowedregex`   | see above                                            | Regex used to block disallowed language                   |
 
 When `needpermforcolors` is `true`, players need `fundamentals.player.chat.colors` to use colors.
 See [Permissions](../permissions/) for the complete permission reference.

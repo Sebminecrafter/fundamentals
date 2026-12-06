@@ -2,12 +2,7 @@
 
 The `sounds` section maps plugin events to Minecraft sound IDs.
 
-```yaml
-sounds:
-  countdown: "block.note_block.hat"
-  canceled: "entity.villager.no"
-  teleport: "entity.player.teleport"
-```
+{{ config_snippet("sounds", 2, 15) }}
 
 Use Minecraft sound IDs such as `block.note_block.hat` or `entity.player.teleport`.
 No file or resource pack is required.

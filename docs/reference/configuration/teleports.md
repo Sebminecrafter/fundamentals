@@ -4,53 +4,38 @@ TPA, home, and warp behavior is configured by separate sections.
 
 ## TPA
 
-| Key                | Default | Purpose                                  |
-|--------------------|---------|------------------------------------------|
-| `tpa.delay`        | `5`     | Countdown before teleporting, in seconds |
-| `tpa.cooldown`     | `30`    | Per-player cooldown, in seconds          |
-| `tpa.expiresafter` | `600`   | Request lifetime in ticks (30 seconds)   |
+| Key                | Default                                | Purpose                                  |
+|--------------------|----------------------------------------|------------------------------------------|
+| `tpa.delay`        | {{ config_value("tpa.delay") }}        | Countdown before teleporting, in seconds |
+| `tpa.cooldown`     | {{ config_value("tpa.cooldown") }}     | Per-player cooldown, in seconds          |
+| `tpa.expiresafter` | {{ config_value("tpa.expiresafter") }} | Request lifetime in ticks (30 seconds)   |
 
 Set a delay or cooldown to `0` to remove that wait.
 
-```yaml
-tpa:
-  delay: 5
-  cooldown: 30
-  expiresafter: 600
-```
+{{ config_snippet("tpa", 2, 8) }}
 
 ## Homes
 
-| Key             | Default | Purpose                      |
-|-----------------|---------|------------------------------|
-| `home.delay`    | `5`     | Countdown before teleporting |
-| `home.cooldown` | `30`    | Per-player cooldown          |
-| `home.max`      | `3`     | Maximum homes per player     |
+| Key             | Default                             | Purpose                      |
+|-----------------|-------------------------------------|------------------------------|
+| `home.delay`    | {{ config_value("home.delay") }}    | Countdown before teleporting |
+| `home.cooldown` | {{ config_value("home.cooldown") }} | Per-player cooldown          |
+| `home.max`      | {{ config_value("home.max") }}      | Maximum homes per player     |
 
 Each command toggle is controlled by `enabled.cmds.home`.
 
-```yaml
-home:
-  delay: 5
-  cooldown: 30
-  max: 3
-```
+{{ config_snippet("home", 2, 8) }}
 
 ## Warps
 
-| Key             | Default | Purpose                                     |
-|-----------------|---------|---------------------------------------------|
-| `warp.delay`    | `5`     | Countdown before teleporting                |
-| `warp.cooldown` | `30`    | Per-player cooldown                         |
-| `warp.max`      | `1`     | Maximum warps per player; `-1` is unlimited |
+| Key             | Default                             | Purpose                                     |
+|-----------------|-------------------------------------|---------------------------------------------|
+| `warp.delay`    | {{ config_value("warp.delay") }}    | Countdown before teleporting                |
+| `warp.cooldown` | {{ config_value("warp.cooldown") }} | Per-player cooldown                         |
+| `warp.max`      | {{ config_value("warp.max") }}      | Maximum warps per player; `-1` is unlimited |
 
 Only players with `fundamentals.staff.setwarp` can create warps.
 
-```yaml
-warp:
-  delay: 5
-  cooldown: 30
-  max: 1
-```
+{{ config_snippet("warp", 2, 8) }}
 
 See [Commands](../commands/) and [Permissions](../permissions/) for the related commands and permissions.

@@ -3,15 +3,7 @@
 The `motd` section changes the Minecraft server-list MOTD.
 It is separate from the join MOTD configured under `enabled.chat.motd` and the `/motd` command.
 
-```yaml
-motd:
-  default: |
-    <gradient:#FF4714:#FFFFFF>My Minecraft Server</gradient>
-    <gradient:#FFFFFF:#FF4714>Using Fundamentals</gradient>
-  full: |
-    <gradient:#FF4714:#FFFFFF>My Minecraft Server</gradient>
-    <red>Server is full!</red>
-```
+{{ config_snippet("motd", 2, 10) }}
 
 | Key       | Purpose                                             |
 |-----------|-----------------------------------------------------|

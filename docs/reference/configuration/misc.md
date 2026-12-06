@@ -4,10 +4,8 @@
 
 Fundamentals uses Java time patterns in commands and log output.
 
-```yaml
-log-time-format: "MM/dd/yyyy HH:mm:ss"
-time-format: "EEEE, LLLL d, yyyy, h:mm a (zz)"
-```
+{{ config_snippet("log-time-format", 1, 3) }}
+{{ config_snippet("time-format", 1, 3) }}
 
 | Key               | Purpose                                                           |
 |-------------------|-------------------------------------------------------------------|
@@ -27,9 +25,7 @@ and a new file is started. The three most recent old files (`.1` to `.3`) are ke
 
 ## Config version
 
-```yaml
-version: 1
-```
+{{ config_snippet("version", 1, 3) }}
 
 The `version` key is used for plugin update tracking.
 It is highly advised not to change this.

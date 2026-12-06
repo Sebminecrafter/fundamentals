@@ -1,4 +1,4 @@
-# Plugin Configuration 
+# Plugin Configuration
 
 ??? note "View default config.yml"
     [View on GitHub](https://github.com/Sebminecrafter/fundamentals/blob/main/src/main/resources/config.yml)
