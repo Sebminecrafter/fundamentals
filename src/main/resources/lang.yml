@@ -316,6 +316,19 @@ staffcmds:
       staff: "&5Exited fly mode!"
     # Already in a flying gamemode
     gamemode: "&c%player% can already fly (gamemode)!"
+  # God
+  # log, staff, and player messages. %player% is who ran the command, %victim% is who it was run on.
+  # The staff message is not sent when you toggle it on yourself, you get the player message instead
+  god:
+    log:
+      enable: "%player% enabled god mode for %victim%"
+      disable: "%player% disabled god mode for %victim%"
+    staff:
+      enable: "&5Enabled god mode for &d%victim%&5!"
+      disable: "&5Disabled god mode for &d%victim%&5!"
+    player:
+      enable: "&5God mode enabled!"
+      disable: "&5God mode disabled!"
   # Enderchest command (staff/player)
   enderchest:
     log:

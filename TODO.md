@@ -32,7 +32,7 @@ None currently in development
 ### Staff features/commands
 
 - [x] `/staffchat` and `/alert` for staff messaging
-- [ ] `/god [player]` toggles "god mode"
+- [x] `/god [player]` toggles "god mode"
 - [ ] `/pausechat` to pause the chat
 - [ ] `/mute <player> [time]` mute a player
 - [ ] `/tempban <player> <time> [reason]` tempban player
