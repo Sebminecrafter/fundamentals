@@ -41,7 +41,7 @@ None currently in development
 ### General features
 
 - [x] Plugin unit tests - Currently only JUnit, need to add MockBukkit (commands/events)
-- [ ] Separate regex filters for chat instead of one long one,
+- [x] Separate regex filters for chat instead of one long one,
       also make the default regex more lenient. (shouldn't catch 'crap', 'dang', etc.)
 - [ ] Commands on first join
 - [ ] `/afk` + AFK detection -

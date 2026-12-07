@@ -7,7 +7,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Level;
 
@@ -69,5 +71,16 @@ public class Config {
     }
     public synchronized List<String> getStringList(String path) {
         return config.getStringList(path);
+    }
+    /** The string values directly under {@code path}, by key in file order. Empty if there is no such section. */
+    public synchronized Map<String, String> getStringMap(String path) {
+        Map<String, String> values = new LinkedHashMap<>();
+        ConfigurationSection section = config.getConfigurationSection(path);
+        if (section == null) return values;
+        for (String key : section.getKeys(false)) {
+            String value = section.getString(key);
+            if (value != null) values.put(key, value);
+        }
+        return values;
     }
 }

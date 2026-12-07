@@ -16,7 +16,6 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.logging.Level;
 import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
@@ -24,7 +23,7 @@ public class GlobalChat implements Listener {
     private final Ignore ignore;
     private final Pattern urlRegex;
     /** Compiled from the config, replaced when the config is reloaded. */
-    private volatile Pattern disallowedRegex;
+    private volatile ChatFilter filters;
 
     public GlobalChat(JavaPlugin plugin, Ignore ignore) {
         this.ignore = ignore;
@@ -33,7 +32,7 @@ public class GlobalChat implements Listener {
                 "\\b(?:(?:https?|ftp)://|www\\.)?(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}(?::\\d{1,5})?(?:/\\S*)?\\b",
                 Pattern.CASE_INSENSITIVE+Pattern.UNICODE_CASE);
 
-        this.disallowedRegex = compileDisallowedRegex();
+        this.filters = compileFilters();
 
         Bukkit.getPluginManager().registerEvents(this, plugin);
         if (config.isEnabled("chat.customjl")) {
@@ -80,20 +79,14 @@ public class GlobalChat implements Listener {
 
     /** Applies changes to the chat filter in the config. */
     public void reload() {
-        this.disallowedRegex = compileDisallowedRegex();
+        this.filters = compileFilters();
     }
 
-    private Pattern compileDisallowedRegex() {
-        String regex = config.getString("enabled.chat.disallowedregex");
-        // empty = no filter
-        if (regex == null || regex.isBlank()) return null;
-        try {
-            return Pattern.compile(regex, Pattern.CASE_INSENSITIVE + Pattern.UNICODE_CASE);
-        } catch (PatternSyntaxException e) {
-            logger.log(Level.SEVERE, "Invalid enabled.chat.disallowedregex, the chat filter is disabled: "
-                    + e.getDescription());
-            return null;
-        }
+    private ChatFilter compileFilters() {
+        // An empty section means no filters
+        return ChatFilter.compile(config.getStringMap("enabled.chat.filters"), (name, error) ->
+                logger.log(Level.SEVERE, "Invalid chat filter '" + name + "' in enabled.chat.filters, skipping it: "
+                        + error));
     }
 
     private boolean canUseColors(Player player) {
@@ -114,8 +107,7 @@ public class GlobalChat implements Listener {
             return true;
         }
 
-        Pattern disallowed = disallowedRegex;
-        if (disallowed != null && disallowed.matcher(message).find()) {
+        if (filters.firstMatch(message) != null) {
             Commands.safeSend(player, lang.getKey("chat.disallowed"));
             return true;
         }
