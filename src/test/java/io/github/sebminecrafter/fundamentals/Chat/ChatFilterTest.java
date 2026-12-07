@@ -72,7 +72,7 @@ class ChatFilterTest {
         regexes.put("broken", "(unclosed");
         regexes.put("working", "apple");
         List<String> reported = new ArrayList<>();
-        ChatFilter filter = ChatFilter.compile(regexes, (name, error) -> reported.add(name));
+        ChatFilter filter = ChatFilter.compile(regexes, (name, _) -> reported.add(name));
         assertEquals(List.of("broken"), reported);
         assertFalse(filter.isEmpty());
         assertEquals("working", filter.firstMatch("an apple"));

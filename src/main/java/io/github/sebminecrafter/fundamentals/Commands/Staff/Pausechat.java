@@ -13,6 +13,7 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
@@ -22,8 +23,8 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
  * It is only kept in memory, so chat is never paused after a restart.
  */
 public class Pausechat implements FundamentalCommand, Listener {
-    /** Read from the chat thread, written from the main thread. */
-    private volatile boolean paused = false;
+    /** Read from the chat thread, toggled from the main thread. */
+    private final AtomicBoolean paused = new AtomicBoolean(false);
 
     public Pausechat(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
@@ -33,9 +34,14 @@ public class Pausechat implements FundamentalCommand, Listener {
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length != 0) return false;
 
-        paused = !paused;
+        // Flip it atomically, retrying if it changed between reading and setting
+        boolean wasPaused;
+        do {
+            wasPaused = paused.get();
+        } while (!paused.compareAndSet(wasPaused, !wasPaused));
+        boolean nowPaused = !wasPaused;
         // The key of the lang section to use, depending on the new state
-        String state = paused ? "pause" : "resume";
+        String state = nowPaused ? "pause" : "resume";
 
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", sender.getName());
@@ -51,7 +57,7 @@ public class Pausechat implements FundamentalCommand, Listener {
     // Lowest so that the chat is cancelled before global chat and other plugins handle it
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
-        if (!paused) return;
+        if (!paused.get()) return;
         Player player = event.getPlayer();
         if (player.hasPermission("fundamentals.staff.pausechat.bypass")) return;
 
