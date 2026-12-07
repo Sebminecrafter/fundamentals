@@ -31,28 +31,28 @@ None currently in development
 
 ### Staff features/commands
 
-- [ ] `/vanish` to become invisible to other players
 - [ ] `/staffchat` and `/alert` for staff messaging
 - [ ] `/god [player]` toggles "god mode"
 - [ ] `/pausechat` to pause the chat
 - [ ] `/mute <player> [time]` mute a player
 - [ ] `/tempban <player> <time> [reason]` tempban player
+- [ ] `/vanish` to become invisible to other players
 
 ### General features
 
+- [x] Plugin unit tests - Currently only JUnit, need to add MockBukkit (commands/events)
 - [ ] Separate regex filters for chat instead of one long one,
       also make the default regex more lenient. (shouldn't catch 'crap', 'dang', etc.)
 - [ ] Commands on first join
-- [ ] Simple custom commands system - Feedback wanted
-- [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)
-- [ ] Nicknames (`/nick`, `/realname`, etc.)
-- [ ] Proper offline players for invsee/ecsee (hard to implement because of nbt data storage)
-- [ ] Teams (`/faction`(s) or `/group`(s))
-- [ ] Mail commands + system
-- [x] Plugin unit tests - Currently only JUnit, need to add MockBukkit (commands/events)
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.
+- [ ] Nicknames (`/nick`, `/realname`, etc.)
 - [ ] Kits? - Feedback wanted
+- [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)
+- [ ] Simple custom commands system - Feedback wanted
+- [ ] Mail commands + system
+- [ ] Teams (`/faction`(s) or `/group`(s))
+- [ ] Proper offline players for invsee/ecsee (hard to implement because of nbt data storage)
 
 ## Known Bugs (latest dev build)
 
