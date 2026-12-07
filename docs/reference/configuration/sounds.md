@@ -11,7 +11,7 @@ No file or resource pack is required.
 
 - `countdown`, `canceled`, and `teleport` are used for countdown and teleport events.
 - `tpa-receive` and `tpa-accept` are used for TPA requests.
-- `msg`, `broadcast`, and `broadcastworld` are used by messaging and broadcasting.
+- `msg`, `broadcast`, `broadcastworld`, and `alert` are used by messaging, broadcasting, and staff alerts.
 - `ec` is used for the enderchest action.
 - `hat` is used when placing or removing a head.
 

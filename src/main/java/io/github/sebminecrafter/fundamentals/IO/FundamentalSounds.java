@@ -31,9 +31,11 @@ public class FundamentalSounds {
         }
         receiver.playSound(receiver, receiveSound, volume, pitch);
     }
+    /** Gets config key {@code path} and plays the value (sound key) to the player with {@code volume} and {@code pitch} */
     public static void tryPlaySoundFromConfig(Player receiver, String path, float volume, float pitch) {
         tryPlaySound(receiver, config.getString(path), volume, pitch);
     }
+    /** Gets config key {@code path} and plays the value (sound key) to the player with volume and pitch 1 */
     public static void tPSFCSimpler(Player receiver, String path) {
         tryPlaySoundFromConfig(receiver, path, 1, 1);
     }

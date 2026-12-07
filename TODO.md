@@ -31,7 +31,7 @@ None currently in development
 
 ### Staff features/commands
 
-- [ ] `/staffchat` and `/alert` for staff messaging
+- [x] `/staffchat` and `/alert` for staff messaging
 - [ ] `/god [player]` toggles "god mode"
 - [ ] `/pausechat` to pause the chat
 - [ ] `/mute <player> [time]` mute a player

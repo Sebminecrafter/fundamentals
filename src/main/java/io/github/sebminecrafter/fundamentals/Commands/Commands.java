@@ -30,6 +30,8 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("feed", new Feed());
         commands.put("heal", new Heal());
         commands.put("staffmsg", new Staffmsg());
+        commands.put("staffchat", new Staffchat(plugin));
+        commands.put("alert", new Alert());
         commands.put("gamemode", new GamemodeSimplifier());
         commands.put("invsee", new Invsee());
         commands.put("freeze", new Freeze(plugin));

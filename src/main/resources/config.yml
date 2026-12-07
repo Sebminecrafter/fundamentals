@@ -173,10 +173,12 @@ sounds:
   # Sounds specific to tpa
   tpa-receive: "block.note_block.chime"
   tpa-accept: "block.note_block.bell"
-  # Other sounds
+  # Messages
   msg: "block.note_block.pling"
   broadcast: "entity.ender_dragon.growl"
   broadcastworld: "entity.ender_dragon.growl"
+  alert: "block.bell.use"
+  # Other sounds
   ec: "block.ender_chest.open"
   hat: "entity.chicken.egg"
 

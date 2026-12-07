@@ -266,6 +266,19 @@ staffcmds:
     log: "%player% staff-messaged %victim%: %msg%"
     staff: "&4&lStaff &c-> &a&l%victim%&4: &r%msg%"
     player: "&4&lStaff &c-> &a&lYou&4: &r%msg%"
+  # Staffchat
+  # %player% and %msg% placeholders. Messages are sent to everyone with 'fundamentals.staff.staffchat'
+  staffchat:
+    log: "[Staff Chat] %player%: %msg%"
+    format: "&4&l[Staff] &c%player%&4: &r&f%msg%"
+    toggle:
+      enable: "&5Now talking in staff chat."
+      disable: "&5Now talking in global chat."
+  # Alert
+  # %player% and %msg% placeholders. Messages are sent to everyone with 'fundamentals.staff.alert'
+  alert:
+    log: "[Alert] %player%: %msg%"
+    format: "&c&l[ALERT] &e%player%&c: &r&e%msg%"
   # Staffmode
   # log and staff message, %victim% placeholder only if a name was entered (/staffmode [player to spectate - not required])
   staffmode:
