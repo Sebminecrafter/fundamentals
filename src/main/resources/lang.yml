@@ -371,6 +371,18 @@ staffcmds:
   clearchat:
     log: "%player% cleared chat (%lines% lines)"
     staff: "&5Cleared chat!"
+  # Pausechat
+  # %player% is who paused or resumed the chat. Players with 'fundamentals.staff.pausechat.bypass' can still chat
+  pausechat:
+    log:
+      pause: "%player% paused the chat"
+      resume: "%player% resumed the chat"
+    # Sent to everyone online
+    broadcast:
+      pause: "&c&lChat has been paused by staff."
+      resume: "&a&lChat has been resumed."
+    # Sent to a player who tries to chat while it is paused
+    blocked: "&cChat is currently paused."
   # Summons a tnt, can use %player% and %targets%
   nuke:
     # Log message

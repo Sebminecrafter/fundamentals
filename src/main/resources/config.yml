@@ -58,6 +58,7 @@ enabled:
     socialspy: true # Listen in on private messages
     sudo: true # Run a command as another player (cannot target ops/people with exempt perm)
     clearchat: true # Clear the chat (can be bypassed via client-side mods)
+    pausechat: true # Pause the chat for everyone without the bypass permission
     nuke: true # Summon a tnt above player(s)
     bignuke: true # Summon a circle of tnt on a player
     rename: true # Rename an item (non italic + with colors)

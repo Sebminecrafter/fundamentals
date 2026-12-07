@@ -33,7 +33,7 @@ None currently in development
 
 - [x] `/staffchat` and `/alert` for staff messaging
 - [x] `/god [player]` toggles "god mode"
-- [ ] `/pausechat` to pause the chat
+- [x] `/pausechat` to pause the chat
 - [ ] `/mute <player> [time]` mute a player
 - [ ] `/tempban <player> <time> [reason]` tempban player
 - [ ] `/vanish` to become invisible to other players

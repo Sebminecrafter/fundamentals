@@ -90,6 +90,11 @@ commands:
     usage: "Usage: /<command> [lines]"
     permission: fundamentals.staff.clearchat
     aliases: [ 'cc' ]
+  pausechat:
+    description: "Pause or resume the chat"
+    usage: "/<command>"
+    permission: fundamentals.staff.pausechat
+    aliases: [ ]
   nuke:
     description: "Summon TNT on player(s)"
     usage: "Usage: /<command> [player]..."
@@ -437,6 +442,10 @@ permissions:
         description: "Use socialspy command to see all private messages"
       fundamentals.staff.clearchat:
         description: "Clear chat"
+      fundamentals.staff.pausechat:
+        description: "Pause or resume the chat"
+      fundamentals.staff.pausechat.bypass:
+        description: "Can still chat while the chat is paused"
       fundamentals.staff.nuke:
         description: "Summon a tnt on one or multiple people"
       fundamentals.staff.rename:
