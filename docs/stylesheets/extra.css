@@ -1,7 +1,3 @@
-/* Fix pixel logo from rendering wrong */
-.md-header__button .md-logo, .md-logo {
-    image-rendering: pixelated;
-}
 /* Same-color links */
 a {
     color: inherit !important;
