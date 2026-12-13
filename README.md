@@ -1,6 +1,6 @@
 # Fundamentals
 
-![Logo](docs/assets/logo.png)
+<img src="docs/assets/logo.png" alt="Fundamentals Logo" width="64" height="64">
 
 <!-- --8<-- [start:notice] -->
 > [!WARNING]
