@@ -20,6 +20,7 @@ import org.bstats.bukkit.Metrics;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
+/// The main instance for Fundamentals
 public final class Main extends JavaPlugin {
     /// Plugin ID for bStats
     public final static int pluginId = 34782;
@@ -44,8 +45,20 @@ public final class Main extends JavaPlugin {
     /// bStats {@link Metrics}
     private Metrics metrics;
 
+    /// Creates a new instance of Fundamentals
+    public Main() {
+        super();
+    }
+
     @Override
     public void onEnable() {
+        // Startup message
+        getLogger().info("====================");
+        getLogger().info("Fundamentals");
+        getLogger().info("by Sebminecrafter");
+        getLogger().info("version " + getDescription().getVersion());
+        getLogger().info("====================");
+
         // Create folder if it doesn't exist
         if (getDataFolder().mkdirs()) {
             getLogger().info("Plugin folder created.");
