@@ -12,7 +12,12 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /loom} command. 
 public class Loom implements FundamentalCommand  {
+
+    ///  Creates a new {@code /loom} command handler. 
+    public Loom() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

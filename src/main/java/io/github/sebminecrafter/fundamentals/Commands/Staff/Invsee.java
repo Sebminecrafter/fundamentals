@@ -10,7 +10,12 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /invsee} command. 
 public class Invsee implements FundamentalCommand {
+
+    ///  Creates a new {@code /invsee} command handler. 
+    public Invsee() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player executor)) {

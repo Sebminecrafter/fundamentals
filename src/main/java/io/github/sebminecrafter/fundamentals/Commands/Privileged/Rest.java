@@ -11,7 +11,12 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /rest} command. 
 public class Rest implements FundamentalCommand {
+
+    ///  Creates a new {@code /rest} command handler. 
+    public Rest() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         Player target;

@@ -13,7 +13,12 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /hat} command. 
 public class Hat implements FundamentalCommand {
+
+    ///  Creates a new {@code /hat} command handler. 
+    public Hat() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

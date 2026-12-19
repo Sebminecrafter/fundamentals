@@ -22,7 +22,7 @@ import static io.github.sebminecrafter.fundamentals.Main.*;
 public class GlobalChat implements Listener {
     private final Ignore ignore;
     private final Pattern urlRegex;
-    /** Compiled from the config, replaced when the config is reloaded. */
+    /// Compiled from the config, replaced when the config is reloaded.
     private volatile ChatFilter filters;
 
     public GlobalChat(JavaPlugin plugin, Ignore ignore) {
@@ -66,7 +66,7 @@ public class GlobalChat implements Listener {
         }
     }
 
-    /** Formats a player message based on config */
+    /// Formats a player message based on config
     public String formatPlayerText(Player player, String message) {
         String text;
         if (canUseColors(player)) {
@@ -77,7 +77,7 @@ public class GlobalChat implements Listener {
         return text.replace("\n", "").replace("\r", "");
     }
 
-    /** Applies changes to the chat filter in the config. */
+    /// Applies changes to the chat filter in the config.
     public void reload() {
         this.filters = compileFilters();
     }

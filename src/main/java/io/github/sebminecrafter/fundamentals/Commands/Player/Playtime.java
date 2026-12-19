@@ -14,7 +14,12 @@ import java.util.Optional;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.offlinePlayerCache;
 
+///  Handles the Fundamentals {@code /playtime} command. 
 public class Playtime implements FundamentalCommand {
+
+    ///  Creates a new {@code /playtime} command handler. 
+    public Playtime() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length == 0 && sender instanceof Player player) {

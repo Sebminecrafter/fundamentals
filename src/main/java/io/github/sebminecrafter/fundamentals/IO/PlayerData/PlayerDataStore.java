@@ -24,9 +24,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * JSON file for each player, in 'plugins/Fundamentals/playerdata/'
- */
+/// * JSON file for each player, in 'plugins/Fundamentals/playerdata/'
 public class PlayerDataStore implements Listener {
 
     private static final Logger LOGGER = Logger.getLogger(PlayerDataStore.class.getName());
@@ -41,7 +39,7 @@ public class PlayerDataStore implements Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
-    /** Get the given {@link PlayerData} for the {@code UUID} */
+    /// Get the given {@link PlayerData} for the {@code UUID}
     public PlayerData get(UUID player) {
         if (Bukkit.getPlayer(player) == null) return load(player); // if the player isn't online, don't cache
         return cache.computeIfAbsent(player, this::load);
@@ -70,7 +68,7 @@ public class PlayerDataStore implements Listener {
         }
     }
 
-    /** Remove player data from memory */
+    /// Remove player data from memory
     public void unload(UUID player) {
         cache.remove(player);
     }

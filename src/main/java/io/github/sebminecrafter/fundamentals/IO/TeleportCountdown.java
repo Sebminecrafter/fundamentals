@@ -52,7 +52,7 @@ public class TeleportCountdown {
         return this;
     }
 
-    /** Distance (in blocks) the player may move before the countdown cancels. Default ~0.1 blocks. */
+    /// Distance (in blocks) the player may move before the countdown cancels. Default ~0.1 blocks.
     public TeleportCountdown moveThreshold(double blocks) {
         this.moveThresholdSquared = blocks * blocks;
         return this;

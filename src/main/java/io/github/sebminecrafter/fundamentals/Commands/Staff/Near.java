@@ -13,7 +13,12 @@ import java.util.stream.Collectors;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
+///  Handles the Fundamentals {@code /near} command. 
 public class Near implements FundamentalCommand {
+
+    ///  Creates a new {@code /near} command handler. 
+    public Near() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         int distance = config.getInt("near.distance");

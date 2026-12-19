@@ -8,7 +8,12 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /burn} command. 
 public class Burn implements FundamentalCommand {
+
+    ///  Creates a new {@code /burn} command handler. 
+    public Burn() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length > 2 || args.length < 1) return false;

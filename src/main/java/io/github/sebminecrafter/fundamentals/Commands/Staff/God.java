@@ -28,6 +28,10 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 public class God implements FundamentalCommand, Listener {
     private final Set<UUID> godPlayers = new HashSet<>();
 
+    /** Creates a new {@code /god} command handler.
+ *
+     * @param plugin the plugin instance
+     */
     public God(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }

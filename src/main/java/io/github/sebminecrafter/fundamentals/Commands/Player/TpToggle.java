@@ -11,7 +11,12 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.playerDataStore;
 
+///  Handles the Fundamentals {@code /tptoggle} command.
 public class TpToggle implements FundamentalCommand {
+
+    ///  Creates a new {@code /tptoggle} command handler.
+    public TpToggle() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

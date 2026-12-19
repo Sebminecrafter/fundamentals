@@ -30,7 +30,12 @@ import java.util.logging.Level;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /skull} command. 
 public class Skull implements FundamentalCommand {
+
+    ///  Creates a new {@code /skull} command handler. 
+    public Skull() {}
+
     private static final Duration LOOKUP_TIMEOUT = Duration.ofSeconds(10);
 
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
@@ -53,7 +58,7 @@ public class Skull implements FundamentalCommand {
         }).orTimeout(LOOKUP_TIMEOUT.toSeconds(), TimeUnit.SECONDS);
     }
 
-    /** Stops any lookups that are still running. */
+    /// Stops any lookups that are still running.
     public void cleanup() {
         http.shutdownNow();
     }

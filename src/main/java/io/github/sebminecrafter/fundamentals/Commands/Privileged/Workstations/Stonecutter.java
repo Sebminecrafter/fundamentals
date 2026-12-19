@@ -12,7 +12,12 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /stonecutter} command. 
 public class Stonecutter implements FundamentalCommand  {
+
+    ///  Creates a new {@code /stonecutter} command handler. 
+    public Stonecutter() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

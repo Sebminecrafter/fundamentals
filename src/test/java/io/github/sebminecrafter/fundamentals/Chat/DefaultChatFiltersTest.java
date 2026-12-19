@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-/** Tests the chat filters that are in the default config.yml */
+/// Tests the chat filters that are in the default config.yml
 class DefaultChatFiltersTest {
     private static ChatFilter filter;
 

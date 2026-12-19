@@ -14,7 +14,12 @@ import java.lang.reflect.Method;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /serverstat} command.
 public class ServerStat implements FundamentalCommand {
+
+    ///  Creates a new {@code /serverstat} command handler.
+    public ServerStat() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         PlaceholderHelper helper = new PlaceholderHelper();

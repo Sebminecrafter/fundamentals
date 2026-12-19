@@ -31,9 +31,6 @@ None currently in development
 
 ### Staff features/commands
 
-- [x] `/staffchat` and `/alert` for staff messaging
-- [x] `/god [player]` toggles "god mode"
-- [x] `/pausechat` to pause the chat
 - [ ] `/mute <player> [time]` mute a player
 - [ ] `/tempban <player> <time> [reason]` tempban player
 - [ ] `/vanish` to become invisible to other players
@@ -41,8 +38,6 @@ None currently in development
 ### General features
 
 - [x] Plugin unit tests - Currently only JUnit, need to add MockBukkit (commands/events)
-- [x] Separate regex filters for chat instead of one long one,
-      also make the default regex more lenient. (shouldn't catch 'crap', 'dang', etc.)
 - [ ] Commands on first join
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.

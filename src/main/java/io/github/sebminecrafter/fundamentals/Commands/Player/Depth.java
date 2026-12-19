@@ -11,7 +11,13 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+/// * Tells a player their current depth (distance from sea level)
+///  Handles the Fundamentals {@code /depth} command. 
 public class Depth implements FundamentalCommand {
+    /** Creates a new {@code /depth} command handler.
+     */
+    public Depth() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         Player target;

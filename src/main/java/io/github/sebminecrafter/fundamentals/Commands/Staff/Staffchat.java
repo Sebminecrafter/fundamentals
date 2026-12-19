@@ -29,9 +29,13 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 public class Staffchat implements FundamentalCommand, Listener {
     private static final String PERMISSION = "fundamentals.staff.staffchat";
 
-    /** Players that have staff chat mode on, so their normal chat goes to staff. Read from the chat thread. */
+    /// Players that have staff chat mode on, so their normal chat goes to staff. Read from the chat thread.
     private final Set<UUID> toggled = ConcurrentHashMap.newKeySet();
 
+    /** Creates a new {@code /staffchat} command handler.
+ *
+ * @param plugin the plugin instance
+ */
     public Staffchat(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
@@ -53,7 +57,7 @@ public class Staffchat implements FundamentalCommand, Listener {
         return true;
     }
 
-    /** Sends {@code message} to everyone online who can use staff chat, and to the console. */
+    /// Sends {@code message} to everyone online who can use staff chat, and to the console.
     private void send(String name, String message) {
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", name);

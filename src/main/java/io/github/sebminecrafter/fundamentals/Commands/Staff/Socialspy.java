@@ -16,16 +16,21 @@ import java.util.*;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /socialspy} command. 
 public class Socialspy implements FundamentalCommand, Listener {
     private final List<UUID> spyingPlayers;
 
+    /** Creates a new {@code /socialspy} command handler.
+ *
+     * @param plugin the plugin instance
+     */
     public Socialspy(JavaPlugin plugin) {
         spyingPlayers = new ArrayList<>();
 
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
-    /** Socialspy ends when the staff member leaves. */
+    /// Socialspy ends when the staff member leaves.
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         spyingPlayers.remove(event.getPlayer().getUniqueId());

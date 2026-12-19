@@ -8,7 +8,12 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.List;
 
+///  Handles the Fundamentals {@code /kickall} command. 
 public class Kickall implements FundamentalCommand {
+
+    ///  Creates a new {@code /kickall} command handler. 
+    public Kickall() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         List<Player> players = new ArrayList<>(Bukkit.getOnlinePlayers().stream().toList());

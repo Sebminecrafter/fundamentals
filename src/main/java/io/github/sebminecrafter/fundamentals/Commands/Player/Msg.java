@@ -20,11 +20,18 @@ import java.util.UUID;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
+///  Handles the Fundamentals {@code /msg} command. 
 public class Msg implements FundamentalCommand, Listener {
     private final Ignore ignore;
     private final Socialspy socialspy;
     private final Map<UUID, UUID> lastMessaged;
 
+    /** Creates a new {@code /msg} command handler.
+ *
+     * @param plugin the plugin instance
+     * @param ignore the ignore dependency
+     * @param socialspy the socialspy dependency
+     */
     public Msg(JavaPlugin plugin, Ignore ignore, Socialspy socialspy) {
         this.ignore = ignore;
         this.socialspy = socialspy;

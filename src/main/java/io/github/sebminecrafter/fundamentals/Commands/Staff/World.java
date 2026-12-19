@@ -13,7 +13,12 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /world} command. 
 public class World implements FundamentalCommand {
+
+    ///  Creates a new {@code /world} command handler. 
+    public World() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

@@ -12,7 +12,12 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /workbench} command. 
 public class Workbench implements FundamentalCommand  {
+
+    ///  Creates a new {@code /workbench} command handler. 
+    public Workbench() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

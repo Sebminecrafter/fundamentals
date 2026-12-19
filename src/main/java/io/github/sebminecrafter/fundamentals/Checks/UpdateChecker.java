@@ -280,7 +280,7 @@ public class UpdateChecker {
         return userAgent;
     }
 
-    /** Get time-like number from mc version string */
+    /// Get time-like number from mc version string
     static long minecraftVersionNumber(String version) {
         String lower = version.toLowerCase(Locale.ROOT);
 
@@ -402,7 +402,7 @@ public class UpdateChecker {
         return files.get(0).getAsJsonObject();
     }
 
-    /** downloads a file then verifies with sha512 */
+    /// downloads a file then verifies with sha512
     private Path downloadAndVerify(JsonObject file) throws IOException, InterruptedException {
         String url = file.get("url").getAsString();
         JsonObject hashes = file.getAsJsonObject("hashes");

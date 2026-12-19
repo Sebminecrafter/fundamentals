@@ -13,7 +13,12 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /sudo} command. 
 public class Sudo implements FundamentalCommand {
+
+    ///  Creates a new {@code /sudo} command handler. 
+    public Sudo() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length < 2) {

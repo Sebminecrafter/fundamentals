@@ -10,6 +10,17 @@
     <packaging>jar</packaging>
 
     <name>Fundamentals</name>
+    <organization>
+        <name>Sebminecrafter</name>
+        <url>https://github.com/Sebminecrafter</url>
+    </organization>
+    <inceptionYear>2026</inceptionYear>
+    <licenses>
+        <license>
+            <name>Apache-2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
 
     <properties>
         <java.version>25</java.version>
@@ -96,6 +107,22 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.12.0</version>
+                <configuration>
+                    <doclint>all</doclint>
+                    <show>private</show>
+                    <failOnError>true</failOnError>
+                    <failOnWarnings>true</failOnWarnings>
+                    <bottom><![CDATA[
+                        Copyright &#169; {inceptionYear}&#x2013;{currentYear} {organizationName}.&nbsp;
+                        Licensed under the&nbsp;
+                        <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>.
+                    ]]></bottom>
+                </configuration>
+            </plugin>
         </plugins>
         <resources>
             <resource>
@@ -119,7 +146,6 @@
             <url>https://repo1.maven.org/maven2/</url>
         </repository>
     </repositories>
-
     <dependencies>
         <dependency>
             <groupId>org.spigotmc</groupId>

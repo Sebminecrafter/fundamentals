@@ -11,7 +11,12 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /fly} command. 
 public class Fly implements FundamentalCommand {
+
+    ///  Creates a new {@code /fly} command handler. 
+    public Fly() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         Player player;

@@ -23,7 +23,7 @@ public class Lang {
     private final LegacyComponentSerializer legacy;
     private final Pattern GRADIENT;
     private final boolean papi_enabled;
-    /** Replaced as a whole when reloading and never changed after, so it can be read from other threads. */
+    /// Replaced as a whole when reloading and never changed after, so it can be read from other threads.
     private volatile YamlConfiguration config;
 
     public Lang(JavaPlugin plugin) {
@@ -96,7 +96,7 @@ public class Lang {
         return String.format("%06X", (r << 16) | (g << 8) | bl);
     }
 
-    /** The value {@code f} (0 to 1) of the way from {@code from} to {@code to}, for one color channel */
+    /// The value {@code f} (0 to 1) of the way from {@code from} to {@code to}, for one color channel
     private static int lerp(int from, int to, double f) {
         return (int) Math.round(from + (to - from) * f);
     }
@@ -123,7 +123,7 @@ public class Lang {
         return string;
     }
 
-    /** Gets a key with the placeholders and the literals (see {@link PlaceholderHelper#addLiteral}) of {@code helper}. */
+    /// Gets a key with the placeholders and the literals (see {@link PlaceholderHelper#addLiteral}) of {@code helper}.
     public String getKey(String key, PlaceholderHelper helper) {
         return getKey(key, helper.getReplace(), helper.getLiterals());
     }
@@ -166,7 +166,7 @@ public class Lang {
         return crKey;
     }
 
-    /** PlaceholderAPI parsing */
+    /// PlaceholderAPI parsing
     private String parsePapi(String input) {
         if (!papi_enabled || input == null || input.isEmpty()) return input;
         return PlaceholderAPI.setPlaceholders(null, input);

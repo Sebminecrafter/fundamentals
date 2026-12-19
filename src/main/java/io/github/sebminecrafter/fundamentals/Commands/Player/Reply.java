@@ -13,9 +13,14 @@ import java.util.UUID;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /reply} command. 
 public class Reply implements FundamentalCommand {
     private final Msg msg;
 
+    /** Creates a new {@code /reply} command handler.
+ *
+     * @param msg the msg dependency
+     */
     public Reply(Msg msg) {
         this.msg = msg;
     }

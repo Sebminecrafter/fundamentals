@@ -21,16 +21,27 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Main extends JavaPlugin {
+    /// Plugin ID for bStats
     public final static int pluginId = 34782;
+    /// Shared {@link Logging} logger instance
     public static Logging logger;
+    /// Shared {@link Lang} instance
     public static Lang lang;
+    /// Shared {@link Config} instance
     public static Config config;
+    /// Shared {@link PlayerDataStore} instance
     public static PlayerDataStore playerDataStore;
+    /// Shared {@link GlobalChat} instance
     public static GlobalChat chat;
+    /// Shared {@link Commands} instance
     public static Commands commands;
+    /// Shared {@link UpdateChecker} instance
     public static UpdateChecker updateChecker;
+    /// Shared {@link OfflinePlayerCache} instance
     public static OfflinePlayerCache offlinePlayerCache;
+    /// {@link OpChecker} instance
     private OpChecker opchecker;
+    /// bStats {@link Metrics}
     private Metrics metrics;
 
     @Override
@@ -123,6 +134,10 @@ public final class Main extends JavaPlugin {
         offlinePlayerCache = null;
     }
 
+    /**
+     * Get the name of the Fundamentals plugin jar
+     * @return The name of the current Fundamentals jar, as a {@link String}
+     */
     public String getJarName() {
         return getFile().getName();
     }

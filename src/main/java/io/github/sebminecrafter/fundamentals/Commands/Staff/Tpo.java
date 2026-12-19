@@ -12,7 +12,12 @@ import java.util.Optional;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
+///  Handles the Fundamentals {@code /tpo} command. 
 public class Tpo implements FundamentalCommand {
+
+    ///  Creates a new {@code /tpo} command handler. 
+    public Tpo() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player executor)) {

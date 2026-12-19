@@ -10,9 +10,14 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /sendlocation} command.
 public class SendLocation implements FundamentalCommand {
     private final Msg msg;
 
+    /** Creates a new {@code /sendlocation} command handler.
+ *
+     * @param msg the msg dependency
+     */
     public SendLocation(Msg msg) {
         this.msg = msg;
     }

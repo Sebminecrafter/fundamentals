@@ -12,7 +12,12 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-public class CartographyTable implements FundamentalCommand  {
+/// Allows a player to open a cartography table anywhere
+public class CartographyTable implements FundamentalCommand {
+    /// Creates a new cartography table command
+    public CartographyTable() {
+    }
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

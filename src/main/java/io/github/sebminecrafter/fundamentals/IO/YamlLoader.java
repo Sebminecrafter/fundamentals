@@ -99,7 +99,7 @@ public final class YamlLoader {
         return configuration;
     }
 
-    /** Loads the default copy of {@code resourceName} in the jar, or {@code null} if it can't be read. */
+    /// Loads the default copy of {@code resourceName} in the jar, or {@code null} if it can't be read.
     private static YamlConfiguration loadDefaults(JavaPlugin plugin, Logging logger, String resourceName) {
         try (InputStream stream = plugin.getResource(resourceName)) {
             if (stream == null) {

@@ -9,7 +9,12 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /ping} command. 
 public class Ping implements FundamentalCommand {
+
+    ///  Creates a new {@code /ping} command handler. 
+    public Ping() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length > 1) {

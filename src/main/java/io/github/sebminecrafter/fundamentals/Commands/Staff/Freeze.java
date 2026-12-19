@@ -21,6 +21,7 @@ import java.util.*;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /freeze} command. 
 public class Freeze implements FundamentalCommand, Listener {
     /**
      * Where each frozen player was frozen. Frozen players stay frozen if they relog,
@@ -29,6 +30,10 @@ public class Freeze implements FundamentalCommand, Listener {
     private final Map<UUID, Location> frozenPlayers;
     private final BukkitTask messageTask;
 
+    /** Creates a new {@code /freeze} command handler.
+ *
+     * @param plugin the plugin instance
+     */
     public Freeze(JavaPlugin plugin) {
         this.frozenPlayers = new HashMap<>();
 

@@ -16,7 +16,12 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /nuke} command. 
 public class Nuke implements FundamentalCommand {
+
+    ///  Creates a new {@code /nuke} command handler. 
+    public Nuke() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         List<Player> targets = new ArrayList<>();

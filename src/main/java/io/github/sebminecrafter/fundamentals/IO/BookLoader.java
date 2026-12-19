@@ -14,17 +14,26 @@ import java.util.function.Supplier;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+/// Loads a text file for use as a book {@link ItemStack}
 public class BookLoader {
+    /// The max length for a book page
     private final static int MAX_LENGTH = 1024;
+    /// The file to load the text from
     private final File file;
+    /// A supplier for the title string
     private final Supplier<String> title;
+    /// A supplier for the author string
     private final Supplier<String> author;
+    /// The full text of the book
     private String text;
+    /// The current book item
     private ItemStack currentBook;
 
     /**
-     * @param title  gets the title each time the book is loaded, so a lang reload applies to it
-     * @param author gets the author each time the book is loaded
+     * Constructs a new {@link BookLoader} with the given parameters
+     * @param file The file to load text from
+     * @param title A supplier for the title string
+     * @param author A supplier for the author string
      */
     public BookLoader(File file, Supplier<String> title, Supplier<String> author) {
         this.file = file;
@@ -32,15 +41,21 @@ public class BookLoader {
         this.author = author;
     }
 
+    /// Loads this {@link BookLoader} with its current values
     public void load() {
         loadText();
         loadBook();
     }
 
+    /**
+     * Gets the current book as an {@link ItemStack}
+     * @return an {@link ItemStack} of the book
+     */
     public ItemStack getBook() {
         return currentBook;
     }
 
+    /// Loads the book using current data
     private void loadBook() {
         ItemStack book = new ItemStack(Material.WRITTEN_BOOK);
         ItemMeta iMeta = book.getItemMeta();
@@ -94,13 +109,14 @@ public class BookLoader {
         currentBook = book;
     }
 
+    /// Loads the text from file and formats it, then stores to {@code text}
     private void loadText() {
         String prevText = (text != null ? text : "");
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             text = reader.readAllAsString();
         } catch (IOException e) {
             text = prevText;
-            logger.log("Failed to load rules");
+            logger.log("BookLoader failed to load " + file.getName());
         }
         // Remove line endings as they cause issues with parsing. Replace with spaces.
         text = text.replace("\r", "")

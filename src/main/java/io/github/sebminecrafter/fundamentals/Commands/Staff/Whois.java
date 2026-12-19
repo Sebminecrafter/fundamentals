@@ -12,7 +12,12 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /whois} command. 
 public class Whois implements FundamentalCommand {
+
+    ///  Creates a new {@code /whois} command handler. 
+    public Whois() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length != 1) return false;

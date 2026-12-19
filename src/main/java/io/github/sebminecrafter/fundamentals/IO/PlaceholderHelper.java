@@ -5,9 +5,9 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Placeholder register and parser */
+/// Placeholder register and parser
 public class PlaceholderHelper {
-    /** Matches a {@code %name%} placeholder, capturing {@code name} */
+    /// Matches a {@code %name%} placeholder, capturing {@code name}
     private static final Pattern PLACEHOLDER = Pattern.compile("%([A-Za-z0-9_-]+)%");
 
     private final Map<String, String> replace;
@@ -18,7 +18,7 @@ public class PlaceholderHelper {
         literals = new HashMap<>();
     }
 
-    /** @param placeholder bare placeholder name, without the surrounding % signs */
+    /// @param placeholder bare placeholder name, without the surrounding % signs
     public void add(String placeholder, String value) {
         replace.put(placeholder, value);
     }

@@ -11,7 +11,12 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /exit} command. 
 public class Exit implements FundamentalCommand {
+
+    ///  Creates a new {@code /exit} command handler. 
+    public Exit() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (sender instanceof Player player) {

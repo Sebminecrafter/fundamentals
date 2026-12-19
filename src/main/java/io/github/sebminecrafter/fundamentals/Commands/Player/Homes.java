@@ -27,10 +27,15 @@ import java.util.logging.Level;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
+///  Handles the Fundamentals {@code /homes} command. 
 public class Homes implements FundamentalCommand, Listener {
     private JsonLocationStorage storage = null;
     private final Map<UUID, PlayerLocations> cache = new HashMap<>();
 
+    /** Creates a new {@code /homes} command handler.
+ *
+     * @param plugin the plugin instance
+     */
     public Homes(JavaPlugin plugin) {
         Path folder = Path.of(plugin.getDataFolder().toString(), "homes");
 
@@ -220,6 +225,11 @@ public class Homes implements FundamentalCommand, Listener {
         }
     }
 
+    /**
+     * Sends a countdown to the player via the action bar
+     * @param p The {@link Player} to send the countdown to
+     * @param seconds The current count of seconds left in the countdown
+     */
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

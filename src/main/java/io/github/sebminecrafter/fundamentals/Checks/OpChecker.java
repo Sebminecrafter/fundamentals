@@ -72,7 +72,7 @@ public class OpChecker implements Listener {
         logger.logBoth(lang.getKey("ops.console." + type, helper.getReplace()));
     }
 
-    /** returns "op" or "deop" from a command string */
+    /// returns "op" or "deop" from a command string
     static String opCommandType(String commandLine) {
         String cmd = commandLine.strip().toLowerCase(Locale.ROOT);
         if (cmd.startsWith("/")) cmd = cmd.substring(1).stripLeading();

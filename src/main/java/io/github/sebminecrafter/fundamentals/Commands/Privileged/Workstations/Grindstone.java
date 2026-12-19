@@ -12,7 +12,12 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /grindstone} command. 
 public class Grindstone implements FundamentalCommand  {
+
+    ///  Creates a new {@code /grindstone} command handler. 
+    public Grindstone() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

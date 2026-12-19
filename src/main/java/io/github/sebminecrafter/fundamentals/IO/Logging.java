@@ -11,9 +11,9 @@ import java.util.Arrays;
 import java.util.logging.*;
 
 public class Logging {
-    /** The log file is moved to Fundamentals.log.1 on startup when it is larger than this */
+    /// The log file is moved to Fundamentals.log.1 on startup when it is larger than this
     private static final long MAX_LOG_BYTES = 5L * 1024 * 1024;
-    /** How many old log files (Fundamentals.log.1, .2, ...) are kept */
+    /// How many old log files (Fundamentals.log.1, .2, ...) are kept
     private static final int OLD_LOGS_TO_KEEP = 3;
 
     private final Logger logger;
@@ -44,7 +44,7 @@ public class Logging {
         }
     }
 
-    /** Starts a new log file if the current one is large, so it doesn't grow forever. */
+    /// Starts a new log file if the current one is large, so it doesn't grow forever.
     private void rotateIfLarge(File logFile) {
         try {
             rotateIfLarge(logFile, MAX_LOG_BYTES, OLD_LOGS_TO_KEEP);
@@ -86,7 +86,7 @@ public class Logging {
         }
     }
 
-    /** Removes the formatting codes (§c, §l, ...) so the logs are plain text. */
+    /// Removes the formatting codes (§c, §l, ...) so the logs are plain text.
     static String stripColors(String message) {
         return message.replaceAll("(?i)§[0-9A-FK-ORX]", "");
     }

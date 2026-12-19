@@ -26,6 +26,7 @@ import java.util.logging.Level;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
+///  Handles the Fundamentals {@code /rtp} command. 
 public class Rtp implements FundamentalCommand {
     private final JavaPlugin plugin;
     private static final Map<String, String> DIMENSION_ALIASES = new LinkedHashMap<>();
@@ -44,10 +45,10 @@ public class Rtp implements FundamentalCommand {
         TAB_SUGGESTIONS = Collections.unmodifiableList(suggestions);
     }
 
-    /** How long to wait for the main thread to check one candidate location */
+    /// How long to wait for the main thread to check one candidate location
     private static final long CANDIDATE_TIMEOUT_SECONDS = 10;
 
-    /** Blocks that are never a safe place to land on */
+    /// Blocks that are never a safe place to land on
     private static final Set<Material> UNSAFE_FLOORS = EnumSet.of(
             Material.AIR, Material.CAVE_AIR, Material.VOID_AIR,
             Material.WATER, Material.LAVA, Material.BUBBLE_COLUMN,
@@ -56,6 +57,10 @@ public class Rtp implements FundamentalCommand {
             Material.SWEET_BERRY_BUSH, Material.WITHER_ROSE, Material.POINTED_DRIPSTONE
     );
 
+    /** Creates a new {@code /rtp} command handler.
+ *
+ * @param plugin the plugin instance
+ */
     public Rtp(JavaPlugin plugin) {
         this.plugin = plugin;
     }
@@ -243,7 +248,7 @@ public class Rtp implements FundamentalCommand {
         return result;
     }
 
-    /** A random distance between {@code noGo} (inclusive) and {@code range} (exclusive), in a random direction. */
+    /// A random distance between {@code noGo} (inclusive) and {@code range} (exclusive), in a random direction.
     private int randomOffset(int range, int noGo) {
         // Callers make sure that range > noGo >= 0
         int offset = ThreadLocalRandom.current().nextInt(range - noGo) + noGo;
@@ -272,6 +277,11 @@ public class Rtp implements FundamentalCommand {
                 && !worlds.contains(plainName);
     }
 
+    /**
+     * Sends a countdown to the player via the action bar
+     * @param p The {@link Player} to send the countdown to
+     * @param seconds The current count of seconds left in the countdown
+     */
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

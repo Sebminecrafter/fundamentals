@@ -21,8 +21,9 @@ import java.util.UUID;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /welcome} command. 
 public class Welcome implements FundamentalCommand, Listener {
-    /** Used for the console, which has no UUID */
+    /// Used for the console, which has no UUID
     private static final UUID CONSOLE = new UUID(0, 0);
 
     /**
@@ -31,6 +32,10 @@ public class Welcome implements FundamentalCommand, Listener {
      */
     private final Map<UUID, Set<UUID>> welcomedBy = new HashMap<>();
 
+    /** Creates a new {@code /welcome} command handler.
+ *
+     * @param plugin the plugin instance
+     */
     public Welcome(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }

@@ -13,7 +13,12 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /broadcast} command. 
 public class Broadcast implements FundamentalCommand {
+
+    ///  Creates a new {@code /broadcast} command handler. 
+    public Broadcast() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length < 1) return false;

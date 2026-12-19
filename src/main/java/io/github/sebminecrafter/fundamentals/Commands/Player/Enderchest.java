@@ -11,7 +11,12 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /enderchest} command. 
 public class Enderchest implements FundamentalCommand {
+
+    ///  Creates a new {@code /enderchest} command handler. 
+    public Enderchest() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player p)) {

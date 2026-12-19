@@ -10,7 +10,12 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /extinguish} command. 
 public class Extinguish implements FundamentalCommand {
+
+    ///  Creates a new {@code /extinguish} command handler. 
+    public Extinguish() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         Player target;

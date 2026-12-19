@@ -15,7 +15,11 @@ import java.util.Locale;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /gamemode} command.
 public class GamemodeSimplifier implements FundamentalCommand {
+
+    ///  Creates a new {@code /gamemode} command handler.
+    public GamemodeSimplifier() {}
 
     /*
      * WARNING

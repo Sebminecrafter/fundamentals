@@ -26,7 +26,7 @@ import java.util.UUID;
 
 public class OfflinePlayerCache implements Listener, AutoCloseable {
 
-    /** Names remembered as "not found" until the next sync, so repeated typos don't search the player data again. */
+    /// Names remembered as "not found" until the next sync, so repeated typos don't search the player data again.
     private static final int MAX_MISSES = 256;
 
     private final File userCacheFile;
@@ -35,7 +35,7 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
     private volatile Map<String, UUID> cache = Map.of();
     private final Object lock = new Object();
 
-    /** Only used on the main thread */
+    /// Only used on the main thread
     private final Set<String> misses = new HashSet<>();
 
     private BukkitTask syncTask;
@@ -54,14 +54,12 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
         );
     }
 
-    /**
-     * Reloads the player cache from usercache.json. Must be called from the main thread.
-     */
+    /// * Reloads the player cache from usercache.json. Must be called from the main thread.
     public void sync() {
         merge(readUserCache());
     }
 
-    /** Reads the file off the main thread, then hands the result over to it. */
+    /// Reads the file off the main thread, then hands the result over to it.
     private void syncAsync() {
         Map<String, UUID> fromFile = readUserCache();
         if (fromFile == null) return;
@@ -103,7 +101,7 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
         }
     }
 
-    /** Replaces the cache with {@code fromFile}. Must be called from the main thread. */
+    /// Replaces the cache with {@code fromFile}. Must be called from the main thread.
     private void merge(Map<String, UUID> fromFile) {
         if (fromFile == null) return;
 
@@ -128,9 +126,7 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
         }
     }
 
-    /**
-     * Updates the cache when a player joins.
-     */
+    /// * Updates the cache when a player joins.
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
@@ -173,9 +169,7 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
         return name.toLowerCase(Locale.ROOT);
     }
 
-    /**
-     * Stops automatic synchronization.
-     */
+    /// * Stops automatic synchronization.
     @Override
     public void close() {
         if (syncTask != null) {

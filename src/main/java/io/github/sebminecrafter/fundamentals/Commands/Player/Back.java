@@ -17,6 +17,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Collections;
@@ -32,11 +33,19 @@ import static io.github.sebminecrafter.fundamentals.Main.config;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+/// The {@code /back} command allows players to teleport back after a previous teleport
+///  Handles the Fundamentals {@code /back} command. 
 public class Back implements FundamentalCommand, Listener {
+    /// The permission needed to use {@code /back} after death
     private static final String PERM_ON_DEATH = "fundamentals.player.back.ondeath";
-
+    /// A map of player {@link UUID} to last teleported {@link Location}
     private final Map<UUID, Location> lastLocations = new HashMap<>();
 
+    /**
+     * Creates a new instance of the {@code /back} command
+     * and its listeners
+     * @param plugin The plugin instance to register events to
+     */
     public Back(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
         logger.log("Registered events for /back");
@@ -91,6 +100,10 @@ public class Back implements FundamentalCommand, Listener {
         return Collections.emptyList();
     }
 
+    /**
+     * Monitors player teleports to update the last location map
+     * @param event The {@link PlayerTeleportEvent}
+     */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
@@ -105,7 +118,10 @@ public class Back implements FundamentalCommand, Listener {
         lastLocations.put(player.getUniqueId(), from.clone());
     }
 
-    /** Remember where the player died, if enabled and permitted. */
+    /**
+     * Remember where the player died, if enabled and permitted.
+     * @param event The death event
+     */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDeath(PlayerDeathEvent event) {
         if (!config.getBoolean("back.on-death")) return;
@@ -116,27 +132,35 @@ public class Back implements FundamentalCommand, Listener {
         lastLocations.put(player.getUniqueId(), player.getLocation().clone());
     }
 
+    /**
+     * Removes the player from the last location map on quit
+     * @param event The {@link PlayerQuitEvent}
+     */
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         lastLocations.remove(event.getPlayer().getUniqueId());
     }
 
-    private Set<PlayerTeleportEvent.TeleportCause> ignoredCauses() {
-        Set<PlayerTeleportEvent.TeleportCause> causes = EnumSet.noneOf(PlayerTeleportEvent.TeleportCause.class);
+    /**
+     * Get the ignored teleport causes according to the config
+     * @return a {@link Set} of {@link TeleportCause}-es which are configured to be ignored
+     */
+    private Set<TeleportCause> ignoredCauses() {
+        Set<TeleportCause> causes = EnumSet.noneOf(TeleportCause.class);
         for (String name : config.getStringList("back.ignored-causes")) {
             String key = name.trim().toUpperCase(java.util.Locale.ROOT);
 
             // CHORUS_FRUIT -> CONSUMABLE_EFFECT in Paper >1.21.5
             if (key.equals("CHORUS_FRUIT")) {
                 try {
-                    PlayerTeleportEvent.TeleportCause.valueOf("CHORUS_FRUIT");
+                    TeleportCause.valueOf("CHORUS_FRUIT");
                 } catch (IllegalArgumentException e) {
                     key = "CONSUMABLE_EFFECT";
                 }
             }
 
             try {
-                causes.add(PlayerTeleportEvent.TeleportCause.valueOf(key));
+                causes.add(TeleportCause.valueOf(key));
             } catch (IllegalArgumentException e) {
                 logger.log(Level.WARNING, "Config warning: Unknown teleport cause (in back.ignored-causes) '" + name + "'!");
             }
@@ -144,6 +168,11 @@ public class Back implements FundamentalCommand, Listener {
         return causes;
     }
 
+    /**
+     * Sends a countdown to the player via the action bar
+     * @param p The {@link Player} to send the countdown to
+     * @param seconds The current count of seconds left in the countdown
+     */
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

@@ -11,7 +11,12 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /staffmsg} command. 
 public class Staffmsg implements FundamentalCommand {
+
+    ///  Creates a new {@code /staffmsg} command handler. 
+    public Staffmsg() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length < 2) {

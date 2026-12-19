@@ -7,11 +7,31 @@ import org.bukkit.entity.Player;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Represents a runnable command for Fundamentals.<br>
+ * A {@link FundamentalCommand} supports executing and tab completing.<br>
+ * {@code execute(sender, args, label)} to execute the command,
+ * {@code tabComplete(sender, args)} to tab-complete the command.
+ */
 public interface FundamentalCommand {
+    /**
+     * Executes the command for the given sender, args, and label.
+     * @param sender The sender of the command (e.g. a {@link Player})
+     * @param args The arguments for the command (e.g. {@code ["help"]})
+     * @param label The label for the command (e.g. {@code gamemode})
+     * @return whether to show the usage message or not / whether the command was used correctly
+     */
     default boolean execute(CommandSender sender, String[] args, String label) {
         Commands.safeSend(sender, "Not implemented yet!");
         return true;
     }
+
+    /**
+     * Tab-completes the command for the given sender and args.
+     * @param sender The sender for the tab complete (e.g. a {@link Player})
+     * @param args The current arguments to be tab-completed (e.g {@code ["apple", "64"]})
+     * @return a {@link List} of strings for the tab-complete
+     */
     default List<String> tabComplete(CommandSender sender, String[] args) {
         if (args.length < 2) {
             String args0 = "";

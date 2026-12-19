@@ -11,7 +11,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+///  Handles the Fundamentals {@code /repair} command. 
 public class Repair implements FundamentalCommand {
+
+    ///  Creates a new {@code /repair} command handler. 
+    public Repair() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         Player target;

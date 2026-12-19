@@ -1,8 +1,6 @@
 package io.github.sebminecrafter.fundamentals;
 
-/**
- * Logging for the tests, so the test output shows which test was running when something is printed or fails.
- */
+/// * Logging for the tests, so the test output shows which test was running when something is printed or fails.
 public final class TestLog {
     private TestLog() {
     }

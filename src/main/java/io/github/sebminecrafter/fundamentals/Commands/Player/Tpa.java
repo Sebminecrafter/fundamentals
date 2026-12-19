@@ -22,6 +22,7 @@ import java.util.UUID;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
+///  Handles the Fundamentals {@code /tpa} command. 
 public class Tpa implements FundamentalCommand, Listener {
     private final HashMap<UUID, UUID> tparequests;
     private final HashMap<UUID, UUID> tpahererequests;
@@ -29,6 +30,11 @@ public class Tpa implements FundamentalCommand, Listener {
     private final HashMap<UUID, BukkitTask> tpaheretasks;
     private final Ignore ignore;
 
+    /** Creates a new {@code /tpa} command handler.
+ *
+     * @param plugin the plugin instance
+     * @param ignore the ignore dependency
+     */
     public Tpa(JavaPlugin plugin, Ignore ignore) {
         this.tparequests = new HashMap<>();
         this.tpahererequests = new HashMap<>();
@@ -39,7 +45,7 @@ public class Tpa implements FundamentalCommand, Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
-    /** Drops requests sent to or by a player who leaves, so nothing is left waiting for them. */
+    /// Drops requests sent to or by a player who leaves, so nothing is left waiting for them.
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
@@ -370,7 +376,7 @@ public class Tpa implements FundamentalCommand, Listener {
         }
     }
 
-    /** Replace previous request with a new one */
+    /// Replace previous request with a new one
     private void supersedeIncomingRequests(Player receiver) {
         UUID id = receiver.getUniqueId();
         UUID oldTpa = tparequests.remove(id);
@@ -392,6 +398,11 @@ public class Tpa implements FundamentalCommand, Listener {
         if (task != null) task.cancel();
     }
 
+    /**
+     * Sends a countdown to the player via the action bar
+     * @param p The {@link Player} to send the countdown to
+     * @param seconds The current count of seconds left in the countdown
+     */
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

@@ -11,7 +11,12 @@ import java.util.UUID;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
+///  Handles the Fundamentals {@code /ignore} command. 
 public class Ignore implements FundamentalCommand {
+
+    ///  Creates a new {@code /ignore} command handler. 
+    public Ignore() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length != 1) {

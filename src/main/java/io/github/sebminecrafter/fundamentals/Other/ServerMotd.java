@@ -20,7 +20,7 @@ public class ServerMotd implements Listener {
         Bukkit.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
-    /** Called from the network threads, for every server list ping. */
+    /// Called from the network threads, for every server list ping.
     @EventHandler
     public void onServerListPing(@NotNull ServerListPingEvent event) {
         String motd = null;
@@ -34,7 +34,7 @@ public class ServerMotd implements Listener {
         event.setMotd(motd);
     }
 
-    /** Formats a config value once, and again only when the value changes (like after a reload). */
+    /// Formats a config value once, and again only when the value changes (like after a reload).
     private static final class FormattedCache {
         private record Entry(String raw, String formatted) {
         }

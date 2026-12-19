@@ -23,9 +23,13 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
  * It is only kept in memory, so chat is never paused after a restart.
  */
 public class Pausechat implements FundamentalCommand, Listener {
-    /** Read from the chat thread, toggled from the main thread. */
+    /// Read from the chat thread, toggled from the main thread.
     private final AtomicBoolean paused = new AtomicBoolean(false);
 
+    /** Creates a new {@code /pausechat} command handler.
+ *
+     * @param plugin the plugin instance
+     */
     public Pausechat(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }

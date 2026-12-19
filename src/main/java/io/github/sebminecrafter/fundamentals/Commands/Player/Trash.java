@@ -13,7 +13,12 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /trash} command. 
 public class Trash implements FundamentalCommand {
+
+    ///  Creates a new {@code /trash} command handler. 
+    public Trash() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (!(sender instanceof Player player)) {

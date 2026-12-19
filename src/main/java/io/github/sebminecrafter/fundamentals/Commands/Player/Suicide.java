@@ -11,7 +11,12 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+///  Handles the Fundamentals {@code /suicide} command. 
 public class Suicide implements FundamentalCommand {
+
+    ///  Creates a new {@code /suicide} command handler. 
+    public Suicide() {}
+
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length > 0) return false;
