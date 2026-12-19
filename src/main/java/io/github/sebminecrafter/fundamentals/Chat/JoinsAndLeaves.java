@@ -11,12 +11,19 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
+/// Custom join/leave messages
 public class JoinsAndLeaves implements Listener {
+    /// Creates and registers listeners for custom joins/leaves
+    /// @param plugin The main plugin instance
+    ///
     public JoinsAndLeaves(JavaPlugin plugin) {
         // Register events
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
+    /// Custom join messages
+    /// @param event The {@link PlayerJoinEvent}
+    ///
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
@@ -31,6 +38,9 @@ public class JoinsAndLeaves implements Listener {
         }
     }
 
+    /// Custom leave messages
+    /// @param event The {@link PlayerQuitEvent}
+    ///
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();

@@ -29,28 +29,26 @@ public class BookLoader {
     /// The current book item
     private ItemStack currentBook;
 
-    /**
-     * Constructs a new {@link BookLoader} with the given parameters
-     * @param file The file to load text from
-     * @param title A supplier for the title string
-     * @param author A supplier for the author string
-     */
+    /// Constructs a new {@code BookLoader} with the given parameters
+    /// @param file The file to load text from
+    /// @param title A supplier for the title string
+    /// @param author A supplier for the author string
+    ///
     public BookLoader(File file, Supplier<String> title, Supplier<String> author) {
         this.file = file;
         this.title = title;
         this.author = author;
     }
 
-    /// Loads this {@link BookLoader} with its current values
+    /// Loads this {@code BookLoader} with its current values
     public void load() {
         loadText();
         loadBook();
     }
 
-    /**
-     * Gets the current book as an {@link ItemStack}
-     * @return an {@link ItemStack} of the book
-     */
+    /// Gets the current book as an {@link ItemStack}
+    /// @return an {@link ItemStack} of the book
+    ///
     public ItemStack getBook() {
         return currentBook;
     }
@@ -109,7 +107,7 @@ public class BookLoader {
         currentBook = book;
     }
 
-    /// Loads the text from file and formats it, then stores to {@code text}
+    /// Loads the text from file and formats it, then stores to `text`
     private void loadText() {
         String prevText = (text != null ? text : "");
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {

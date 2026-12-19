@@ -10,10 +10,10 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /getpos} command. 
+/// Handles the Fundamentals `/getpos` command.
 public class Getpos implements FundamentalCommand {
 
-    ///  Creates a new {@code /getpos} command handler. 
+    /// Creates a new `/getpos` command handler.
     public Getpos() {}
 
     @Override

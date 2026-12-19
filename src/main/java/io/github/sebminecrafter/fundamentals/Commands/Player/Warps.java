@@ -23,15 +23,17 @@ import java.util.logging.Level;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-///  Handles the Fundamentals {@code /warps} command. 
+/// Handles the Fundamentals `/warps` command.
 public class Warps implements FundamentalCommand {
+    /// Persistent warp storage, or {@code null} if loading failed.
     private WarpStorage storage;
+    /// Warps currently available to commands.
     private final Map<String, Warp> warps = new HashMap<>();
 
-    /** Creates a new {@code /warps} command handler.
- *
-     * @param plugin the plugin instance
-     */
+    /// Creates a new `/warps` command handler.
+    ///
+    /// @param plugin the plugin instance
+    ///
     public Warps(JavaPlugin plugin) {
         Path dataFolder = Path.of(plugin.getDataFolder().toString());
 
@@ -111,8 +113,7 @@ public class Warps implements FundamentalCommand {
                     TeleportCountdown teleportCountdown = new TeleportCountdown(player, destination, warpDelay);
                     teleportCountdown.start(
                             seconds -> sendCountdownActionBar(player, seconds),
-                            () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled"))
-                    );
+                            () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled")));
                 } else {
                     Commands.safeSend(player, lang.getKey("cmds.warp.missing", helper));
                 }
@@ -140,9 +141,9 @@ public class Warps implements FundamentalCommand {
                     org.bukkit.Location loc = player.getLocation();
                     warps.put(args[0], new Warp(
                             new Location(
-                                    player.getWorld().getUID(),         // World      - World UUID
-                                    loc.getX(), loc.getY(), loc.getZ(), // X, Y, Z    - Block position
-                                    loc.getYaw(), loc.getPitch()        // Yaw, Pitch - Camera angle
+                                    player.getWorld().getUID(), // World - World UUID
+                                    loc.getX(), loc.getY(), loc.getZ(), // X, Y, Z - Block position
+                                    loc.getYaw(), loc.getPitch() // Yaw, Pitch - Camera angle
                             ), player.getUniqueId()));
                     saveWarps();
                     Commands.safeSend(player, lang.getKey("cmds.warp.set", helper));
@@ -181,8 +182,10 @@ public class Warps implements FundamentalCommand {
         return warps.keySet().stream().toList();
     }
 
+    /// Persists the current warp map when storage is available.
     private void saveWarps() {
-        if (storage == null) return;
+        if (storage == null)
+            return;
         try {
             storage.save(warps);
         } catch (RuntimeException e) {
@@ -190,14 +193,15 @@ public class Warps implements FundamentalCommand {
         }
     }
 
-    /**
-     * Sends a countdown to the player via the action bar
-     * @param p The {@link Player} to send the countdown to
-     * @param seconds The current count of seconds left in the countdown
-     */
+    /// Sends a countdown to the player via the action bar
+    ///
+    /// @param p       The {@link Player} to send the countdown to
+    /// @param seconds The current count of seconds left in the countdown
+    ///
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));
-        p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(lang.getKey("cmds.warp.countdown", countdownHelper.getReplace())));
+        p.spigot().sendMessage(ChatMessageType.ACTION_BAR,
+                TextComponent.fromLegacy(lang.getKey("cmds.warp.countdown", countdownHelper.getReplace())));
     }
 }

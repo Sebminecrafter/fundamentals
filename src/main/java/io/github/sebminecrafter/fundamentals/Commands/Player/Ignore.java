@@ -11,10 +11,9 @@ import java.util.UUID;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-///  Handles the Fundamentals {@code /ignore} command. 
+/// Handles the Fundamentals `/ignore` command.
 public class Ignore implements FundamentalCommand {
-
-    ///  Creates a new {@code /ignore} command handler. 
+    /// Creates a new `/ignore` command handler.
     public Ignore() {}
 
     @Override
@@ -54,6 +53,11 @@ public class Ignore implements FundamentalCommand {
         return true;
     }
 
+    /// Checks whether one player is currently ignoring another
+    /// @param player The {@link UUID} of the player to check
+    /// @param other The {@link UUID} of the other player, that they may be ignoring
+    /// @return whether `player` is ignoring `other`
+    ///
     public boolean isIgnoring(UUID player, UUID other) {
         return playerDataStore.get(player).isIgnoring(other);
     }

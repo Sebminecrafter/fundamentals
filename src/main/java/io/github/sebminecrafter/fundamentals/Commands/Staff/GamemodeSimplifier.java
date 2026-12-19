@@ -15,10 +15,9 @@ import java.util.Locale;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /gamemode} command.
+/// Handles the Fundamentals `/gamemode` command.
 public class GamemodeSimplifier implements FundamentalCommand {
-
-    ///  Creates a new {@code /gamemode} command handler.
+    /// Creates a new `/gamemode` command handler.
     public GamemodeSimplifier() {}
 
     /*
@@ -26,7 +25,6 @@ public class GamemodeSimplifier implements FundamentalCommand {
      * ABSOLUTE SPAGHETTI CODE AHEAD
      */
 
-    /// Spaghetti code
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length > 2) {
@@ -93,7 +91,6 @@ public class GamemodeSimplifier implements FundamentalCommand {
         return true;
     }
 
-    /// less but still spaghetti code
     @Override
     public List<String> tabComplete(CommandSender sender, String[] args) {
         List<String> list = new ArrayList<>();
@@ -116,11 +113,15 @@ public class GamemodeSimplifier implements FundamentalCommand {
         return list;
     }
 
+    /// Takes an alias for a gamemode and gets the
+    /// @param string The alias for the command (e.g. "s")
+    /// @return The {@link GameMode} for the given alias (e.g. `GameMode.SURVIVAL`)
+    ///
     private GameMode switchGm(String string) {
         GameMode gamemode;
         switch (string.toLowerCase(Locale.ROOT)) {
-            case "s", "survival" -> gamemode = GameMode.SURVIVAL;
             case "c", "creative" -> gamemode = GameMode.CREATIVE;
+            case "s", "survival" -> gamemode = GameMode.SURVIVAL;
             case "a", "adventure" -> gamemode = GameMode.ADVENTURE;
             case "sp", "spectator" -> gamemode = GameMode.SPECTATOR;
             default -> gamemode = null;

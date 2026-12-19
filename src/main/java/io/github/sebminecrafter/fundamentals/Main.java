@@ -147,10 +147,9 @@ public final class Main extends JavaPlugin {
         offlinePlayerCache = null;
     }
 
-    /**
-     * Get the name of the Fundamentals plugin jar
-     * @return The name of the current Fundamentals jar, as a {@link String}
-     */
+    /// Get the name of the Fundamentals plugin jar
+    /// @return The name of the current Fundamentals jar, as a {@link String}
+    ///
     public String getJarName() {
         return getFile().getName();
     }

@@ -23,17 +23,32 @@ import java.util.UUID;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+/// Temporarily switches staff members to spectator mode and restores their
+/// prior state.
 public class Staffmode implements Listener, FundamentalCommand {
 
+    /// Game modes to restore when staff mode ends.
     private final Map<UUID, GameMode> savedGameModes = new HashMap<>();
+    /// Locations to restore when staff mode ends.
     private final Map<UUID, Location> savedLocations = new HashMap<>();
+    /// Plugin instance used to find online players during cleanup.
     private final JavaPlugin plugin;
 
+    /// Creates the command handler and registers its listeners.
+    ///
+    /// @param plugin the plugin instance
     public Staffmode(JavaPlugin plugin) {
         this.plugin = plugin;
         Bukkit.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
+    /// Enters or exits staff mode, optionally teleporting to a named player.
+    ///
+    /// @param sender the command sender
+    /// @param args   command arguments
+    /// @param label  the command label used
+    /// @return {@code false} when the argument count is invalid;
+    ///         otherwise {@code true}
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         Player wantsToTpTo = null;
@@ -80,21 +95,29 @@ public class Staffmode implements Listener, FundamentalCommand {
             PlaceholderHelper helper = new PlaceholderHelper();
             helper.add("player", player.getName());
             helper.add("victim", wantsToTpTo.getName());
-            Commands.safeSend(player, lang.getKey("staffcmds.staffmode.staff.enter", helper.getReplace())+lang.getKey("staffcmds.staffmode.addon", helper.getReplace()));
-            logger.log(lang.getKey("staffcmds.staffmode.log.enter", helper.getReplace())+lang.getKey("staffcmds.staffmode.addon", helper.getReplace()));
+            Commands.safeSend(player, lang.getKey("staffcmds.staffmode.staff.enter", helper.getReplace())
+                    + lang.getKey("staffcmds.staffmode.addon", helper.getReplace()));
+            logger.log(lang.getKey("staffcmds.staffmode.log.enter", helper.getReplace())
+                    + lang.getKey("staffcmds.staffmode.addon", helper.getReplace()));
         }
         return true;
     }
 
+    /// Restores a player's saved game mode and location.
+    ///
+    /// @param player the player to restore
     private void restore(Player player) {
         UUID uuid = player.getUniqueId();
         GameMode previousGameMode = savedGameModes.remove(uuid);
         Location previousLocation = savedLocations.remove(uuid);
 
-        if (previousGameMode != null) player.setGameMode(previousGameMode);
-        if (previousLocation != null) player.teleport(previousLocation);
+        if (previousGameMode != null)
+            player.setGameMode(previousGameMode);
+        if (previousLocation != null)
+            player.teleport(previousLocation);
     }
 
+    /// Restores every online player who is currently in staff mode.
     public void restoreAll() {
         for (UUID uuid : new ArrayList<>(savedGameModes.keySet())) {
             Player player = plugin.getServer().getPlayer(uuid);
@@ -106,12 +129,18 @@ public class Staffmode implements Listener, FundamentalCommand {
         savedLocations.clear();
     }
 
+    /// Removes a player's saved staff-mode state without restoring it.
+    ///
+    /// @param player the player whose saved state should be removed
     private void removePlayer(@NonNull Player player) {
         UUID uuid = player.getUniqueId();
         savedGameModes.remove(uuid);
         savedLocations.remove(uuid);
     }
 
+    /// Restores staff mode when an active staff member quits.
+    ///
+    /// @param event the quit event
     @EventHandler
     public void onPlayerQuit(@NonNull PlayerQuitEvent event) {
         Player player = event.getPlayer();
@@ -120,11 +149,16 @@ public class Staffmode implements Listener, FundamentalCommand {
         }
     }
 
+    /// Ends staff mode if another action changes the player out of spectator mode.
+    ///
+    /// @param event the game-mode change event
     @EventHandler
     public void onPlayerGameModeChange(@NonNull PlayerGameModeChangeEvent event) {
         Player player = event.getPlayer();
-        if (player.getGameMode() != GameMode.SPECTATOR) return;
-        if (event.getNewGameMode() == GameMode.SPECTATOR) return;
+        if (player.getGameMode() != GameMode.SPECTATOR)
+            return;
+        if (event.getNewGameMode() == GameMode.SPECTATOR)
+            return;
         if (savedGameModes.containsKey(player.getUniqueId())) {
             PlaceholderHelper helper = new PlaceholderHelper();
             helper.add("player", player.getName());

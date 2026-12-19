@@ -20,18 +20,20 @@ import java.util.UUID;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-///  Handles the Fundamentals {@code /msg} command. 
+/// Handles the Fundamentals `/msg` command.
 public class Msg implements FundamentalCommand, Listener {
+    /// The {@link Ignore} instance
     private final Ignore ignore;
+    /// The {@link Socialspy} instance
     private final Socialspy socialspy;
+    /// Map of which player last messaged who
     private final Map<UUID, UUID> lastMessaged;
 
-    /** Creates a new {@code /msg} command handler.
- *
-     * @param plugin the plugin instance
-     * @param ignore the ignore dependency
-     * @param socialspy the socialspy dependency
-     */
+    /// Creates a new `/msg` command handler.
+    /// @param plugin the plugin instance
+    /// @param ignore the ignore instance
+    /// @param socialspy the socialspy instance
+    ///
     public Msg(JavaPlugin plugin, Ignore ignore, Socialspy socialspy) {
         this.ignore = ignore;
         this.socialspy = socialspy;
@@ -40,6 +42,9 @@ public class Msg implements FundamentalCommand, Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
+    /// Removes players who quit from `.lastMessaged`
+    /// @param event The {@link PlayerQuitEvent}
+    ///
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         lastMessaged.remove(event.getPlayer().getUniqueId());
@@ -93,6 +98,10 @@ public class Msg implements FundamentalCommand, Listener {
         return true;
     }
 
+    /// Gets which player the player known by `uuid` last messaged
+    /// @param uuid The player's {@link UUID}
+    /// @return The {@link UUID} of the player they last messaged
+    ///
     public UUID getLastMessaged(UUID uuid) {
         return lastMessaged.get(uuid);
     }

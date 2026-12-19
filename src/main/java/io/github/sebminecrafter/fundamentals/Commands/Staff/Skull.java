@@ -30,20 +30,29 @@ import java.util.logging.Level;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /skull} command. 
+/// Handles the Fundamentals `/skull` command.
 public class Skull implements FundamentalCommand {
 
-    ///  Creates a new {@code /skull} command handler. 
-    public Skull() {}
+    /// Creates a new `/skull` command handler.
+    public Skull() {
+    }
 
+    /// Maximum duration allowed for a profile lookup.
     private static final Duration LOOKUP_TIMEOUT = Duration.ofSeconds(10);
 
+    /// HTTP client used to request player profiles.
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
 
+    /// Fetches and updates a profile from Mojang's public profile endpoint.
+    ///
+    /// @param name the Minecraft username to look up
+    /// @return a future containing the updated profile, or {@code null} for a
+    ///         missing profile
     private CompletableFuture<PlayerProfile> fetchProfile(String name) {
         HttpRequest req = HttpRequest.newBuilder(URI.create(
                 "https://api.mojang.com/users/profiles/minecraft/"
-                        + URLEncoder.encode(name, StandardCharsets.UTF_8))).timeout(LOOKUP_TIMEOUT).build();
+                        + URLEncoder.encode(name, StandardCharsets.UTF_8)))
+                .timeout(LOOKUP_TIMEOUT).build();
 
         return http.sendAsync(req, HttpResponse.BodyHandlers.ofString()).thenCompose(res -> {
             if (res.statusCode() != 200) {
@@ -69,7 +78,8 @@ public class Skull implements FundamentalCommand {
             Commands.safeSend(sender, lang.getKey("msgs.playeronly"));
             return true;
         }
-        if (args.length != 1) return false;
+        if (args.length != 1)
+            return false;
 
         Main plugin = Main.getPlugin(Main.class);
 
@@ -77,28 +87,28 @@ public class Skull implements FundamentalCommand {
         helper.add("player", player.getName());
         helper.addLiteral("target", args[0]);
 
-        fetchProfile(args[0]).thenAccept(updated ->
-                Bukkit.getScheduler().runTask(plugin, () -> {
-                    if (updated == null || updated.getTextures().isEmpty()) {
-                        Commands.safeSend(player, lang.getKey("staffcmds.skull.fail", helper));
-                        return;
-                    }
-                    ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-                    SkullMeta meta = (SkullMeta) head.getItemMeta();
-                    if (meta == null) return;
-                    meta.setNoteBlockSound(NamespacedKey.minecraft("entity.villager.celebrate"));
-                    meta.setOwnerProfile(updated);
-                    head.setItemMeta(meta);
-                    // drop head if full like /give
-                    player.getInventory().addItem(head).values()
-                            .forEach(leftover -> player.getWorld().dropItem(player.getLocation(), leftover));
-                    Commands.safeSend(player, lang.getKey("staffcmds.skull.staff", helper));
-                    logger.log(lang.getKey("staffcmds.skull.log", helper));
-                })
-        ).exceptionally(ex -> {
-            logger.log(Level.WARNING, "Profile lookup exception looking up player '" + args[0] + "' for player " + player.getName() + "\n" + ex.toString());
-            Bukkit.getScheduler().runTask(plugin, () ->
-                    Commands.safeSend(player, lang.getKey("staffcmds.skull.fail", helper)));
+        fetchProfile(args[0]).thenAccept(updated -> Bukkit.getScheduler().runTask(plugin, () -> {
+            if (updated == null || updated.getTextures().isEmpty()) {
+                Commands.safeSend(player, lang.getKey("staffcmds.skull.fail", helper));
+                return;
+            }
+            ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+            SkullMeta meta = (SkullMeta) head.getItemMeta();
+            if (meta == null)
+                return;
+            meta.setNoteBlockSound(NamespacedKey.minecraft("entity.villager.celebrate"));
+            meta.setOwnerProfile(updated);
+            head.setItemMeta(meta);
+            // drop head if full like /give
+            player.getInventory().addItem(head).values()
+                    .forEach(leftover -> player.getWorld().dropItem(player.getLocation(), leftover));
+            Commands.safeSend(player, lang.getKey("staffcmds.skull.staff", helper));
+            logger.log(lang.getKey("staffcmds.skull.log", helper));
+        })).exceptionally(ex -> {
+            logger.log(Level.WARNING, "Profile lookup exception looking up player '" + args[0] + "' for player "
+                    + player.getName() + "\n" + ex.toString());
+            Bukkit.getScheduler().runTask(plugin,
+                    () -> Commands.safeSend(player, lang.getKey("staffcmds.skull.fail", helper)));
             return null;
         });
         return true;

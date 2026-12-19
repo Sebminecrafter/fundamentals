@@ -12,10 +12,10 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /loom} command. 
+/// Handles the Fundamentals `/loom` command.
 public class Loom implements FundamentalCommand  {
 
-    ///  Creates a new {@code /loom} command handler. 
+    /// Creates a new `/loom` command handler.
     public Loom() {}
 
     @Override

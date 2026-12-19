@@ -16,14 +16,15 @@ import java.util.*;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /socialspy} command. 
+/// Handles the Fundamentals `/socialspy` command.
 public class Socialspy implements FundamentalCommand, Listener {
+    /// UUIDs of staff members currently receiving private-message copies.
     private final List<UUID> spyingPlayers;
 
-    /** Creates a new {@code /socialspy} command handler.
- *
-     * @param plugin the plugin instance
-     */
+    /// Creates a new `/socialspy` command handler.
+    ///
+    /// @param plugin the plugin instance
+    ///
     public Socialspy(JavaPlugin plugin) {
         spyingPlayers = new ArrayList<>();
 
@@ -31,6 +32,8 @@ public class Socialspy implements FundamentalCommand, Listener {
     }
 
     /// Socialspy ends when the staff member leaves.
+    ///
+    /// @param event the quit event
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         spyingPlayers.remove(event.getPlayer().getUniqueId());
@@ -64,8 +67,12 @@ public class Socialspy implements FundamentalCommand, Listener {
         return List.of();
     }
 
+    /// Sends a message to online players who currently have social spy enabled.
+    ///
+    /// @param message the message to send
     public void sendToSpyingPlayers(String message) {
-        // Avoid concurrent modification exception by tracking offline and removing after.
+        // Avoid concurrent modification exception by tracking offline and removing
+        // after.
         List<UUID> offline = new ArrayList<>();
         for (UUID uuid : spyingPlayers) {
             Player player = Bukkit.getPlayer(uuid);

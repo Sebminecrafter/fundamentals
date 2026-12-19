@@ -11,10 +11,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.playerDataStore;
 
-///  Handles the Fundamentals {@code /msgtoggle} command.
+/// Handles the Fundamentals `/msgtoggle` command.
 public class MsgToggle implements FundamentalCommand {
 
-    ///  Creates a new {@code /msgtoggle} command handler.
+    /// Creates a new `/msgtoggle` command handler.
     public MsgToggle() {}
 
     @Override

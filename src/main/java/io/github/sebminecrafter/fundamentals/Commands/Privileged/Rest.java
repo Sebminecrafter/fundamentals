@@ -11,10 +11,10 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /rest} command. 
+/// Handles the Fundamentals `/rest` command.
 public class Rest implements FundamentalCommand {
 
-    ///  Creates a new {@code /rest} command handler. 
+    /// Creates a new `/rest` command handler.
     public Rest() {}
 
     @Override

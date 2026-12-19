@@ -12,10 +12,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /more} command. 
+/// Handles the Fundamentals `/more` command.
 public class More implements FundamentalCommand {
 
-    ///  Creates a new {@code /more} command handler. 
+    /// Creates a new `/more` command handler.
     public More() {}
 
     @Override

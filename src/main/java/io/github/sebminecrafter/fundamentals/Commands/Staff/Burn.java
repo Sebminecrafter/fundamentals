@@ -8,10 +8,10 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /burn} command. 
+/// Handles the Fundamentals `/burn` command.
 public class Burn implements FundamentalCommand {
 
-    ///  Creates a new {@code /burn} command handler. 
+    /// Creates a new `/burn` command handler.
     public Burn() {}
 
     @Override
@@ -31,8 +31,7 @@ public class Burn implements FundamentalCommand {
             return true;
         }
 
-        // Using a long so a large number of seconds doesn't overflow
-        long fireTicks = target.getFireTicks() + secs * 20L;
+        long fireTicks = target.getFireTicks() + secs * ((long) Bukkit.getServerTickManager().getTickRate());
         target.setFireTicks(Math.clamp(fireTicks, 0, Integer.MAX_VALUE));
 
         return true;

@@ -10,10 +10,10 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /feed} command. 
+/// Handles the Fundamentals `/feed` command.
 public class Feed implements FundamentalCommand {
 
-    ///  Creates a new {@code /feed} command handler. 
+    /// Creates a new `/feed` command handler.
     public Feed() {}
 
     @Override

@@ -13,10 +13,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /trash} command. 
+/// Handles the Fundamentals `/trash` command.
 public class Trash implements FundamentalCommand {
 
-    ///  Creates a new {@code /trash} command handler. 
+    /// Creates a new `/trash` command handler.
     public Trash() {}
 
     @Override

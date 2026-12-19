@@ -14,10 +14,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /lore} command. 
+/// Handles the Fundamentals `/lore` command.
 public class Lore implements FundamentalCommand {
 
-    ///  Creates a new {@code /lore} command handler. 
+    /// Creates a new `/lore` command handler.
     public Lore() {}
 
     @Override

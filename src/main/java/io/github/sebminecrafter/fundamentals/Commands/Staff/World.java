@@ -13,10 +13,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /world} command. 
+/// Handles the Fundamentals `/world` command.
 public class World implements FundamentalCommand {
 
-    ///  Creates a new {@code /world} command handler. 
+    /// Creates a new `/world` command handler.
     public World() {}
 
     @Override

@@ -13,13 +13,24 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.logging.Level;
 
+/// Loads YAML configuration files, preserving user values while applying
+/// new defaults.
 public final class YamlLoader {
+    /// Current schema version for configuration files.
     private static final int CONFIG_VERSION = 1;
 
+    /// Prevents instantiation of this utility class.
     public YamlLoader() {
         throw new UnsupportedOperationException("Cannot instantiate utility class");
     }
 
+    /// Loads a configuration, applies defaults, and migrates older schema versions.
+    ///
+    /// @param plugin       the plugin providing the data folder and bundled defaults
+    /// @param logger       the logger for load and migration messages
+    /// @param resourceName the configuration resource name
+    /// @return the loaded configuration or a defaults-only fallback after a
+    ///         parse error
     public static YamlConfiguration load(JavaPlugin plugin, Logging logger, String resourceName) {
         File file = new File(plugin.getDataFolder() + File.separator + resourceName);
 
@@ -29,7 +40,8 @@ public final class YamlLoader {
 
         YamlConfiguration defaults = loadDefaults(plugin, logger, resourceName);
         YamlConfiguration configuration = new YamlConfiguration();
-        if (defaults != null) configuration.setDefaults(defaults);
+        if (defaults != null)
+            configuration.setDefaults(defaults);
 
         try {
             configuration.options().parseComments(true);
@@ -43,18 +55,19 @@ public final class YamlLoader {
 
             // Don't use a partially loaded file, fall back to defaults only
             YamlConfiguration fallback = new YamlConfiguration();
-            if (defaults != null) fallback.setDefaults(defaults);
+            if (defaults != null)
+                fallback.setDefaults(defaults);
             return fallback;
         }
 
         // Without defaults there is nothing to update from
-        if (defaults == null) return configuration;
+        if (defaults == null)
+            return configuration;
 
         // No version
         if (!configuration.contains("version", true)) {
             logger.log(Level.WARNING,
-                    "Config file " + resourceName + " does not have a version specified!"
-            );
+                    "Config file " + resourceName + " does not have a version specified!");
             logger.log(Level.WARNING, "Fundamentals will not update this config file, " +
                     "though it is recommended to manually do so.");
 
@@ -70,8 +83,7 @@ public final class YamlLoader {
                     "Version of config file " + resourceName
                             + " is greater than expected! "
                             + "Expected: " + CONFIG_VERSION
-                            + " Got: " + ver
-            );
+                            + " Got: " + ver);
             logger.log(Level.WARNING, "Fundamentals will not update this config file.");
 
             return configuration;
@@ -99,7 +111,13 @@ public final class YamlLoader {
         return configuration;
     }
 
-    /// Loads the default copy of {@code resourceName} in the jar, or {@code null} if it can't be read.
+    /// Loads the default copy of `resourceName` in the jar, or `null` if it can't
+    /// be read.
+    ///
+    /// @param plugin       the plugin containing the default resource
+    /// @param logger       the logger for resource-loading errors
+    /// @param resourceName the resource name to load
+    /// @return the default configuration, or {@code null} when it cannot be loaded
     private static YamlConfiguration loadDefaults(JavaPlugin plugin, Logging logger, String resourceName) {
         try (InputStream stream = plugin.getResource(resourceName)) {
             if (stream == null) {
@@ -117,10 +135,16 @@ public final class YamlLoader {
         }
     }
 
+    /// Recursively applies missing defaults and moves obsolete values into the
+    /// removed section.
+    ///
+    /// @param configuration the user's existing configuration section
+    /// @param defaults      the corresponding default configuration section
     private static void update(ConfigurationSection configuration, ConfigurationSection defaults) {
         for (String key : configuration.getKeys(false).toArray(new String[0])) {
             // "removed" is where obsolete values are kept, it's not obsolete itself
-            if (key.equals("removed")) continue;
+            if (key.equals("removed"))
+                continue;
 
             if (!defaults.contains(key)) {
                 // Preserve obsolete values in a separate section
@@ -133,11 +157,9 @@ public final class YamlLoader {
 
         for (String key : defaults.getKeys(false)) {
             if (defaults.isConfigurationSection(key)) {
-                ConfigurationSection defaultSection =
-                        defaults.getConfigurationSection(key);
+                ConfigurationSection defaultSection = defaults.getConfigurationSection(key);
 
-                ConfigurationSection existingSection =
-                        configuration.getConfigurationSection(key);
+                ConfigurationSection existingSection = configuration.getConfigurationSection(key);
 
                 if (existingSection == null) {
                     existingSection = configuration.createSection(key);
@@ -145,13 +167,13 @@ public final class YamlLoader {
 
                 update(existingSection, defaultSection);
             } else if (!configuration.contains(key, true)) {
-                // (ignoring defaults, or this would be true for every key that is in the defaults)
+                // (ignoring defaults, or this would be true for every key that is in the
+                // defaults)
                 configuration.set(key, defaults.get(key));
 
                 configuration.setComments(key, defaults.getComments(key));
                 configuration.setInlineComments(
-                        key, defaults.getInlineComments(key)
-                );
+                        key, defaults.getInlineComments(key));
             }
         }
     }

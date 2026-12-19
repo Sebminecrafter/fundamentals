@@ -13,10 +13,10 @@ import java.util.stream.Collectors;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-///  Handles the Fundamentals {@code /near} command. 
+/// Handles the Fundamentals `/near` command.
 public class Near implements FundamentalCommand {
 
-    ///  Creates a new {@code /near} command handler. 
+    /// Creates a new `/near` command handler.
     public Near() {}
 
     @Override

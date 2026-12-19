@@ -11,10 +11,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.playerDataStore;
 
-///  Handles the Fundamentals {@code /tptoggle} command.
+/// Handles the Fundamentals `/tptoggle` command.
 public class TpToggle implements FundamentalCommand {
 
-    ///  Creates a new {@code /tptoggle} command handler.
+    /// Creates a new `/tptoggle` command handler.
     public TpToggle() {}
 
     @Override

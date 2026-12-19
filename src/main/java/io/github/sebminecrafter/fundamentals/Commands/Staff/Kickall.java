@@ -8,10 +8,10 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.List;
 
-///  Handles the Fundamentals {@code /kickall} command. 
+/// Handles the Fundamentals `/kickall` command.
 public class Kickall implements FundamentalCommand {
 
-    ///  Creates a new {@code /kickall} command handler. 
+    /// Creates a new `/kickall` command handler.
     public Kickall() {}
 
     @Override

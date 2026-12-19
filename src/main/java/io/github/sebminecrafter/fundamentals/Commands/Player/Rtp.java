@@ -26,9 +26,11 @@ import java.util.logging.Level;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-///  Handles the Fundamentals {@code /rtp} command. 
+/// Handles the Fundamentals `/rtp` command.
 public class Rtp implements FundamentalCommand {
+    /// Plugin instance used to schedule the location search and teleport countdown.
     private final JavaPlugin plugin;
+    /// Aliases for the built-in dimension names.
     private static final Map<String, String> DIMENSION_ALIASES = new LinkedHashMap<>();
 
     static {
@@ -37,6 +39,7 @@ public class Rtp implements FundamentalCommand {
         DIMENSION_ALIASES.put("end", "world_the_end");
     }
 
+    /// Dimension names offered during tab completion.
     private static final List<String> TAB_SUGGESTIONS;
 
     static {
@@ -54,13 +57,12 @@ public class Rtp implements FundamentalCommand {
             Material.WATER, Material.LAVA, Material.BUBBLE_COLUMN,
             Material.FIRE, Material.SOUL_FIRE, Material.CAMPFIRE, Material.SOUL_CAMPFIRE,
             Material.MAGMA_BLOCK, Material.CACTUS, Material.POWDER_SNOW,
-            Material.SWEET_BERRY_BUSH, Material.WITHER_ROSE, Material.POINTED_DRIPSTONE
-    );
+            Material.SWEET_BERRY_BUSH, Material.WITHER_ROSE, Material.POINTED_DRIPSTONE);
 
-    /** Creates a new {@code /rtp} command handler.
- *
- * @param plugin the plugin instance
- */
+    /// Creates a new `/rtp` command handler.
+    ///
+    /// @param plugin the plugin instance
+    ///
     public Rtp(JavaPlugin plugin) {
         this.plugin = plugin;
     }
@@ -115,7 +117,8 @@ public class Rtp implements FundamentalCommand {
         int max = config.getInt("rtp.max");
         WorldBorder border = targetWorld.getWorldBorder();
 
-        // With max -1 the whole world border is searched, around its center. Otherwise around 0, 0.
+        // With max -1 the whole world border is searched, around its center. Otherwise
+        // around 0, 0.
         int originX = (max == -1) ? border.getCenter().getBlockX() : 0;
         int originZ = (max == -1) ? border.getCenter().getBlockZ() : 0;
         int range = (max == -1)
@@ -146,29 +149,39 @@ public class Rtp implements FundamentalCommand {
                     TeleportCountdown teleportCountdown = new TeleportCountdown(player, randomLocation, countdownTime);
                     teleportCountdown.start(
                             seconds -> sendCountdownActionBar(player, seconds),
-                            () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled"))
-                    );
+                            () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled")));
                 }));
         return true;
     }
 
     @Override
     public List<String> tabComplete(CommandSender sender, String[] args) {
-        if (args.length != 1) return Collections.emptyList();
+        if (args.length != 1)
+            return Collections.emptyList();
         String partial = args[0].toLowerCase(Locale.ROOT);
         List<String> matches = new ArrayList<>();
         for (String suggestion : TAB_SUGGESTIONS) {
-            if (suggestion.startsWith(partial)) matches.add(suggestion);
+            if (suggestion.startsWith(partial))
+                matches.add(suggestion);
         }
         return matches;
     }
 
-    /**
-     * Looks for a safe location. Config values are passed in so this never reads the config off the main thread.
-     * Completes with {@code null} if nothing was found, or exceptionally if the search itself failed.
-     */
+    /// Looks for a safe location. Config values are passed in so this never reads
+    /// the config off the main thread.
+    /// Completes with `null` if nothing was found, or exceptionally if the search
+    /// itself failed.
+    ///
+    /// @param world       the world to search
+    /// @param originX     the center X coordinate of the search area
+    /// @param originZ     the center Z coordinate of the search area
+    /// @param range       the maximum distance from the origin
+    /// @param noGo        the minimum distance from the origin
+    /// @param maxAttempts the maximum number of candidate locations to check
+    /// @return a future completed with a safe location, or {@code null} if none
+    ///         is found
     private CompletableFuture<Location> findSafeLocationAsync(World world, int originX, int originZ,
-                                                              int range, int noGo, int maxAttempts) {
+            int range, int noGo, int maxAttempts) {
         CompletableFuture<Location> result = new CompletableFuture<>();
 
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
@@ -180,7 +193,8 @@ public class Rtp implements FundamentalCommand {
                     final int z = originZ + randomOffset(range, noGo);
                     final int attemptNum = attempt;
 
-                    // Block reads MUST happen on the main thread — use a future to hop there and back
+                    // Block reads MUST happen on the main thread — use a future to hop there and
+                    // back
                     CompletableFuture<Location> candidateFuture = new CompletableFuture<>();
                     Bukkit.getScheduler().runTask(plugin, () -> {
                         // Don't touch (and generate) chunks outside the world border
@@ -215,8 +229,10 @@ public class Rtp implements FundamentalCommand {
                         candidateFuture.complete(new Location(world, x + 0.5, y + 1, z + 0.5));
                     });
 
-                    // Block the async thread (not the main thread) until this candidate is evaluated.
-                    // The timeout stops it waiting forever if the task is dropped, like on shutdown.
+                    // Block the async thread (not the main thread) until this candidate is
+                    // evaluated.
+                    // The timeout stops it waiting forever if the task is dropped, like on
+                    // shutdown.
                     Location candidate;
                     try {
                         candidate = candidateFuture.get(CANDIDATE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
@@ -248,13 +264,25 @@ public class Rtp implements FundamentalCommand {
         return result;
     }
 
-    /// A random distance between {@code noGo} (inclusive) and {@code range} (exclusive), in a random direction.
+    /// A random distance between `noGo` (inclusive) and `range` (exclusive), in a
+    /// random direction.
+    ///
+    /// @param range the exclusive maximum distance
+    /// @param noGo  the inclusive minimum distance
+    /// @return a signed random offset within the configured distance bounds
     private int randomOffset(int range, int noGo) {
         // Callers make sure that range > noGo >= 0
         int offset = ThreadLocalRandom.current().nextInt(range - noGo) + noGo;
         return ThreadLocalRandom.current().nextBoolean() ? offset : -offset;
     }
 
+    /// Finds a safe landing height in the Nether at the given horizontal
+    /// coordinates.
+    ///
+    /// @param world the Nether world to inspect
+    /// @param x     the block X coordinate
+    /// @param z     the block Z coordinate
+    /// @return the floor height, or {@code -1} if no safe floor is found
     private int findNetherY(World world, int x, int z) {
         for (int y = 118; y > 4; y--) {
             Material mat = world.getBlockAt(x, y, z).getType();
@@ -269,6 +297,10 @@ public class Rtp implements FundamentalCommand {
         return -1;
     }
 
+    /// Checks whether a world is excluded by the configured world list.
+    ///
+    /// @param world the world to check
+    /// @return {@code true} if random teleporting is disallowed in the world
     private boolean isWorldDisallowed(World world) {
         String namespacedKey = world.getKey().toString(); // "minecraft:overworld"
         String plainName = world.getName(); // "world"
@@ -277,14 +309,15 @@ public class Rtp implements FundamentalCommand {
                 && !worlds.contains(plainName);
     }
 
-    /**
-     * Sends a countdown to the player via the action bar
-     * @param p The {@link Player} to send the countdown to
-     * @param seconds The current count of seconds left in the countdown
-     */
+    /// Sends a countdown to the player via the action bar
+    ///
+    /// @param p       The {@link Player} to send the countdown to
+    /// @param seconds The current count of seconds left in the countdown
+    ///
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));
-        p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(lang.getKey("cmds.rtp.countdown", countdownHelper.getReplace())));
+        p.spigot().sendMessage(ChatMessageType.ACTION_BAR,
+                TextComponent.fromLegacy(lang.getKey("cmds.rtp.countdown", countdownHelper.getReplace())));
     }
 }

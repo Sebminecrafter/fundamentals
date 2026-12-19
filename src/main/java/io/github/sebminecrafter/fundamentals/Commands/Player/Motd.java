@@ -5,10 +5,10 @@ import org.bukkit.command.CommandSender;
 
 import java.util.List;
 
-///  Handles the Fundamentals {@code /motd} command. 
+/// Handles the Fundamentals `/motd` command.
 public class Motd implements FundamentalCommand {
 
-    ///  Creates a new {@code /motd} command handler. 
+    /// Creates a new `/motd` command handler.
     public Motd() {}
 
     @Override

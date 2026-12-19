@@ -12,10 +12,10 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /workbench} command. 
+/// Handles the Fundamentals `/workbench` command.
 public class Workbench implements FundamentalCommand  {
 
-    ///  Creates a new {@code /workbench} command handler. 
+    /// Creates a new `/workbench` command handler.
     public Workbench() {}
 
     @Override

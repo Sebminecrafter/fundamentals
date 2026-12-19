@@ -11,10 +11,10 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /fly} command. 
+/// Handles the Fundamentals `/fly` command.
 public class Fly implements FundamentalCommand {
 
-    ///  Creates a new {@code /fly} command handler. 
+    /// Creates a new `/fly` command handler.
     public Fly() {}
 
     @Override

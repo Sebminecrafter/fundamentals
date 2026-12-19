@@ -24,30 +24,47 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/// * JSON file for each player, in 'plugins/Fundamentals/playerdata/'
+/// Persists each player's data as a JSON file in the plugin's
+/// playerdata directory.
 public class PlayerDataStore implements Listener {
-
+    /// Logger used for player-data persistence errors.
     private static final Logger LOGGER = Logger.getLogger(PlayerDataStore.class.getName());
 
+    /// Directory containing player-data files.
     private final Path folder;
+    /// In-memory data for currently loaded players.
     private final Map<UUID, PlayerData> cache = new ConcurrentHashMap<>();
+    /// JSON serializer used to read and write player data.
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+    /// Creates the player-data directory and registers join/quit listeners.
+    ///
+    /// @param plugin the plugin instance
+    /// @throws IOException if the player-data directory cannot be created
     public PlayerDataStore(JavaPlugin plugin) throws IOException {
         this.folder = plugin.getDataFolder().toPath().resolve("playerdata");
         Files.createDirectories(folder);
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
-    /// Get the given {@link PlayerData} for the {@code UUID}
+    /// Gets player data, loading it from disk when it is not cached.
+    ///
+    /// @param player the UUID of the player
+    /// @return the player's data
     public PlayerData get(UUID player) {
-        if (Bukkit.getPlayer(player) == null) return load(player); // if the player isn't online, don't cache
+        if (Bukkit.getPlayer(player) == null)
+            return load(player); // if the player isn't online, don't cache
         return cache.computeIfAbsent(player, this::load);
     }
 
+    /// Saves cached data for a player to disk.
+    ///
+    /// @param player the UUID of the player to save
+    /// @return {@code true} if saving succeeded or there was no cached data
     public boolean save(UUID player) {
         PlayerData data = cache.get(player);
-        if (data == null) return true;
+        if (data == null)
+            return true;
         Path file = fileFor(player);
         Path temp = folder.resolve(player + ".json.tmp");
         try {
@@ -68,18 +85,26 @@ public class PlayerDataStore implements Listener {
         }
     }
 
-    /// Remove player data from memory
+    /// Removes player data from the in-memory cache.
+    ///
+    /// @param player the UUID of the player to unload
     public void unload(UUID player) {
         cache.remove(player);
     }
 
+    /// Saves every currently cached player's data.
     public void saveAll() {
         cache.keySet().forEach(this::save);
     }
 
+    /// Loads a player's data from disk, recovering from malformed JSON.
+    ///
+    /// @param player the UUID of the player to load
+    /// @return the loaded data, or default data if the file is missing or malformed
     private PlayerData load(UUID player) {
         Path file = fileFor(player);
-        if (Files.notExists(file)) return new PlayerData();
+        if (Files.notExists(file))
+            return new PlayerData();
 
         try (Reader reader = Files.newBufferedReader(file)) {
             PlayerData data = gson.fromJson(reader, PlayerData.class);
@@ -101,10 +126,17 @@ public class PlayerDataStore implements Listener {
         }
     }
 
+    /// Resolves the JSON file for a player.
+    ///
+    /// @param player the player's UUID
+    /// @return the path to the player's data file
     private Path fileFor(UUID player) {
         return folder.resolve(player + ".json");
     }
 
+    /// Loads and refreshes player data when a player joins.
+    ///
+    /// @param event the join event
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
@@ -112,6 +144,9 @@ public class PlayerDataStore implements Listener {
         data.update(player);
     }
 
+    /// Saves and unloads player data when a player quits.
+    ///
+    /// @param event the quit event
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         UUID id = event.getPlayer().getUniqueId();

@@ -13,10 +13,10 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /hat} command. 
+/// Handles the Fundamentals `/hat` command.
 public class Hat implements FundamentalCommand {
 
-    ///  Creates a new {@code /hat} command handler. 
+    /// Creates a new `/hat` command handler.
     public Hat() {}
 
     @Override

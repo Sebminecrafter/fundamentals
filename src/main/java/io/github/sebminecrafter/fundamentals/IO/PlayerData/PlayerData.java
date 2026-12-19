@@ -5,7 +5,8 @@ import org.bukkit.entity.Player;
 import java.net.InetSocketAddress;
 import java.util.*;
 
-/// * Different player-specific stored data
+/// Stores a player's last known identity and persistent command preferences,
+/// along with other data and toggles.
 public final class PlayerData {
     // Last known name+ip
     /// The last known username of the player
@@ -26,66 +27,104 @@ public final class PlayerData {
 
     // Code below
 
+    /// Creates a player data record with default values.
+    public PlayerData() {
+    }
+
+    /// Gets the last known IP address for the player.
+    ///
     /// @return the last known IP that this player joined from, as a {@link String}
     public String getIP() {
         return lastIP;
     }
 
+    /// Gets the last known username for the player.
+    ///
     /// @return the last known name of this player
     public String getName() {
         return lastName;
     }
 
-    /// Updates the last used name and ip of the player
+    /// Updates the last known name and IP address from an online player.
+    ///
+    /// @param player the player whose identity should be recorded
     public synchronized void update(Player player) {
         lastName = player.getName();
         InetSocketAddress address = player.getAddress();
-        if (address != null) lastIP = address.getAddress().getHostAddress();
+        if (address != null)
+            lastIP = address.getAddress().getHostAddress();
     }
 
     // Toggles
-    /// Enable/disable tp auto
+    /// Enables or disables automatic teleport acceptance.
+    ///
+    /// @param value {@code true} to enable automatic acceptance
     public synchronized void setTpAuto(boolean value) {
         tpAuto = value;
     }
-    /// Enable/disable teleport requests
+
+    /// Enables or disables incoming teleport requests.
+    ///
+    /// @param value {@code true} to allow teleport requests
     public synchronized void setTpToggle(boolean value) {
         tpToggle = value;
     }
-    /// Enable/disable private messages
+
+    /// Enables or disables incoming private messages.
+    ///
+    /// @param value {@code true} to allow private messages
     public synchronized void setMsgToggle(boolean value) {
         msgToggle = value;
     }
-    /// Set whether the player is currently muted
+
+    /// Sets whether the player is muted.
+    ///
+    /// @param muted {@code true} to mark the player as muted
     public synchronized void setMuted(boolean muted) {
         isMuted = muted;
     }
 
-    /// @return Whether the player currently has tp auto enabled
+    /// Checks whether automatic teleport acceptance is enabled.
+    ///
+    /// @return whether the player currently has tp auto enabled
     public synchronized boolean getTpAuto() {
         return tpAuto != null && tpAuto;
     }
-    /// @return Whether the player currently has teleport requests enabled
+
+    /// Checks whether incoming teleport requests are enabled.
+    ///
+    /// @return whether the player currently has teleport requests enabled
     public synchronized boolean getTpToggle() {
         return tpToggle != null && tpToggle;
     }
-    /// @return Whether the player currently has private messages enabled
+
+    /// Checks whether incoming private messages are enabled.
+    ///
+    /// @return whether the player currently has private messages enabled
     public synchronized boolean getMsgToggle() {
         return msgToggle != null && msgToggle;
     }
-    /// @return Whether the player is currently muted
+
+    /// Checks whether the player is muted.
+    ///
+    /// @return whether the player is currently muted
     public synchronized boolean isMuted() {
         return isMuted != null && isMuted;
     }
 
     // Stuff related to ignoring players
 
-    /// @return true if player {@code other} is being ignored
+    /// Checks whether this player ignores another player.
+    ///
+    /// @param other the UUID of the player to check
+    /// @return {@code true} if the player is ignoring {@code other}
     public synchronized boolean isIgnoring(UUID other) {
         return ignored != null && ignored.contains(other);
     }
 
-    /// Ignore player {@code other}
+    /// Adds another player to this player's ignore list.
+    ///
+    /// @param other the UUID of the player to ignore
     public synchronized void ignore(UUID other) {
         if (ignored == null) {
             ignored = new LinkedHashSet<>();
@@ -93,7 +132,9 @@ public final class PlayerData {
         ignored.add(other);
     }
 
-    /// Stop ignoring player {@code other}
+    /// Removes another player from this player's ignore list.
+    ///
+    /// @param other the UUID of the player to stop ignoring
     public synchronized void unignore(UUID other) {
         if (ignored != null) {
             ignored.remove(other);
@@ -102,7 +143,11 @@ public final class PlayerData {
 
     // other code
 
-    /// Get a lock on the object and supply it to {@code action}
+    /// Runs an operation while holding this object's monitor.
+    ///
+    /// @param <T>    the operation's result type
+    /// @param action the operation to run
+    /// @return the operation's result
     synchronized <T> T locked(java.util.function.Supplier<T> action) {
         return action.get();
     }

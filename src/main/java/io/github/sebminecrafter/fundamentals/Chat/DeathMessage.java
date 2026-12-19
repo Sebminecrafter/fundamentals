@@ -12,16 +12,18 @@ import java.util.regex.Pattern;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-/// * Listens for death events to allow for custom death messages
+/// Listens for death events to allow for custom death messages
 public class DeathMessage implements Listener {
+    /// Creates and registers listeners for death messages
+    /// @param plugin The main plugin instance
+    ///
     public DeathMessage(Plugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
-    /**
-     * Event handler for death messages
-     * @param event The death event
-     */
+    /// Event handler for death messages
+    /// @param event The death event
+    ///
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();

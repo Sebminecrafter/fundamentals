@@ -10,14 +10,15 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /sendlocation} command.
+/// Handles the Fundamentals `/sendlocation` command.
 public class SendLocation implements FundamentalCommand {
+    /// Message command used to deliver the location to its recipient.
     private final Msg msg;
 
-    /** Creates a new {@code /sendlocation} command handler.
- *
-     * @param msg the msg dependency
-     */
+    /// Creates a new `/sendlocation` command handler.
+    ///
+    /// @param msg the msg dependency
+    ///
     public SendLocation(Msg msg) {
         this.msg = msg;
     }
@@ -43,7 +44,7 @@ public class SendLocation implements FundamentalCommand {
         helper.add("y", Integer.toString(loc.getBlockY()));
         helper.add("z", Integer.toString(loc.getBlockZ()));
         String str = lang.getKey("cmds.sendloc.message", helper.getReplace());
-        msg.execute(sender, new String[]{target.getName(), str}, "msg");
+        msg.execute(sender, new String[] { target.getName(), str }, "msg");
         return true;
     }
 }

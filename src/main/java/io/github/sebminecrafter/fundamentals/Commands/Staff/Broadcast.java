@@ -13,10 +13,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /broadcast} command. 
+/// Handles the Fundamentals `/broadcast` command.
 public class Broadcast implements FundamentalCommand {
 
-    ///  Creates a new {@code /broadcast} command handler. 
+    /// Creates a new `/broadcast` command handler.
     public Broadcast() {}
 
     @Override

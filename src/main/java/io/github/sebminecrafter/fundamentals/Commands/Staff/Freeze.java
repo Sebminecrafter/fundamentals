@@ -21,19 +21,18 @@ import java.util.*;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /freeze} command. 
+/// Handles the Fundamentals `/freeze` command.
 public class Freeze implements FundamentalCommand, Listener {
-    /**
-     * Where each frozen player was frozen. Frozen players stay frozen if they relog,
-     * so they can't leave to get out of it.
-     */
+    /// Where each frozen player was frozen.
+    /// Frozen players stay frozen if they relog, so they can't leave to get out of it.
+    ///
     private final Map<UUID, Location> frozenPlayers;
+    /// The {@link BukkitTask} to send messages to all frozen players
     private final BukkitTask messageTask;
 
-    /** Creates a new {@code /freeze} command handler.
- *
-     * @param plugin the plugin instance
-     */
+    /// Creates a new `/freeze` command handler.
+    /// @param plugin the main plugin instance
+    ///
     public Freeze(JavaPlugin plugin) {
         this.frozenPlayers = new HashMap<>();
 
@@ -78,12 +77,16 @@ public class Freeze implements FundamentalCommand, Listener {
         return true;
     }
 
+    /// Sends messages to all frozen players
     private void sendMessages() {
         for (UUID uuid : frozenPlayers.keySet()) {
             sendMsg(Bukkit.getPlayer(uuid));
         }
     }
 
+    /// Sends an action bar message to the player telling them they are frozen
+    /// @param player The player to send the message to
+    ///
     private void sendMsg(Player player) {
         if (player == null || !player.isOnline())
             return;
@@ -91,6 +94,9 @@ public class Freeze implements FundamentalCommand, Listener {
                 TextComponent.fromLegacy(lang.getKey("staffcmds.freeze.player.actionbar")));
     }
 
+    /// Prevents frozen players from moving
+    /// @param event the {@link PlayerMoveEvent}
+    ///
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
@@ -107,6 +113,9 @@ public class Freeze implements FundamentalCommand, Listener {
         }
     }
 
+    /// Prevents frozen players from teleporting
+    /// @param event the {@link PlayerTeleportEvent}
+    ///
     @EventHandler
     public void onPlayerTeleportEvent(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
@@ -115,6 +124,7 @@ public class Freeze implements FundamentalCommand, Listener {
         }
     }
 
+    /// Cleans up all extra tasks and the frozen players map
     public void cleanup() {
         messageTask.cancel();
         frozenPlayers.clear();

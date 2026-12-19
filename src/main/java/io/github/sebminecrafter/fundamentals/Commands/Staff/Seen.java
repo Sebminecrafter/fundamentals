@@ -15,10 +15,10 @@ import java.util.Optional;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.offlinePlayerCache;
 
-///  Handles the Fundamentals {@code /seen} command. 
+/// Handles the Fundamentals `/seen` command.
 public class Seen implements FundamentalCommand {
 
-    ///  Creates a new {@code /seen} command handler. 
+    /// Creates a new `/seen` command handler.
     public Seen() {}
 
     @Override

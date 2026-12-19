@@ -11,10 +11,10 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /staffmsg} command. 
+/// Handles the Fundamentals `/staffmsg` command.
 public class Staffmsg implements FundamentalCommand {
 
-    ///  Creates a new {@code /staffmsg} command handler. 
+    /// Creates a new `/staffmsg` command handler.
     public Staffmsg() {}
 
     @Override

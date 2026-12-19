@@ -11,10 +11,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.playerDataStore;
 
-///  Handles the Fundamentals {@code /tpauto} command.
+/// Handles the Fundamentals `/tpauto` command.
 public class TpAuto implements FundamentalCommand {
 
-    ///  Creates a new {@code /tpauto} command handler.
+    /// Creates a new `/tpauto` command handler.
     public TpAuto() {}
 
     @Override

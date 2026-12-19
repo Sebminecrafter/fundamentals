@@ -12,10 +12,10 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /smithingtable} command.
+/// Handles the Fundamentals `/smithingtable` command.
 public class SmithingTable implements FundamentalCommand  {
 
-    ///  Creates a new {@code /smithingtable} command handler.
+    /// Creates a new `/smithingtable` command handler.
     public SmithingTable() {}
 
     @Override

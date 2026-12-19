@@ -17,23 +17,37 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
 
+/// Loads and saves named warp data in a JSON file.
 public class WarpStorage {
 
-    private static final Type WARP_MAP_TYPE =
-            new TypeToken<Map<String, Warp>>() {}.getType();
+    /// Gson type token for a name-to-warp map.
+    private static final Type WARP_MAP_TYPE = new TypeToken<Map<String, Warp>>() {
+    }.getType();
 
+    /// Logger for malformed or inaccessible warp data.
     private static final Logger LOGGER = Logger.getLogger(WarpStorage.class.getName());
 
+    /// File containing the persisted warps.
     private final Path file;
+    /// JSON serializer used to persist warps.
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+    /// Creates the storage directory and selects its warp file.
+    ///
+    /// @param dataFolder the plugin data directory
+    /// @throws IOException if the data directory cannot be created
     public WarpStorage(Path dataFolder) throws IOException {
         Files.createDirectories(dataFolder);
         this.file = dataFolder.resolve("warps.json");
     }
 
+    /// Loads all warps, returning an empty map when no file exists or its JSON is
+    /// malformed.
+    ///
+    /// @return a map from warp names to warp data
     public Map<String, Warp> load() {
-        if (Files.notExists(file)) return new HashMap<>();
+        if (Files.notExists(file))
+            return new HashMap<>();
         try (Reader reader = Files.newBufferedReader(file)) {
             Map<String, Warp> map = gson.fromJson(reader, WARP_MAP_TYPE);
             return map != null ? map : new HashMap<>();
@@ -51,6 +65,9 @@ public class WarpStorage {
         }
     }
 
+    /// Atomically writes the supplied warps to the storage file when supported.
+    ///
+    /// @param warps the warp map to save
     public void save(Map<String, Warp> warps) {
         Path temp = file.resolveSibling("warps.json.tmp");
         try (Writer writer = Files.newBufferedWriter(temp)) {

@@ -12,10 +12,10 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /whois} command. 
+/// Handles the Fundamentals `/whois` command.
 public class Whois implements FundamentalCommand {
 
-    ///  Creates a new {@code /whois} command handler. 
+    /// Creates a new `/whois` command handler.
     public Whois() {}
 
     @Override

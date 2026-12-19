@@ -13,10 +13,10 @@ import java.util.logging.Level;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-///  Handles the Fundamentals {@code /remove} command. 
+/// Handles the Fundamentals `/remove` command.
 public class Remove implements FundamentalCommand {
 
-    ///  Creates a new {@code /remove} command handler. 
+    /// Creates a new `/remove` command handler.
     public Remove() {}
 
     @Override

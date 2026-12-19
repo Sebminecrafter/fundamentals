@@ -13,10 +13,10 @@ import java.util.Map;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /helpop} command.
+/// Handles the Fundamentals `/helpop` command.
 public class HelpOp implements FundamentalCommand {
 
-    ///  Creates a new {@code /helpop} command handler.
+    /// Creates a new `/helpop` command handler.
     public HelpOp() {}
 
     @Override

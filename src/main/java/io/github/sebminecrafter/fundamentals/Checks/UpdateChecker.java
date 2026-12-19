@@ -36,42 +36,64 @@ import java.util.regex.Pattern;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
+/// Checks for compatible plugin releases and can stage a verified update jar.
 public class UpdateChecker {
+    /// Pattern for plugin semantic versions with an optional snapshot suffix.
     private static final Pattern VERSION = Pattern.compile(
             "^(\\d+)\\.(\\d+)\\.(\\d+)(-SNAPSHOT)?$",
-            Pattern.CASE_INSENSITIVE
-    );
+            Pattern.CASE_INSENSITIVE);
 
+    /// Pattern for supported Minecraft release, pre-release, and snapshot versions.
     private static final Pattern MC_VERSION = Pattern.compile(
             "^(?:\\d+\\.\\d+(?:\\.\\d+)?(?:-(?:pre|rc)\\d+)?|\\d{2}w\\d{2}[a-z])$",
-            Pattern.CASE_INSENSITIVE
-    );
+            Pattern.CASE_INSENSITIVE);
 
+    /// Pattern for Minecraft snapshot versions.
     private static final Pattern SNAPSHOT = Pattern.compile("^(\\d{2})w(\\d{2})([a-z])$");
+    /// Pattern for pre-release and release-candidate suffixes.
     private static final Pattern PRE_RELEASE = Pattern.compile("^(pre|rc)(\\d+)$");
+    /// Prevents simultaneous update checks and downloads.
     private final AtomicBoolean busy = new AtomicBoolean(false);
+    /// Version already staged for installation, if any.
     private volatile String stagedVersion = null;
 
+    /// Plugin instance used for metadata, scheduling, and update-folder access.
     private final Main plugin;
+    /// Modrinth project identifier for this plugin.
     private final String projectId;
 
+    /// Creates an update checker for a Modrinth project.
+    ///
+    /// @param plugin    the plugin instance
+    /// @param projectId the Modrinth project identifier
     public UpdateChecker(Main plugin, String projectId) {
         this.plugin = plugin;
         this.projectId = projectId;
     }
 
+    /// Checks for a compatible update and reports the result to the log.
     public void check() {
         run(null, false);
     }
 
+    /// Checks for a compatible update and reports the result to a sender.
+    ///
+    /// @param sender the command sender to notify
     public void check(CommandSender sender) {
         run(sender, false);
     }
 
+    /// Checks for an update and stages it for installation when one is available.
+    ///
+    /// @param sender the command sender to notify
     public void update(CommandSender sender) {
         run(sender, true);
     }
 
+    /// Starts an asynchronous update check, optionally downloading the release.
+    ///
+    /// @param sender  the sender to notify, or {@code null} to log messages
+    /// @param install whether to download and stage a compatible update
     private void run(CommandSender sender, boolean install) {
         String serverVersion = serverVersionFrom(Bukkit.getBukkitVersion());
         String currentVersion = plugin.getDescription().getVersion();
@@ -100,36 +122,66 @@ public class UpdateChecker {
         });
     }
 
+    /// Sends a message to the sender on the main thread, or logs it when no sender
+    /// exists.
+    ///
+    /// @param sender  the recipient, or {@code null} to log
+    /// @param level   the log level
+    /// @param message the message to send or log
     private void send(CommandSender sender, Level level, String message) {
         if (sender == null) {
             logger.log(level, message);
         } else {
-            Bukkit.getScheduler().runTask(plugin, () ->
-                    Commands.safeSend(sender, message)
-            );
+            Bukkit.getScheduler().runTask(plugin, () -> Commands.safeSend(sender, message));
         }
     }
 
     // lang key helpers
+    /// Sends a localized message with no substitutions.
+    ///
+    /// @param sender the recipient, or {@code null} to log
+    /// @param level  the log level
+    /// @param key    the language key
     private void sendKey(CommandSender sender, Level level, String key) {
         send(sender, level, lang.getKey(key));
     }
+
+    /// Sends a localized message with replacements.
+    ///
+    /// @param sender       the recipient, or {@code null} to log
+    /// @param level        the log level
+    /// @param key          the language key
+    /// @param replacements placeholder values to substitute
     private void sendKey(CommandSender sender, Level level, String key,
-                         Map<String, String> replacements) {
+            Map<String, String> replacements) {
         send(sender, level, lang.getKey(key, replacements));
     }
+
+    /// Sends a localized warning with replacements and literal values.
+    ///
+    /// @param sender       the recipient, or {@code null} to log
+    /// @param key          the language key
+    /// @param replacements placeholder values to substitute
+    /// @param literals     literal values to substitute
     private void sendKey(CommandSender sender, String key,
-                         Map<String, String> replacements, Map<String, String> literals) {
+            Map<String, String> replacements, Map<String, String> literals) {
         send(sender, Level.WARNING, lang.getKey(key, replacements, literals));
     }
 
+    /// Requests compatible releases and selects one newer than the installed
+    /// version.
+    ///
+    /// @param sender         the sender to notify, or {@code null} to log
+    /// @param serverVersion  the normalized Minecraft server version
+    /// @param currentVersion the installed plugin version
+    /// @param install        whether an available update should be downloaded
+    /// @return the newest compatible release when it is newer, otherwise empty
     private Optional<JsonObject> checkForUpdates(CommandSender sender, String serverVersion,
-                                                 String currentVersion, boolean install) {
+            String currentVersion, boolean install) {
         try {
             String loaders = URLEncoder.encode(
                     "[\"paper\",\"spigot\",\"bukkit\"]",
-                    StandardCharsets.UTF_8
-            );
+                    StandardCharsets.UTF_8);
 
             String url = "https://api.modrinth.com/v2/project/"
                     + projectId
@@ -151,8 +203,7 @@ public class UpdateChecker {
 
                 response = client.send(
                         request,
-                        HttpResponse.BodyHandlers.ofString()
-                );
+                        HttpResponse.BodyHandlers.ofString());
             }
 
             if (response.statusCode() != 200) {
@@ -201,22 +252,27 @@ public class UpdateChecker {
         }
     }
 
-    /**
-     * Gets the Minecraft version from {@link Bukkit#getBukkitVersion()}, like {@code 1.21.3} from
-     * {@code 1.21.3-R0.1-SNAPSHOT}.
-     */
+    /// Gets the Minecraft version from `Bukkit.getBukkitVersion()`, like `1.21.3`
+    /// from
+    /// `1.21.3-R0.1-SNAPSHOT`.
+    ///
+    /// @param bukkitVersion the version string reported by Bukkit
+    /// @return the normalized Minecraft version
     static String serverVersionFrom(String bukkitVersion) {
         return bukkitVersion
                 .split("-")[0]
                 .replaceFirst("\\.build\\.\\d+$", "");
     }
 
-    /**
-     * Finds the newest release in {@code versions} (the version list of a Modrinth project)
-     * that supports {@code serverVersion}. Versions with a version number that isn't valid are skipped.
-     *
-     * @return the version, or {@code null} if there is none
-     */
+    /// Finds the newest release in `versions` (the version list of a Modrinth
+    /// project)
+    /// that supports `serverVersion`. Versions with a version number that isn't
+    /// valid are skipped.
+    ///
+    /// @param versions      the Modrinth version array
+    /// @param serverVersion the Minecraft version to support
+    /// @return the version, or `null` if there is none
+    ///
     static JsonObject findLatestCompatible(JsonArray versions, String serverVersion) {
         String latestVersion = null;
         JsonObject latestObject = null;
@@ -245,6 +301,12 @@ public class UpdateChecker {
         return latestObject;
     }
 
+    /// Checks whether a release's game-version list supports the requested server
+    /// version.
+    ///
+    /// @param gameVersions  the release's game-version array
+    /// @param serverVersion the server version to check
+    /// @return {@code true} if a listed valid version is compatible
     static boolean supportsServer(JsonArray gameVersions, String serverVersion) {
         if (gameVersions == null) {
             return false;
@@ -265,13 +327,21 @@ public class UpdateChecker {
         return false;
     }
 
+    /// Compares two supported Minecraft version strings.
+    ///
+    /// @param a the first version
+    /// @param b the second version
+    /// @return a negative number, zero, or a positive number as {@code a} is older,
+    ///         equal, or newer
     static int compareVersion(String a, String b) {
         return Long.compare(
                 minecraftVersionNumber(a),
-                minecraftVersionNumber(b)
-        );
+                minecraftVersionNumber(b));
     }
 
+    /// Builds the HTTP user-agent value from plugin metadata.
+    ///
+    /// @return the user-agent string
     private String buildUserAgent() {
         String userAgent = plugin.getName() + "/" + plugin.getDescription().getVersion();
         String website = plugin.getDescription().getWebsite();
@@ -280,7 +350,10 @@ public class UpdateChecker {
         return userAgent;
     }
 
-    /// Get time-like number from mc version string
+    /// Converts a supported Minecraft version into a sortable numeric value.
+    ///
+    /// @param version the version string to convert
+    /// @return a number whose ordering follows the supported version ordering
     static long minecraftVersionNumber(String version) {
         String lower = version.toLowerCase(Locale.ROOT);
 
@@ -313,6 +386,12 @@ public class UpdateChecker {
                 + stage;
     }
 
+    /// Checks whether one plugin version is newer than another.
+    ///
+    /// @param a the candidate version
+    /// @param b the installed or comparison version
+    /// @return {@code true} if {@code a} is newer than {@code b}
+    /// @throws IllegalArgumentException if either version is invalid
     static boolean isNewerPluginVersion(String a, String b) {
         Matcher first = VERSION.matcher(a);
         Matcher second = VERSION.matcher(b);
@@ -336,6 +415,10 @@ public class UpdateChecker {
         return bSnapshot && !aSnapshot;
     }
 
+    /// Moves a verified download into the server's update directory.
+    ///
+    /// @param downloaded the verified temporary jar
+    /// @throws IOException if the jar cannot be moved into the update directory
     private void stageUpdate(Path downloaded) throws IOException {
         Path updateDir = Bukkit.getUpdateFolderFile().toPath();
         Files.createDirectories(updateDir);
@@ -348,6 +431,10 @@ public class UpdateChecker {
         }
     }
 
+    /// Downloads and stages the primary jar for a release.
+    ///
+    /// @param sender  the sender to notify, or {@code null} to log
+    /// @param version the selected Modrinth release object
     private void installUpdate(CommandSender sender, JsonObject version) {
         String versionNumber = version.get("version_number").getAsString();
 
@@ -391,18 +478,30 @@ public class UpdateChecker {
         }
     }
 
+    /// Selects the primary file from a release, falling back to its first file.
+    ///
+    /// @param version the Modrinth release object
+    /// @return the primary file object
+    /// @throws IOException if the release contains no files
     static JsonObject getPrimaryFile(JsonObject version) throws IOException {
         JsonArray files = version.getAsJsonArray("files");
-        if (files == null || files.isEmpty()) throw new IOException("Version has no files");
+        if (files == null || files.isEmpty())
+            throw new IOException("Version has no files");
 
         for (int i = 0; i < files.size(); i++) {
             JsonObject f = files.get(i).getAsJsonObject();
-            if (f.has("primary") && f.get("primary").getAsBoolean()) return f;
+            if (f.has("primary") && f.get("primary").getAsBoolean())
+                return f;
         }
         return files.get(0).getAsJsonObject();
     }
 
     /// downloads a file then verifies with sha512
+    ///
+    /// @param file the Modrinth file metadata
+    /// @return the path to the verified temporary download
+    /// @throws IOException          if downloading or hash verification fails
+    /// @throws InterruptedException if the download is interrupted
     private Path downloadAndVerify(JsonObject file) throws IOException, InterruptedException {
         String url = file.get("url").getAsString();
         JsonObject hashes = file.getAsJsonObject("hashes");
@@ -443,12 +542,18 @@ public class UpdateChecker {
         }
     }
 
+    /// Calculates the SHA-512 digest of a file.
+    ///
+    /// @param file the file to hash
+    /// @return the lowercase hexadecimal digest
+    /// @throws IOException if the file cannot be read or SHA-512 is unavailable
     static String sha512(Path file) throws IOException {
         try (InputStream in = Files.newInputStream(file)) {
             MessageDigest md = MessageDigest.getInstance("SHA-512");
             byte[] buf = new byte[8192];
             int n;
-            while ((n = in.read(buf)) != -1) md.update(buf, 0, n);
+            while ((n = in.read(buf)) != -1)
+                md.update(buf, 0, n);
             return HexFormat.of().formatHex(md.digest());
         } catch (NoSuchAlgorithmException e) {
             throw new IOException(e);

@@ -14,15 +14,21 @@ import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 import java.util.logging.Logger;
 
+/// Implements {@link LocationStorage} to store locations in JSON
 public class JsonLocationStorage implements LocationStorage {
-
+    /// The logger for {@link JsonLocationStorage}
     private static final Logger LOGGER = Logger.getLogger(JsonLocationStorage.class.getName());
-
+    /// The {@link Path} to the locations
     private final Path folder;
+    /// The {@link Gson} instance
     private final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .create();
 
+    /// Creates a new {@code JsonLocationStorage} instance for a given folder
+    /// @param folder The folder for the location storage
+    /// @throws IOException if creating the location directory fails
+    ///
     public JsonLocationStorage(Path folder) throws IOException {
         this.folder = folder;
         Files.createDirectories(folder);

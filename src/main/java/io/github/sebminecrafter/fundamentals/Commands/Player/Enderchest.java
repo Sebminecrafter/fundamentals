@@ -11,10 +11,10 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /enderchest} command. 
+/// Handles the Fundamentals `/enderchest` command.
 public class Enderchest implements FundamentalCommand {
 
-    ///  Creates a new {@code /enderchest} command handler. 
+    /// Creates a new `/enderchest` command handler.
     public Enderchest() {}
 
     @Override

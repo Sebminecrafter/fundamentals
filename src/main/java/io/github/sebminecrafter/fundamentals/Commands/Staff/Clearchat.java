@@ -11,10 +11,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /clearchat} command. 
+/// Handles the Fundamentals `/clearchat` command.
 public class Clearchat implements FundamentalCommand {
 
-    ///  Creates a new {@code /clearchat} command handler. 
+    /// Creates a new `/clearchat` command handler.
     public Clearchat() {}
 
     @Override

@@ -14,10 +14,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /rename} command. 
+/// Handles the Fundamentals `/rename` command.
 public class Rename implements FundamentalCommand {
 
-    ///  Creates a new {@code /rename} command handler. 
+    /// Creates a new `/rename` command handler.
     public Rename() {}
 
     @Override

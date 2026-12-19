@@ -3,6 +3,7 @@ package io.github.sebminecrafter.fundamentals.Commands.Player;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.IO.PlaceholderHelper;
+import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Statistic;
 import org.bukkit.command.CommandSender;
@@ -14,11 +15,12 @@ import java.util.Optional;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.offlinePlayerCache;
 
-///  Handles the Fundamentals {@code /playtime} command. 
+/// Handles the Fundamentals `/playtime` command.
 public class Playtime implements FundamentalCommand {
 
-    ///  Creates a new {@code /playtime} command handler. 
-    public Playtime() {}
+    /// Creates a new `/playtime` command handler.
+    public Playtime() {
+    }
 
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
@@ -51,8 +53,12 @@ public class Playtime implements FundamentalCommand {
         return false;
     }
 
+    /// Converts playtime ticks into the placeholders used by the command messages.
+    ///
+    /// @param ticks the player's playtime in server ticks
+    /// @return a helper containing component and total duration values
     private static PlaceholderHelper getHelperForTicks(long ticks) {
-        long seconds = ticks / 20L;
+        long seconds = ticks / (long) Bukkit.getServerTickManager().getTickRate();
         PlaceholderHelper helper = new PlaceholderHelper();
         Duration duration = Duration.ofSeconds(seconds);
 

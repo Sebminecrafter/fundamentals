@@ -13,10 +13,10 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /bottom} command. 
+/// Handles the Fundamentals `/bottom` command.
 public class Bottom implements FundamentalCommand {
 
-    ///  Creates a new {@code /bottom} command handler. 
+    /// Creates a new `/bottom` command handler.
     public Bottom() {}
 
     @Override

@@ -11,10 +11,10 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /exit} command. 
+/// Handles the Fundamentals `/exit` command.
 public class Exit implements FundamentalCommand {
 
-    ///  Creates a new {@code /exit} command handler. 
+    /// Creates a new `/exit` command handler.
     public Exit() {}
 
     @Override

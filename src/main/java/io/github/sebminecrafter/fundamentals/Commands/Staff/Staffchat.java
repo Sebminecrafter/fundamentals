@@ -22,20 +22,22 @@ import static io.github.sebminecrafter.fundamentals.Main.config;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-/**
- * A chat channel for staff. {@code /staffchat <message>} sends a single message, and {@code /staffchat} with
- * no arguments toggles sending everything a player types to staff chat.
- */
+/// A chat channel for staff. `/staffchat <message>` sends a single message, and
+/// `/staffchat` with
+/// no arguments toggles sending everything a player types to staff chat.
+///
 public class Staffchat implements FundamentalCommand, Listener {
+    /// Permission required to receive staff chat.
     private static final String PERMISSION = "fundamentals.staff.staffchat";
 
-    /// Players that have staff chat mode on, so their normal chat goes to staff. Read from the chat thread.
+    /// Players that have staff chat mode on, so their normal chat goes to staff.
+    /// Read from the chat thread.
     private final Set<UUID> toggled = ConcurrentHashMap.newKeySet();
 
-    /** Creates a new {@code /staffchat} command handler.
- *
- * @param plugin the plugin instance
- */
+    /// Creates a new `/staffchat` command handler.
+    ///
+    /// @param plugin the plugin instance
+    ///
     public Staffchat(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
@@ -43,7 +45,8 @@ public class Staffchat implements FundamentalCommand, Listener {
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length == 0) {
-            if (!(sender instanceof Player player)) return false;
+            if (!(sender instanceof Player player))
+                return false;
             UUID uuid = player.getUniqueId();
             if (toggled.remove(uuid)) {
                 Commands.safeSend(player, lang.getKey("staffcmds.staffchat.toggle.disable"));
@@ -57,7 +60,11 @@ public class Staffchat implements FundamentalCommand, Listener {
         return true;
     }
 
-    /// Sends {@code message} to everyone online who can use staff chat, and to the console.
+    /// Sends `message` to everyone online who can use staff chat, and to the
+    /// console.
+    ///
+    /// @param name    the name of the sender
+    /// @param message the message to send
     private void send(String name, String message) {
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", name);
@@ -73,12 +80,17 @@ public class Staffchat implements FundamentalCommand, Listener {
         }
     }
 
+    /// Routes chat to staff chat for players with staff chat mode enabled.
+    ///
+    /// @param event the asynchronous chat event
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
-        if (!toggled.contains(player.getUniqueId())) return;
+        if (!toggled.contains(player.getUniqueId()))
+            return;
 
-        // Lost the permission or the command was disabled since toggling, back to normal chat
+        // Lost the permission or the command was disabled since toggling, back to
+        // normal chat
         if (!player.hasPermission(PERMISSION) || !config.isEnabled("cmds.staffchat")) {
             toggled.remove(player.getUniqueId());
             return;
@@ -89,6 +101,9 @@ public class Staffchat implements FundamentalCommand, Listener {
         send(player.getName(), event.getMessage());
     }
 
+    /// Disables staff chat mode when a player leaves.
+    ///
+    /// @param event the quit event
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         toggled.remove(event.getPlayer().getUniqueId());

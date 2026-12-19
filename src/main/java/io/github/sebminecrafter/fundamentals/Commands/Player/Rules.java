@@ -12,15 +12,15 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-/// {@code /rules} command shows rules to player using {@link BookLoader}
+/// `/rules` command shows rules to player using {@link BookLoader}
 public class Rules implements FundamentalCommand {
     /// {@link BookLoader} instance
     private final BookLoader bookLoader;
 
-    /** Creates a new {@code /rules} command handler.
- *
-     * @param plugin the plugin instance
-     */
+    /// Creates a new `/rules` command handler.
+    ///
+    /// @param plugin the plugin instance
+    ///
     public Rules(JavaPlugin plugin) {
         File rulesFile = new File(plugin.getDataFolder(), "rules.txt");
         if (!rulesFile.exists()) plugin.saveResource("rules.txt", false);

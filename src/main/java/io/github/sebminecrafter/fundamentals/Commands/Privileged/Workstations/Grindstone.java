@@ -12,10 +12,10 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /grindstone} command. 
+/// Handles the Fundamentals `/grindstone` command.
 public class Grindstone implements FundamentalCommand  {
 
-    ///  Creates a new {@code /grindstone} command handler. 
+    /// Creates a new `/grindstone` command handler.
     public Grindstone() {}
 
     @Override

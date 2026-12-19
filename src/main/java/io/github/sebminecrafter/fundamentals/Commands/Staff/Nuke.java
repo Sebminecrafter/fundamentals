@@ -16,10 +16,10 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /nuke} command. 
+/// Handles the Fundamentals `/nuke` command.
 public class Nuke implements FundamentalCommand {
 
-    ///  Creates a new {@code /nuke} command handler. 
+    /// Creates a new `/nuke` command handler.
     public Nuke() {}
 
     @Override

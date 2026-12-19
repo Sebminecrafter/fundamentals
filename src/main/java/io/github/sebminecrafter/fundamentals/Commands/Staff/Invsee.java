@@ -10,10 +10,10 @@ import org.bukkit.entity.Player;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /invsee} command. 
+/// Handles the Fundamentals `/invsee` command.
 public class Invsee implements FundamentalCommand {
 
-    ///  Creates a new {@code /invsee} command handler. 
+    /// Creates a new `/invsee` command handler.
     public Invsee() {}
 
     @Override

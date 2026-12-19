@@ -17,10 +17,10 @@ import java.util.stream.Stream;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
-///  Handles the Fundamentals {@code /fundamentals} command. 
+/// Handles the Fundamentals `/fundamentals` command.
 public class Fundamentals implements FundamentalCommand {
 
-    ///  Creates a new {@code /fundamentals} command handler. 
+    /// Creates a new `/fundamentals` command handler.
     public Fundamentals() {}
 
     @Override

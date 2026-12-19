@@ -21,25 +21,26 @@ import java.util.UUID;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-///  Handles the Fundamentals {@code /welcome} command. 
+/// Handles the Fundamentals `/welcome` command.
 public class Welcome implements FundamentalCommand, Listener {
     /// Used for the console, which has no UUID
     private static final UUID CONSOLE = new UUID(0, 0);
 
-    /**
-     * Who has welcomed each newcomer, so the same welcomer can't welcome the same newcomer again.
-     * A newcomer is removed when they quit, since they are no longer new after that.
-     */
+    /// Who has welcomed each newcomer, so the same welcomer can't welcome the same newcomer again.
+    /// A newcomer is removed when they quit, since they are no longer new after that.
+    ///
     private final Map<UUID, Set<UUID>> welcomedBy = new HashMap<>();
 
-    /** Creates a new {@code /welcome} command handler.
- *
-     * @param plugin the plugin instance
-     */
+    /// Creates a new `/welcome` command handler.
+    /// @param plugin the plugin instance
+    ///
     public Welcome(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
+    /// Remove player from `.welcomedBy` on quit
+    /// @param event The {@link PlayerQuitEvent}
+    ///
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         welcomedBy.remove(event.getPlayer().getUniqueId());

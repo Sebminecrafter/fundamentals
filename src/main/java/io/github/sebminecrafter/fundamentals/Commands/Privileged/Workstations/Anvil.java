@@ -13,7 +13,7 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
 /// Allows a player to open an anvil anywhere
-///  Handles the Fundamentals {@code /anvil} command. 
+/// Handles the Fundamentals `/anvil` command.
 public class Anvil implements FundamentalCommand  {
     /// New instance of Anvil command
     public Anvil() {}

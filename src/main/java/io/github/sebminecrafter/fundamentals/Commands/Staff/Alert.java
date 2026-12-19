@@ -13,8 +13,8 @@ import java.util.List;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-/// Sends an alert and sound to every online player who can use {@code /alert}.
-///  Handles the Fundamentals {@code /alert} command. 
+/// Sends an alert and sound to every online player who can use `/alert`.
+/// Handles the Fundamentals `/alert` command.
 public class Alert implements FundamentalCommand {
     /// New instance of alert command
     public Alert() {}

@@ -12,10 +12,10 @@ import java.util.List;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
-///  Handles the Fundamentals {@code /stonecutter} command. 
+/// Handles the Fundamentals `/stonecutter` command.
 public class Stonecutter implements FundamentalCommand  {
 
-    ///  Creates a new {@code /stonecutter} command handler. 
+    /// Creates a new `/stonecutter` command handler.
     public Stonecutter() {}
 
     @Override
