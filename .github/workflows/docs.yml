@@ -33,7 +33,7 @@ jobs:
 
       # Build Javadocs without failing on warnings
       - name: Build Javadocs
-        run: mvn javadocs -DfailOnWarnings=false
+        run: mvn javadoc:javadoc -DfailOnWarnings=false
 
       # Move Javadocs into the Zensical output
       - name: Combine documentation
