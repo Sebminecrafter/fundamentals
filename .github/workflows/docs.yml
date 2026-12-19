@@ -14,12 +14,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
       - uses: actions/configure-pages@v6
+
       - uses: actions/setup-python@v6
         with:
           python-version: 3.x
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+
+      # Build Zensical
       - run: pip install zensical
-      - run: zensical build --clean && ls -la site
+      - run: zensical build --clean
+
+      # Build Javadocs without failing on warnings
+      - name: Build Javadocs
+        run: mvn javadocs -DfailOnWarnings=false
+
+      # Move Javadocs into the Zensical output
+      - name: Combine documentation
+        run: |
+          mkdir -p site/javadocs
+          cp -r target/reports/apidocs/. site/javadocs/
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
