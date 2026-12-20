@@ -116,6 +116,11 @@
                     <show>private</show>
                     <failOnError>true</failOnError>
                     <failOnWarnings>true</failOnWarnings>
+                    <top>
+                        <![CDATA[
+                        <link rel="icon" href="https://sebminecrafter.github.io/fundamentals/assets/logo.png"/>
+                        ]]>
+                    </top>
                     <bottom><![CDATA[
                         Copyright &#169; {inceptionYear}&#x2013;{currentYear} {organizationName}.&nbsp;
                         Licensed under the&nbsp;

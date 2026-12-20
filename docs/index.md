@@ -11,7 +11,7 @@ This wiki explains everything you need to know to install and use the Fundamenta
 
 What are you waiting for? Download it!
 
-[Download latest release] - [Download latest dev build]
+[Download latest release] - [Download latest dev build] - [View Javadocs]
 
 --8<-- "README.md:notice"
 
@@ -24,3 +24,4 @@ What are you waiting for? Download it!
 <!-- Links -->
 [Download latest release]: https://modrinth.com/plugin/fundamentalswastaken
 [Download latest dev build]: https://github.com/Sebminecrafter/fundamentals/releases
+[View Javadocs]: https://sebminecrafter.github.io/fundamentals/javadocs

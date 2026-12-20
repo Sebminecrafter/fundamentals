@@ -126,6 +126,10 @@ link = "https://github.com/Sebminecrafter/fundamentals"
 icon = "modrinth"
 link = "https://modrinth.com/plugin/fundamentalswastaken"
 
+[[project.extra.social]]
+icon = "java"
+link = "https://sebminecrafter.github.io/fundamentals/javadocs"
+
 [project.markdown_extensions]
 abbr = {}
 admonition = {}
