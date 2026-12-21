@@ -124,7 +124,8 @@
                     <bottom><![CDATA[
                         Copyright &#169; {inceptionYear}&#x2013;{currentYear} {organizationName}.&nbsp;
                         Licensed under the&nbsp;
-                        <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>.
+                        <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 License</a>.&nbsp;
+                        <a href="https://sebminecrafter.github.io/fundamentals">View plugin docs</a>
                     ]]></bottom>
                 </configuration>
             </plugin>
