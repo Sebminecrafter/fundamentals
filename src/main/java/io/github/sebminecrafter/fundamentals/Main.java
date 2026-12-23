@@ -43,8 +43,6 @@ public final class Main extends JavaPlugin {
     public static OfflinePlayerCache offlinePlayerCache;
     /// [OpChecker] instance
     private OpChecker opchecker;
-    /// [FirstJoin] instance
-    private FirstJoin firstJoin;
     /// bStats [Metrics]
     private Metrics metrics;
 
@@ -109,7 +107,7 @@ public final class Main extends JavaPlugin {
 
         // Register first join commands listener if enabled
         if (config.isEnabled("first-join-commands")) {
-            firstJoin = new FirstJoin(this);
+            new FirstJoin(this);
         }
 
         // Register bStats metrics
