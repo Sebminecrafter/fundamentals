@@ -37,8 +37,7 @@ None currently in development
 
 ### General features
 
-- [x] Plugin unit tests - Currently only JUnit, need to add MockBukkit (commands/events)
-- [ ] Commands on first join
+- [X] Commands on first join
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.
 - [ ] Nicknames (`/nick`, `/realname`, etc.)
