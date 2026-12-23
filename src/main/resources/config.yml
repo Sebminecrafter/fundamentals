@@ -5,6 +5,9 @@ enabled:
   # Changes the message in the server list
   server-motd: true
 
+  # Run commands when a player first joins (configured further down)
+  first-join-commands: false
+
   # Server checks
   checks:
     opchecker: true # Checks and alerts when players are op'd
@@ -233,6 +236,11 @@ motd:
   full: |
     <gradient:#FF4714:#FFFFFF>My Minecraft Server</gradient>
     <red>Server is full!</red>
+
+# Commands to run when a player first joins (enabled further up)
+# Can use %player% placeholder
+first-join-commands:
+  - "/say %player% joined!"
 
 # Do not change, used for updates
 version: 1

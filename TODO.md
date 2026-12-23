@@ -37,7 +37,6 @@ None currently in development
 
 ### General features
 
-- [X] Commands on first join
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.
 - [ ] Nicknames (`/nick`, `/realname`, etc.)
@@ -46,7 +45,7 @@ None currently in development
 - [ ] Simple custom commands system - Feedback wanted
 - [ ] Mail commands + system
 - [ ] Teams (`/faction`(s) or `/group`(s))
-- [ ] Proper offline players for invsee/ecsee (hard to implement because of nbt data storage)
+- [ ] Offline invsee/ecsee (hard to implement because of nbt data storage)
 
 ## Known Bugs (latest dev build)
 
@@ -56,7 +55,7 @@ on GitHub
 
 - Interacting with workstations accessed via commands is slightly buggy,
   items may disappear when shift-clicked or gui is closed
-- `/serverstat`'s TPS doesn't work on Spigot
+- `/serverstat`'s TPS only works on Paper-based servers
 
 ### Notices
 
