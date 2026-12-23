@@ -36,6 +36,7 @@ public class FirstJoin implements Listener {
         joined.add(player.getUniqueId());
         List<String> commands = config.getStringList("first-join-commands");
         for (String command : commands) {
+            if (command.startsWith("/")) command = command.substring(1);
             command = command.replace("%player%", player.getName()).trim();
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
         }

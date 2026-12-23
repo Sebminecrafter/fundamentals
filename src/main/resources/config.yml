@@ -241,6 +241,7 @@ motd:
 # Can use %player% placeholder
 first-join-commands:
   - "/say %player% joined!"
+  - "give %player% diamond"
 
 # Do not change, used for updates
 version: 1
