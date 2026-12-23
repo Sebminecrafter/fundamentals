@@ -21,19 +21,15 @@ class LogFormatter extends java.util.logging.Formatter {
     }
 
     /// Formats the current timestamp
-    ///
-    /// @return The formatted time as a {@link String}
-    ///
+    /// @return The formatted time as a [String]
     private static String timestamp() {
         return timestamp(config == null ? null : config.getString("log-time-format"));
     }
 
     /// Formats the current timestamp
-    ///
     /// @param pattern The pattern to format the timestamp with
     /// @return The time in `pattern`, or in the default format if the pattern is
     ///         `null` or invalid.
-    ///
     static String timestamp(String pattern) {
         try {
             if (pattern != null)

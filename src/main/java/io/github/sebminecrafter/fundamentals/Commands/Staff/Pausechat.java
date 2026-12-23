@@ -21,15 +21,12 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 /// Pauses public chat for everyone without
 /// `fundamentals.staff.pausechat.bypass`.
 /// It is only kept in memory, so chat is never paused after a restart.
-///
 public class Pausechat implements FundamentalCommand, Listener {
     /// Read from the chat thread, toggled from the main thread.
     private final AtomicBoolean paused = new AtomicBoolean(false);
 
     /// Creates a new `/pausechat` command handler.
-    ///
     /// @param plugin the plugin instance
-    ///
     public Pausechat(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
@@ -63,7 +60,6 @@ public class Pausechat implements FundamentalCommand, Listener {
     // handle it
     /// Cancels public chat while the pause is active, except for players with
     /// bypass permission.
-    ///
     /// @param event the asynchronous chat event
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {

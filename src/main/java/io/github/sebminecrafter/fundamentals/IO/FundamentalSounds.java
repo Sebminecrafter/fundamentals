@@ -22,11 +22,10 @@ public class FundamentalSounds {
     private FundamentalSounds() {}
 
     /// Plays `sound` (like `entity.player.teleport`) to the player. A blank sound plays nothing.
-    /// @param receiver The {@link Player} to receive the sound
+    /// @param receiver The [Player] to receive the sound
     /// @param sound The sound key to play (e.g. `"block.note_block.bass"`)
     /// @param volume The volume of the sound (e.g. `1.0f`)
     /// @param pitch The pitch of the sound (e.g. `1.0f`)
-    ///
     public static void tryPlaySound(Player receiver, String sound, float volume, float pitch) {
         if (sound == null || sound.isBlank()) return;
 
@@ -42,20 +41,18 @@ public class FundamentalSounds {
     }
 
     /// Gets config key `path` and plays the sound to the receiver
-    /// @param receiver The {@link Player} to receive the sound
+    /// @param receiver The [Player] to receive the sound
     /// @param path The path to the sound key in `Main.config`
     /// @param volume The volume of the sound (e.g. `1.0f`)
     /// @param pitch The pitch of the sound (e.g. `1.0f`)
-    ///
     public static void tryPlaySoundFromConfig(Player receiver, String path, float volume, float pitch) {
         tryPlaySound(receiver, config.getString(path), volume, pitch);
     }
 
     /// Gets config key `path` and plays the sound to the receiver,
     /// with volume and pitch 1
-    /// @param receiver The {@link Player} to receive the sound
+    /// @param receiver The [Player] to receive the sound
     /// @param path The path to the sound key in `Main.config`
-    ///
     public static void tPSFCSimpler(Player receiver, String path) {
         tryPlaySoundFromConfig(receiver, path, 1, 1);
     }

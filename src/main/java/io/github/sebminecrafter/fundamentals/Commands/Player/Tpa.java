@@ -36,10 +36,8 @@ public class Tpa implements FundamentalCommand, Listener {
     private final Ignore ignore;
 
     /// Creates a new `/tpa` command handler.
-    ///
     /// @param plugin the plugin instance
     /// @param ignore the ignore dependency
-    ///
     public Tpa(JavaPlugin plugin, Ignore ignore) {
         this.tparequests = new HashMap<>();
         this.tpahererequests = new HashMap<>();
@@ -52,7 +50,6 @@ public class Tpa implements FundamentalCommand, Listener {
 
     /// Drops requests sent to or by a player who leaves, so nothing is left waiting
     /// for them.
-    ///
     /// @param event the player quit event
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
@@ -158,7 +155,6 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Checks the player's teleport-request cooldown and sends its remaining time.
-    ///
     /// @param player the player to check
     /// @return {@code true} when the player is still on cooldown
     private boolean onCooldown(Player player) {
@@ -174,7 +170,6 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Creates a request for the receiver to teleport to the sender.
-    ///
     /// @param sender   the player making the request
     /// @param receiver the player asked to teleport
     private void sendTpRequest(Player sender, Player receiver) {
@@ -210,7 +205,6 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Creates a request for the receiver to teleport to the sender's location.
-    ///
     /// @param sender   the player making the request
     /// @param receiver the player asked to teleport
     private void sendTpHereRequest(Player sender, Player receiver) {
@@ -243,7 +237,6 @@ public class Tpa implements FundamentalCommand, Listener {
 
     /// Expires a teleport request if it is still the active request for the
     /// receiver.
-    ///
     /// @param receiverUuid the UUID of the request receiver
     /// @param senderUuid   the UUID of the request sender
     private void expireTpRequest(UUID receiverUuid, UUID senderUuid) {
@@ -271,7 +264,6 @@ public class Tpa implements FundamentalCommand, Listener {
 
     /// Expires a bring-here request if it is still the active request for the
     /// receiver.
-    ///
     /// @param receiverUuid the UUID of the request receiver
     /// @param senderUuid   the UUID of the request sender
     private void expireTpHereRequest(UUID receiverUuid, UUID senderUuid) {
@@ -298,7 +290,6 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Cancels the sender's pending request, if one exists.
-    ///
     /// @param sender the player whose request should be cancelled
     private void removeTpRequest(Player sender) {
         PlaceholderHelper helper = new PlaceholderHelper();
@@ -337,7 +328,6 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Finds the key associated with a value in a UUID map.
-    ///
     /// @param map   the map to search
     /// @param value the value to find
     /// @return the matching key, or {@code null} if there is no match
@@ -350,7 +340,6 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Accepts the receiver's pending request and starts its teleport countdown.
-    ///
     /// @param receiver the player accepting the request
     private void acceptTpRequest(Player receiver) {
         PlaceholderHelper helper = new PlaceholderHelper();
@@ -403,7 +392,6 @@ public class Tpa implements FundamentalCommand, Listener {
 
     /// Denies the receiver's pending request and notifies the requester when
     /// online.
-    ///
     /// @param receiver the player denying the request
     private void denyTpRequest(Player receiver) {
         PlaceholderHelper helper = new PlaceholderHelper();
@@ -438,7 +426,6 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Removes incoming requests for a receiver and notifies their senders.
-    ///
     /// @param receiver the player receiving the replacement request
     private void supersedeIncomingRequests(Player receiver) {
         UUID id = receiver.getUniqueId();
@@ -459,7 +446,6 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Cancels and removes a scheduled request-expiration task.
-    ///
     /// @param taskMap the task map to update
     /// @param uuid    the receiver UUID whose task should be cancelled
     private void cancelTask(HashMap<UUID, BukkitTask> taskMap, UUID uuid) {
@@ -469,10 +455,8 @@ public class Tpa implements FundamentalCommand, Listener {
     }
 
     /// Sends a countdown to the player via the action bar
-    ///
-    /// @param p       The {@link Player} to send the countdown to
+    /// @param p       The [Player] to send the countdown to
     /// @param seconds The current count of seconds left in the countdown
-    ///
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

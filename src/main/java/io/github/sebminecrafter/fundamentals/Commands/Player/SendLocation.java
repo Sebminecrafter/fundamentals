@@ -16,9 +16,7 @@ public class SendLocation implements FundamentalCommand {
     private final Msg msg;
 
     /// Creates a new `/sendlocation` command handler.
-    ///
     /// @param msg the msg dependency
-    ///
     public SendLocation(Msg msg) {
         this.msg = msg;
     }

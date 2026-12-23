@@ -31,9 +31,7 @@ public class Warps implements FundamentalCommand {
     private final Map<String, Warp> warps = new HashMap<>();
 
     /// Creates a new `/warps` command handler.
-    ///
     /// @param plugin the plugin instance
-    ///
     public Warps(JavaPlugin plugin) {
         Path dataFolder = Path.of(plugin.getDataFolder().toString());
 
@@ -194,10 +192,8 @@ public class Warps implements FundamentalCommand {
     }
 
     /// Sends a countdown to the player via the action bar
-    ///
-    /// @param p       The {@link Player} to send the countdown to
+    /// @param p       The [Player] to send the countdown to
     /// @param seconds The current count of seconds left in the countdown
-    ///
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

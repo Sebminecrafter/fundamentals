@@ -14,7 +14,6 @@ public class Time {
     private final DateFormat formatter;
 
     /// Creates a formatter for a date and pattern.
-    ///
     /// @param date    the date to format
     /// @param pattern the date format pattern
     public Time(Date date, String pattern) {
@@ -23,14 +22,12 @@ public class Time {
     }
 
     /// Creates a formatter for a date using the configured time pattern.
-    ///
     /// @param date the date to format
     public Time(Date date) {
         this(date, config.getString("time-format"));
     }
 
     /// Creates a formatter for the current time using a pattern.
-    ///
     /// @param pattern the date format pattern
     public Time(String pattern) {
         this(new Date(), pattern);
@@ -42,7 +39,6 @@ public class Time {
     }
 
     /// Formats the date represented by this instance.
-    ///
     /// @return the formatted date
     @Override
     public String toString() {
@@ -50,7 +46,6 @@ public class Time {
     }
 
     /// Gets the current time in the configured format.
-    ///
     /// @return the formatted current time
     public static String now() {
         return new Time().toString();

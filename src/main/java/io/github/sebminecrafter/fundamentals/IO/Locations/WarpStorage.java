@@ -33,7 +33,6 @@ public class WarpStorage {
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
     /// Creates the storage directory and selects its warp file.
-    ///
     /// @param dataFolder the plugin data directory
     /// @throws IOException if the data directory cannot be created
     public WarpStorage(Path dataFolder) throws IOException {
@@ -43,7 +42,6 @@ public class WarpStorage {
 
     /// Loads all warps, returning an empty map when no file exists or its JSON is
     /// malformed.
-    ///
     /// @return a map from warp names to warp data
     public Map<String, Warp> load() {
         if (Files.notExists(file))
@@ -66,7 +64,6 @@ public class WarpStorage {
     }
 
     /// Atomically writes the supplied warps to the storage file when supported.
-    ///
     /// @param warps the warp map to save
     public void save(Map<String, Warp> warps) {
         Path temp = file.resolveSibling("warps.json.tmp");

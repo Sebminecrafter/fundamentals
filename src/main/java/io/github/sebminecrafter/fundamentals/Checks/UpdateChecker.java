@@ -63,7 +63,6 @@ public class UpdateChecker {
     private final String projectId;
 
     /// Creates an update checker for a Modrinth project.
-    ///
     /// @param plugin    the plugin instance
     /// @param projectId the Modrinth project identifier
     public UpdateChecker(Main plugin, String projectId) {
@@ -77,21 +76,18 @@ public class UpdateChecker {
     }
 
     /// Checks for a compatible update and reports the result to a sender.
-    ///
     /// @param sender the command sender to notify
     public void check(CommandSender sender) {
         run(sender, false);
     }
 
     /// Checks for an update and stages it for installation when one is available.
-    ///
     /// @param sender the command sender to notify
     public void update(CommandSender sender) {
         run(sender, true);
     }
 
     /// Starts an asynchronous update check, optionally downloading the release.
-    ///
     /// @param sender  the sender to notify, or {@code null} to log messages
     /// @param install whether to download and stage a compatible update
     private void run(CommandSender sender, boolean install) {
@@ -124,7 +120,6 @@ public class UpdateChecker {
 
     /// Sends a message to the sender on the main thread, or logs it when no sender
     /// exists.
-    ///
     /// @param sender  the recipient, or {@code null} to log
     /// @param level   the log level
     /// @param message the message to send or log
@@ -138,7 +133,6 @@ public class UpdateChecker {
 
     // lang key helpers
     /// Sends a localized message with no substitutions.
-    ///
     /// @param sender the recipient, or {@code null} to log
     /// @param level  the log level
     /// @param key    the language key
@@ -147,7 +141,6 @@ public class UpdateChecker {
     }
 
     /// Sends a localized message with replacements.
-    ///
     /// @param sender       the recipient, or {@code null} to log
     /// @param level        the log level
     /// @param key          the language key
@@ -158,7 +151,6 @@ public class UpdateChecker {
     }
 
     /// Sends a localized warning with replacements and literal values.
-    ///
     /// @param sender       the recipient, or {@code null} to log
     /// @param key          the language key
     /// @param replacements placeholder values to substitute
@@ -170,7 +162,6 @@ public class UpdateChecker {
 
     /// Requests compatible releases and selects one newer than the installed
     /// version.
-    ///
     /// @param sender         the sender to notify, or {@code null} to log
     /// @param serverVersion  the normalized Minecraft server version
     /// @param currentVersion the installed plugin version
@@ -255,7 +246,6 @@ public class UpdateChecker {
     /// Gets the Minecraft version from `Bukkit.getBukkitVersion()`, like `1.21.3`
     /// from
     /// `1.21.3-R0.1-SNAPSHOT`.
-    ///
     /// @param bukkitVersion the version string reported by Bukkit
     /// @return the normalized Minecraft version
     static String serverVersionFrom(String bukkitVersion) {
@@ -268,11 +258,9 @@ public class UpdateChecker {
     /// project)
     /// that supports `serverVersion`. Versions with a version number that isn't
     /// valid are skipped.
-    ///
     /// @param versions      the Modrinth version array
     /// @param serverVersion the Minecraft version to support
     /// @return the version, or `null` if there is none
-    ///
     static JsonObject findLatestCompatible(JsonArray versions, String serverVersion) {
         String latestVersion = null;
         JsonObject latestObject = null;
@@ -303,7 +291,6 @@ public class UpdateChecker {
 
     /// Checks whether a release's game-version list supports the requested server
     /// version.
-    ///
     /// @param gameVersions  the release's game-version array
     /// @param serverVersion the server version to check
     /// @return {@code true} if a listed valid version is compatible
@@ -328,7 +315,6 @@ public class UpdateChecker {
     }
 
     /// Compares two supported Minecraft version strings.
-    ///
     /// @param a the first version
     /// @param b the second version
     /// @return a negative number, zero, or a positive number as {@code a} is older,
@@ -340,7 +326,6 @@ public class UpdateChecker {
     }
 
     /// Builds the HTTP user-agent value from plugin metadata.
-    ///
     /// @return the user-agent string
     private String buildUserAgent() {
         String userAgent = plugin.getName() + "/" + plugin.getDescription().getVersion();
@@ -351,7 +336,6 @@ public class UpdateChecker {
     }
 
     /// Converts a supported Minecraft version into a sortable numeric value.
-    ///
     /// @param version the version string to convert
     /// @return a number whose ordering follows the supported version ordering
     static long minecraftVersionNumber(String version) {
@@ -387,7 +371,6 @@ public class UpdateChecker {
     }
 
     /// Checks whether one plugin version is newer than another.
-    ///
     /// @param a the candidate version
     /// @param b the installed or comparison version
     /// @return {@code true} if {@code a} is newer than {@code b}
@@ -416,7 +399,6 @@ public class UpdateChecker {
     }
 
     /// Moves a verified download into the server's update directory.
-    ///
     /// @param downloaded the verified temporary jar
     /// @throws IOException if the jar cannot be moved into the update directory
     private void stageUpdate(Path downloaded) throws IOException {
@@ -432,7 +414,6 @@ public class UpdateChecker {
     }
 
     /// Downloads and stages the primary jar for a release.
-    ///
     /// @param sender  the sender to notify, or {@code null} to log
     /// @param version the selected Modrinth release object
     private void installUpdate(CommandSender sender, JsonObject version) {
@@ -479,7 +460,6 @@ public class UpdateChecker {
     }
 
     /// Selects the primary file from a release, falling back to its first file.
-    ///
     /// @param version the Modrinth release object
     /// @return the primary file object
     /// @throws IOException if the release contains no files
@@ -497,7 +477,6 @@ public class UpdateChecker {
     }
 
     /// downloads a file then verifies with sha512
-    ///
     /// @param file the Modrinth file metadata
     /// @return the path to the verified temporary download
     /// @throws IOException          if downloading or hash verification fails
@@ -543,7 +522,6 @@ public class UpdateChecker {
     }
 
     /// Calculates the SHA-512 digest of a file.
-    ///
     /// @param file the file to hash
     /// @return the lowercase hexadecimal digest
     /// @throws IOException if the file cannot be read or SHA-512 is unavailable

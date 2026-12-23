@@ -44,7 +44,6 @@ public class Skull implements FundamentalCommand {
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
 
     /// Fetches and updates a profile from Mojang's public profile endpoint.
-    ///
     /// @param name the Minecraft username to look up
     /// @return a future containing the updated profile, or {@code null} for a
     ///         missing profile

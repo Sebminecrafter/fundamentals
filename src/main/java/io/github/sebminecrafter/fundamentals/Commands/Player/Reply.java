@@ -19,9 +19,7 @@ public class Reply implements FundamentalCommand {
     private final Msg msg;
 
     /// Creates a new `/reply` command handler.
-    ///
     /// @param msg the msg dependency
-    ///
     public Reply(Msg msg) {
         this.msg = msg;
     }

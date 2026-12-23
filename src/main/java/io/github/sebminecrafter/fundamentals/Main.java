@@ -15,6 +15,7 @@ import io.github.sebminecrafter.fundamentals.IO.Logging;
 import io.github.sebminecrafter.fundamentals.IO.OfflinePlayerCache;
 import io.github.sebminecrafter.fundamentals.IO.PlayerData.PlayerDataStore;
 import io.github.sebminecrafter.fundamentals.Checks.UpdateChecker;
+import io.github.sebminecrafter.fundamentals.Other.FirstJoin;
 import io.github.sebminecrafter.fundamentals.Other.ServerMotd;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.command.PluginCommand;
@@ -24,25 +25,27 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class Main extends JavaPlugin {
     /// Plugin ID for bStats
     public final static int pluginId = 34782;
-    /// Shared {@link Logging} logger instance
+    /// Shared [Logging] logger instance
     public static Logging logger;
-    /// Shared {@link Lang} instance
+    /// Shared [Lang] instance
     public static Lang lang;
-    /// Shared {@link Config} instance
+    /// Shared [Config] instance
     public static Config config;
-    /// Shared {@link PlayerDataStore} instance
+    /// Shared [PlayerDataStore] instance
     public static PlayerDataStore playerDataStore;
-    /// Shared {@link GlobalChat} instance
+    /// Shared [GlobalChat] instance
     public static GlobalChat chat;
-    /// Shared {@link Commands} instance
+    /// Shared [Commands] instance
     public static Commands commands;
-    /// Shared {@link UpdateChecker} instance
+    /// Shared [UpdateChecker] instance
     public static UpdateChecker updateChecker;
-    /// Shared {@link OfflinePlayerCache} instance
+    /// Shared [OfflinePlayerCache] instance
     public static OfflinePlayerCache offlinePlayerCache;
-    /// {@link OpChecker} instance
+    /// [OpChecker] instance
     private OpChecker opchecker;
-    /// bStats {@link Metrics}
+    /// [FirstJoin] instance
+    private FirstJoin firstJoin;
+    /// bStats [Metrics]
     private Metrics metrics;
 
     /// Creates a new instance of Fundamentals
@@ -104,6 +107,11 @@ public final class Main extends JavaPlugin {
             }
         });
 
+        // Register first join commands listener if enabled
+        if (config.isEnabled("first-join-commands")) {
+            firstJoin = new FirstJoin(this);
+        }
+
         // Register bStats metrics
         metrics = new Metrics(this, pluginId);
 
@@ -148,8 +156,7 @@ public final class Main extends JavaPlugin {
     }
 
     /// Get the name of the Fundamentals plugin jar
-    /// @return The name of the current Fundamentals jar, as a {@link String}
-    ///
+    /// @return The name of the current Fundamentals jar, as a [String]
     public String getJarName() {
         return getFile().getName();
     }

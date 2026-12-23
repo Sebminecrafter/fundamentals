@@ -22,9 +22,7 @@ public class Socialspy implements FundamentalCommand, Listener {
     private final List<UUID> spyingPlayers;
 
     /// Creates a new `/socialspy` command handler.
-    ///
     /// @param plugin the plugin instance
-    ///
     public Socialspy(JavaPlugin plugin) {
         spyingPlayers = new ArrayList<>();
 
@@ -32,7 +30,6 @@ public class Socialspy implements FundamentalCommand, Listener {
     }
 
     /// Socialspy ends when the staff member leaves.
-    ///
     /// @param event the quit event
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
@@ -68,7 +65,6 @@ public class Socialspy implements FundamentalCommand, Listener {
     }
 
     /// Sends a message to online players who currently have social spy enabled.
-    ///
     /// @param message the message to send
     public void sendToSpyingPlayers(String message) {
         // Avoid concurrent modification exception by tracking offline and removing

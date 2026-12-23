@@ -50,7 +50,6 @@ public class ServerStat implements FundamentalCommand {
     }
 
     /// Formats a server TPS value, or returns {@code "?"} when it is unavailable.
-    ///
     /// @param i the TPS interval index
     /// @return the formatted TPS value or a question mark
     private static String tpsString(int i) {
@@ -65,7 +64,6 @@ public class ServerStat implements FundamentalCommand {
     }
 
     /// Converts a byte count to a whole-number megabyte string.
-    ///
     /// @param bytes the number of bytes
     /// @return the whole megabyte count as text
     private static String bytesToMbString(long bytes) {
@@ -73,7 +71,6 @@ public class ServerStat implements FundamentalCommand {
     }
 
     /// Reads TPS values from the server implementation when available.
-    ///
     /// @return the server TPS values, or {@code null} when they cannot be read
     private static double[] getTPS() {
         try {

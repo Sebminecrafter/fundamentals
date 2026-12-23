@@ -21,13 +21,11 @@ public class Logging {
     private final Logger logger;
     /// The secondary (file) logger instance
     private final Logger secondaryLogger;
-    /// The {@link FileHandler} for `.secondaryLogger`
+    /// The [FileHandler] for `.secondaryLogger`
     private FileHandler fileHandler;
 
     /// Creates a new Logging instance
-    ///
     /// @param plugin The main plugin instance
-    ///
     public Logging(@NonNull JavaPlugin plugin) {
         logger = plugin.getLogger();
         secondaryLogger = Logger.getLogger("Fundamentals Logger");
@@ -55,9 +53,7 @@ public class Logging {
 
     /// Starts a new log file if the current one is large, so it doesn't grow
     /// forever.
-    ///
-    /// @param logFile The {@link File} to write
-    ///
+    /// @param logFile The [File] to write
     private void rotateIfLarge(File logFile) {
         try {
             rotateIfLarge(logFile, MAX_LOG_BYTES, OLD_LOGS_TO_KEEP);
@@ -70,13 +66,11 @@ public class Logging {
     /// files are moved
     /// up one number first (.1 to .2, and so on), and the one that would pass
     /// `oldLogsToKeep` is deleted.
-    ///
     /// @param logFile       The file to rotate
     /// @param maxBytes      The maximum size the file may reach
     /// @param oldLogsToKeep How many previous files to keep when rotating
     /// @return Whether the file was rotated
     /// @throws IOException if a log file cannot be deleted or moved
-    ///
     static boolean rotateIfLarge(File logFile, long maxBytes, int oldLogsToKeep) throws IOException {
         if (!logFile.exists() || logFile.length() < maxBytes)
             return false;
@@ -93,16 +87,14 @@ public class Logging {
     }
 
     /// Gets a previous log file
-    ///
     /// @param logFile The base file
     /// @param number  The previous log index
     /// @return The previous file
-    ///
     private static File oldLog(File logFile, int number) {
         return new File(logFile.getParentFile(), logFile.getName() + "." + number);
     }
 
-    /// Closes the {@link FileHandler} for `.secondaryLogger` (`.fileHandler`)
+    /// Closes the [FileHandler] for `.secondaryLogger` (`.fileHandler`)
     public void closeFileHandler() {
         if (fileHandler != null) {
             fileHandler.close();
@@ -113,19 +105,15 @@ public class Logging {
     }
 
     /// Removes formatting codes (§c, §l, etc.) from a message
-    ///
     /// @param message The message to strip
     /// @return The message, stripped of formatting
-    ///
     static String stripColors(String message) {
         return message.replaceAll("(?i)§[0-9A-FK-ORX]", "");
     }
 
     /// Logs to both `.logger` and `.secondaryLogger`
-    ///
-    /// @param level   The {@link Level} to log (e.g. `Level.INFO`)
+    /// @param level   The [Level] to log (e.g. `Level.INFO`)
     /// @param message The message to log
-    ///
     public void logBoth(Level level, String message) {
         message = stripColors(message);
 
@@ -137,18 +125,14 @@ public class Logging {
 
     /// Logs info to both `.logger` and `.secondaryLogger`.
     /// This is the same as `logBoth(Level.INFO, message)`
-    ///
     /// @param message The message to log
-    ///
     public void logBoth(String message) {
         logBoth(Level.INFO, message);
     }
 
     /// Logs to `.logger`
-    ///
-    /// @param level   The {@link Level} to log at
+    /// @param level   The [Level] to log at
     /// @param message The message to log
-    ///
     public void log(Level level, String message) {
         message = stripColors(message);
 
@@ -162,9 +146,7 @@ public class Logging {
 
     /// Logs info to `.logger`.
     /// This is the same as `log(Level.INFO, message)`
-    ///
     /// @param message The message to log
-    ///
     public void log(String message) {
         log(Level.INFO, message);
     }

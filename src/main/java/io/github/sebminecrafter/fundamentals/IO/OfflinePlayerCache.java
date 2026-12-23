@@ -38,13 +38,11 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
     private final Object lock = new Object();
     /// Only used on the main thread
     private final Set<String> misses = new HashSet<>();
-    /// {@link BukkitTask} for syncing usercache.json
+    /// [BukkitTask] for syncing usercache.json
     private BukkitTask syncTask;
 
     /// Creates a new instance of OfflinePlayerCache and registers listeners
-    ///
     /// @param plugin The main plugin instance
-    ///
     public OfflinePlayerCache(JavaPlugin plugin) {
         this.plugin = plugin;
         this.userCacheFile = new File(Bukkit.getWorldContainer(), "usercache.json");
@@ -79,9 +77,7 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
 
     /// Reads usercache.json. A malformed profile is skipped, the rest are still
     /// used.
-    ///
     /// @return the profiles, or `null` if the file couldn't be read
-    ///
     private Map<String, UUID> readUserCache() {
         Map<String, UUID> profiles = new HashMap<>();
         if (!userCacheFile.exists())
@@ -109,7 +105,6 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
     }
 
     /// Replaces the cache with `fromFile`. Must be called from the main thread.
-    ///
     /// @param fromFile the profiles read from the user cache file
     private void merge(Map<String, UUID> fromFile) {
         if (fromFile == null)
@@ -129,7 +124,6 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
     }
 
     /// Adds a username-to-UUID association to the cache.
-    ///
     /// @param name the player's username
     /// @param uuid the player's UUID
     private void remember(String name, UUID uuid) {
@@ -141,9 +135,7 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
     }
 
     /// Updates the cache when a player joins.
-    ///
-    /// @param event The {@link PlayerJoinEvent}
-    ///
+    /// @param event The [PlayerJoinEvent]
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
@@ -152,11 +144,9 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
 
     /// Gets an offline player, if their profile exists. Must be called from the
     /// main thread.
-    ///
     /// @param name The username to query
-    /// @return an {@link Optional} of an {@link OfflinePlayer} or an empty
-    ///         {@link Optional}
-    ///
+    /// @return an [[OfflinePlayer] or an empty
+    ///         [Optional]
     public Optional<OfflinePlayer> getOfflinePlayer(String name) {
         if (name == null || name.isBlank())
             return Optional.empty();
@@ -191,7 +181,6 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
     }
 
     /// Normalizes a username for case-insensitive lookup.
-    ///
     /// @param name the username to normalize
     /// @return the lowercase username
     private static String normalize(String name) {

@@ -38,13 +38,12 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 public class Back implements FundamentalCommand, Listener {
     /// The permission needed to use `/back` after death
     private static final String PERM_ON_DEATH = "fundamentals.player.back.ondeath";
-    /// A map of player {@link UUID} to last teleported {@link Location}
+    /// A map of player [UUID] to last teleported [Location]
     private final Map<UUID, Location> lastLocations = new HashMap<>();
 
     /// Creates a new instance of the `/back` command
     /// and its listeners
     /// @param plugin The plugin instance to register events to
-    ///
     public Back(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
         logger.log("Registered events for /back");
@@ -100,8 +99,7 @@ public class Back implements FundamentalCommand, Listener {
     }
 
     /// Monitors player teleports to update the last location map
-    /// @param event The {@link PlayerTeleportEvent}
-    ///
+    /// @param event The [PlayerTeleportEvent]
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
@@ -118,7 +116,6 @@ public class Back implements FundamentalCommand, Listener {
 
     /// Remember where the player died, if enabled and permitted.
     /// @param event The death event
-    ///
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDeath(PlayerDeathEvent event) {
         if (!config.getBoolean("back.on-death")) return;
@@ -130,16 +127,14 @@ public class Back implements FundamentalCommand, Listener {
     }
 
     /// Removes the player from the last location map on quit
-    /// @param event The {@link PlayerQuitEvent}
-    ///
+    /// @param event The [PlayerQuitEvent]
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         lastLocations.remove(event.getPlayer().getUniqueId());
     }
 
     /// Get the ignored teleport causes according to the config
-    /// @return a {@link Set} of {@link TeleportCause}-es which are configured to be ignored
-    ///
+    /// @return a [Set] of [TeleportCause]-es which are configured to be ignored
     private Set<TeleportCause> ignoredCauses() {
         Set<TeleportCause> causes = EnumSet.noneOf(TeleportCause.class);
         for (String name : config.getStringList("back.ignored-causes")) {
@@ -164,9 +159,8 @@ public class Back implements FundamentalCommand, Listener {
     }
 
     /// Sends a countdown to the player via the action bar
-    /// @param p The {@link Player} to send the countdown to
+    /// @param p The [Player] to send the countdown to
     /// @param seconds The current count of seconds left in the countdown
-    ///
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

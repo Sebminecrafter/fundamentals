@@ -35,7 +35,6 @@ public class Staffmode implements Listener, FundamentalCommand {
     private final JavaPlugin plugin;
 
     /// Creates the command handler and registers its listeners.
-    ///
     /// @param plugin the plugin instance
     public Staffmode(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -43,7 +42,6 @@ public class Staffmode implements Listener, FundamentalCommand {
     }
 
     /// Enters or exits staff mode, optionally teleporting to a named player.
-    ///
     /// @param sender the command sender
     /// @param args   command arguments
     /// @param label  the command label used
@@ -104,7 +102,6 @@ public class Staffmode implements Listener, FundamentalCommand {
     }
 
     /// Restores a player's saved game mode and location.
-    ///
     /// @param player the player to restore
     private void restore(Player player) {
         UUID uuid = player.getUniqueId();
@@ -130,7 +127,6 @@ public class Staffmode implements Listener, FundamentalCommand {
     }
 
     /// Removes a player's saved staff-mode state without restoring it.
-    ///
     /// @param player the player whose saved state should be removed
     private void removePlayer(@NonNull Player player) {
         UUID uuid = player.getUniqueId();
@@ -139,7 +135,6 @@ public class Staffmode implements Listener, FundamentalCommand {
     }
 
     /// Restores staff mode when an active staff member quits.
-    ///
     /// @param event the quit event
     @EventHandler
     public void onPlayerQuit(@NonNull PlayerQuitEvent event) {
@@ -150,7 +145,6 @@ public class Staffmode implements Listener, FundamentalCommand {
     }
 
     /// Ends staff mode if another action changes the player out of spectator mode.
-    ///
     /// @param event the game-mode change event
     @EventHandler
     public void onPlayerGameModeChange(@NonNull PlayerGameModeChangeEvent event) {

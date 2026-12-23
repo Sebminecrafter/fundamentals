@@ -1,6 +1,5 @@
 /// # Fundamentals
 /// The everything-you-need Minecraft plugin.
-///
 /// This main package contains the [Main] class
 /// and the following subpackages:
 /// - `Chat`

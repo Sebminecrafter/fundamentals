@@ -21,11 +21,11 @@ import java.util.regex.Pattern;
 public class Lang {
     /// The main plugin instance
     private final JavaPlugin plugin;
-    /// The {@link MiniMessage} instance for parsing colors
+    /// The [MiniMessage] instance for parsing colors
     private final MiniMessage miniMessage;
-    /// The {@link LegacyComponentSerializer} instance for serializing colors
+    /// The [LegacyComponentSerializer] instance for serializing colors
     private final LegacyComponentSerializer legacy;
-    /// The regex {@link Pattern} for MiniMessage gradients
+    /// The regex [Pattern] for MiniMessage gradients
     private final Pattern GRADIENT;
     /// Whether PlaceholderAPI is enabled/detected
     private final boolean papi_enabled;
@@ -34,7 +34,6 @@ public class Lang {
 
     /// Creates a new {@code Lang} instance
     /// @param plugin The main plugin instance
-    ///
     public Lang(JavaPlugin plugin) {
         this.plugin = plugin;
         loadConfig();
@@ -54,7 +53,6 @@ public class Lang {
     /// Formats a message with colors.
     /// @param input The message to format
     /// @return The formatted message using `§` sequences
-    ///
     public String formatColors(String input) {
         if (input == null || input.isEmpty()) return input;
 
@@ -128,12 +126,10 @@ public class Lang {
     }
 
     /// Calculates the interpolated hex color at a given character position.
-    ///
     /// @param visibleCharacterIndices Indices of visible characters in the gradient text
     /// @param characterIndex Position of the character in the gradient
     /// @param colorStops Hex colors defining the gradient
     /// @return The interpolated six-digit hex color
-    ///
     private static @NonNull String getHex(
             List<Integer> visibleCharacterIndices,
             double characterIndex,
@@ -163,12 +159,10 @@ public class Lang {
     }
 
     /// Linearly interpolates between two color channel values.
-    ///
     /// @param start The starting channel value
     /// @param end The ending channel value
     /// @param interpolationFactor The interpolation progress, from `0.0` (start) to `1.0` (end)
     /// @return The interpolated channel value, rounded to the nearest integer
-    ///
     private static int lerp(int start, int end, double interpolationFactor) {
         return (int) Math.round(start + (end - start) * interpolationFactor);
     }
@@ -177,7 +171,6 @@ public class Lang {
     /// Get the translation for `key`
     /// @param key The translation key path (like `command.example.response`)
     /// @return The value of `key`
-    ///
     public String getKey(String key) {
         String string = _getKey(key);
         string = parsePapi(string);
@@ -189,7 +182,6 @@ public class Lang {
     /// @param key The translation key path (like `command.example.response`)
     /// @param replacements Map of placeholder name (like `player`) to replacement; matches `%player%` in the lang file
     /// @return The value of `key`, with replacements applied
-    ///
     public String getKey(String key, Map<String, String> replacements) {
         String string = _getKey(key);
         string = PlaceholderHelper.apply(string, replacements);
@@ -200,9 +192,8 @@ public class Lang {
 
     /// Get the translation for `key`, with placeholders and/or literals
     /// @param key The translation key path (like `command.example.response`)
-    /// @param helper A {@link PlaceholderHelper} to apply literals and replacements from
+    /// @param helper A [PlaceholderHelper] to apply literals and replacements from
     /// @return The value of `key`, with replacements applied
-    ///
     public String getKey(String key, PlaceholderHelper helper) {
         return getKey(key, helper.getReplace(), helper.getLiterals());
     }
@@ -212,7 +203,6 @@ public class Lang {
     /// @param replacements Trusted placeholders, done before color formatting
     /// @param literals Untrusted text, done after color formatting
     /// @return The value of `key`, with replacements applied
-    ///
     public String getKey(String key, Map<String, String> replacements, Map<String, String> literals) {
         String string = _getKey(key);
 
@@ -241,7 +231,6 @@ public class Lang {
     /// Internal method to just get a key
     /// @param key The key to get
     /// @return The value of the key in the config
-    ///
     private String _getKey(String key) {
         String crKey = config.getString(key);
         if (crKey == null) crKey = key;
@@ -251,7 +240,6 @@ public class Lang {
     /// Parses a string with PlaceholderAPI
     /// @param input The string to parse
     /// @return The string after parsing with PlaceholderAPI
-    ///
     private String parsePapi(String input) {
         if (!papi_enabled || input == null || input.isEmpty()) return input;
         return PlaceholderAPI.setPlaceholders(null, input);

@@ -25,14 +25,12 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 public class Freeze implements FundamentalCommand, Listener {
     /// Where each frozen player was frozen.
     /// Frozen players stay frozen if they relog, so they can't leave to get out of it.
-    ///
     private final Map<UUID, Location> frozenPlayers;
-    /// The {@link BukkitTask} to send messages to all frozen players
+    /// The [BukkitTask] to send messages to all frozen players
     private final BukkitTask messageTask;
 
     /// Creates a new `/freeze` command handler.
     /// @param plugin the main plugin instance
-    ///
     public Freeze(JavaPlugin plugin) {
         this.frozenPlayers = new HashMap<>();
 
@@ -86,7 +84,6 @@ public class Freeze implements FundamentalCommand, Listener {
 
     /// Sends an action bar message to the player telling them they are frozen
     /// @param player The player to send the message to
-    ///
     private void sendMsg(Player player) {
         if (player == null || !player.isOnline())
             return;
@@ -95,8 +92,7 @@ public class Freeze implements FundamentalCommand, Listener {
     }
 
     /// Prevents frozen players from moving
-    /// @param event the {@link PlayerMoveEvent}
-    ///
+    /// @param event the [PlayerMoveEvent]
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
@@ -114,8 +110,7 @@ public class Freeze implements FundamentalCommand, Listener {
     }
 
     /// Prevents frozen players from teleporting
-    /// @param event the {@link PlayerTeleportEvent}
-    ///
+    /// @param event the [PlayerTeleportEvent]
     @EventHandler
     public void onPlayerTeleportEvent(PlayerTeleportEvent event) {
         Player player = event.getPlayer();

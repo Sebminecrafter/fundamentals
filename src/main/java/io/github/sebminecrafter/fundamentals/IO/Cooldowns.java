@@ -21,7 +21,6 @@ public final class Cooldowns {
     /// @param player The player to check the cooldown for
     /// @param cooldownSeconds The total seconds that the command has as its cooldown
     /// @return The amount of seconds left
-    ///
     public static long remainingSeconds(String key, UUID player, int cooldownSeconds) {
         if (cooldownSeconds <= 0) return 0;
         long now = System.currentTimeMillis();
@@ -34,7 +33,6 @@ public final class Cooldowns {
     /// @param key The command to start the cooldown for
     /// @param player The player to start the cooldown for
     /// @param cooldownSeconds The length of the cooldown, in seconds
-    ///
     public static void start(String key, UUID player, int cooldownSeconds) {
         if (cooldownSeconds <= 0) return;
         long now = System.currentTimeMillis();
@@ -45,7 +43,6 @@ public final class Cooldowns {
 
     /// Removes cooldowns that have run out, at most once per `.SWEEP_INTERVAL_MS`.
     /// @param now The current time in milliseconds, as a long
-    ///
     private static void sweepExpired(long now) {
         if (now - lastSweep < SWEEP_INTERVAL_MS) return;
         lastSweep = now;

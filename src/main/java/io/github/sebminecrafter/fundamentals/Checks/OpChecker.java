@@ -27,7 +27,6 @@ public class OpChecker implements Listener {
     private final Map<UUID, Boolean> opStatus;
 
     /// Creates the checker, registers event listeners, and starts periodic checks.
-    ///
     /// @param plugin the plugin instance used to register listeners and
     ///               schedule checks
     public OpChecker(JavaPlugin plugin) {
@@ -47,7 +46,6 @@ public class OpChecker implements Listener {
     }
 
     /// Removes a quitting player from the status cache.
-    ///
     /// @param event the quit event
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
@@ -55,7 +53,6 @@ public class OpChecker implements Listener {
     }
 
     /// Logs player commands that grant or revoke operator status.
-    ///
     /// @param event the command preprocessing event
     @EventHandler
     public void onPlayerCommand(PlayerCommandPreprocessEvent event) {
@@ -75,7 +72,6 @@ public class OpChecker implements Listener {
     }
 
     /// Logs console commands that grant or revoke operator status.
-    ///
     /// @param event the server command event
     @EventHandler
     public void onServerCommand(ServerCommandEvent event) {
@@ -92,7 +88,6 @@ public class OpChecker implements Listener {
     }
 
     /// Identifies whether a command grants or revokes operator status.
-    ///
     /// @param commandLine the command text to inspect
     /// @return {@code "op"}, {@code "deop"}, or {@code null} for other commands
     static String opCommandType(String commandLine) {

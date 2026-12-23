@@ -7,9 +7,8 @@ import org.bukkit.entity.Player;
 
 import java.util.function.Consumer;
 
-/// Wrap for {@link Countdown} to run a movement/damage-check countdown
+/// Wrap for [Countdown] to run a movement/damage-check countdown
 /// to teleport a player to (world, x, y, z, yaw, pitch)
-///
 @SuppressWarnings("unused")
 public class TeleportCountdown {
 
@@ -33,7 +32,6 @@ public class TeleportCountdown {
     private double startHealth;
 
     /// Creates a teleport countdown for a named world destination.
-    ///
     /// @param player    the player to teleport
     /// @param worldName the destination world's name
     /// @param x         the destination X coordinate
@@ -55,7 +53,6 @@ public class TeleportCountdown {
     }
 
     /// Creates a teleport countdown for a location.
-    ///
     /// @param player      the player to teleport
     /// @param destination the destination location
     /// @param seconds     the countdown duration in seconds
@@ -66,7 +63,6 @@ public class TeleportCountdown {
     }
 
     /// Sets whether movement cancels the countdown.
-    ///
     /// @param cancelOnMove {@code true} to cancel when the player moves
     /// @return this countdown
     public TeleportCountdown cancelOnMove(boolean cancelOnMove) {
@@ -75,7 +71,6 @@ public class TeleportCountdown {
     }
 
     /// Sets whether damage cancels the countdown.
-    ///
     /// @param cancelOnDamage {@code true} to cancel when the player takes damage
     /// @return this countdown
     public TeleportCountdown cancelOnDamage(boolean cancelOnDamage) {
@@ -85,7 +80,6 @@ public class TeleportCountdown {
 
     /// Distance (in blocks) the player may move before the countdown cancels.
     /// Default ~0.1 blocks.
-    ///
     /// @param blocks movement distance allowed before cancellation
     /// @return this countdown
     public TeleportCountdown moveThreshold(double blocks) {
@@ -94,12 +88,10 @@ public class TeleportCountdown {
     }
 
     /// Starts the countdown.
-    ///
     /// @param eachTick    called once per second remaining, unless the tick was a
     ///                    cancel
     /// @param onCancelled called if the player moved or took damage before
     ///                    completion (may be null)
-    ///
     public void start(Consumer<Integer> eachTick, Runnable onCancelled) {
         startLocation = player.getLocation();
         startHealth = player.getHealth();
@@ -130,7 +122,6 @@ public class TeleportCountdown {
 
     /// Checks whether the player has moved too far or taken damage since the last
     /// check.
-    ///
     /// @return {@code true} if movement or damage should cancel the countdown
     private boolean hasMovedOrTookDamage() {
         Location now = player.getLocation();
@@ -150,7 +141,6 @@ public class TeleportCountdown {
     }
 
     /// Gets a copy of the destination location.
-    ///
     /// @return a copy of the destination
     public Location getDestination() {
         return destination.clone();

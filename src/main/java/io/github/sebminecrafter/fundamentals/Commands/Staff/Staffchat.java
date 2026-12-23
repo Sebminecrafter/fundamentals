@@ -25,7 +25,6 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 /// A chat channel for staff. `/staffchat <message>` sends a single message, and
 /// `/staffchat` with
 /// no arguments toggles sending everything a player types to staff chat.
-///
 public class Staffchat implements FundamentalCommand, Listener {
     /// Permission required to receive staff chat.
     private static final String PERMISSION = "fundamentals.staff.staffchat";
@@ -35,9 +34,7 @@ public class Staffchat implements FundamentalCommand, Listener {
     private final Set<UUID> toggled = ConcurrentHashMap.newKeySet();
 
     /// Creates a new `/staffchat` command handler.
-    ///
     /// @param plugin the plugin instance
-    ///
     public Staffchat(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
@@ -62,7 +59,6 @@ public class Staffchat implements FundamentalCommand, Listener {
 
     /// Sends `message` to everyone online who can use staff chat, and to the
     /// console.
-    ///
     /// @param name    the name of the sender
     /// @param message the message to send
     private void send(String name, String message) {
@@ -81,7 +77,6 @@ public class Staffchat implements FundamentalCommand, Listener {
     }
 
     /// Routes chat to staff chat for players with staff chat mode enabled.
-    ///
     /// @param event the asynchronous chat event
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
@@ -102,7 +97,6 @@ public class Staffchat implements FundamentalCommand, Listener {
     }
 
     /// Disables staff chat mode when a player leaves.
-    ///
     /// @param event the quit event
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {

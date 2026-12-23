@@ -23,7 +23,6 @@ public class PlaceholderHelper {
     /// Adds a placeholder (trusted)
     /// @param placeholder Bare placeholder name, without the surrounding % signs
     /// @param value The value to replace it with
-    ///
     public void add(String placeholder, String value) {
         replace.put(placeholder, value);
     }
@@ -33,21 +32,18 @@ public class PlaceholderHelper {
     /// placeholders of its own. (untrusted)
     /// @param placeholder Bare placeholder name, without the surrounding % signs
     /// @param value The value to replace it with
-    ///
     public void addLiteral(String placeholder, String value) {
         literals.put(placeholder, value);
     }
 
     /// Gets the replacements (trusted)
     /// @return A map of placeholders to values
-    ///
     public Map<String, String> getReplace() {
         return replace;
     }
 
     /// Gets the literals (untrusted)
     /// @return A map of placeholders to values
-    ///
     public Map<String, String> getLiterals() {
         return literals;
     }
@@ -56,7 +52,6 @@ public class PlaceholderHelper {
     /// @param text Text containing %name% placeholders
     /// @param values Map of bare name to replacement value
     /// @return The string after replacements
-    ///
     public static String apply(String text, Map<String, String> values) {
         if (text == null || text.indexOf('%') < 0 || values.isEmpty()) return text;
         Matcher m = PLACEHOLDER.matcher(text);

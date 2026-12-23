@@ -21,17 +21,16 @@ import static io.github.sebminecrafter.fundamentals.Main.*;
 
 /// Handles chat messages and filtering
 public class GlobalChat implements Listener {
-    /// The {@link Ignore} instance
+    /// The [Ignore] instance
     private final Ignore ignore;
-    /// The regex {@link Pattern} for detecting URLs
+    /// The regex [Pattern] for detecting URLs
     private final Pattern urlRegex;
     /// Compiled from the config, replaced when the config is reloaded.
     private volatile ChatFilter filters;
 
     /// Creates and registers listeners for a new {@code GlobalChat} instance
     /// @param plugin The main plugin instance to register listeners to
-    /// @param ignore The {@link Ignore} instance
-    ///
+    /// @param ignore The [Ignore] instance
     public GlobalChat(JavaPlugin plugin, Ignore ignore) {
         this.ignore = ignore;
 
@@ -51,8 +50,7 @@ public class GlobalChat implements Listener {
     }
 
     /// Handles chat events
-    /// @param event The {@link AsyncPlayerChatEvent}
-    ///
+    /// @param event The [AsyncPlayerChatEvent]
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         if (!config.isEnabled("chat.globalchat")) return;
@@ -79,8 +77,7 @@ public class GlobalChat implements Listener {
     /// Formats a player message based on config
     /// @param player The player who sent the message
     /// @param message The message text
-    /// @return The formatted message, as a {@link String}
-    ///
+    /// @return The formatted message, as a [String]
     public String formatPlayerText(Player player, String message) {
         String text;
         if (canUseColors(player)) {
@@ -97,8 +94,7 @@ public class GlobalChat implements Listener {
     }
 
     /// Compiles the filters for chat
-    /// @return The compiled filters {@link ChatFilter} instance
-    ///
+    /// @return The compiled filters [ChatFilter] instance
     private ChatFilter compileFilters() {
         // An empty section means no filters
         return ChatFilter.compile(config.getStringMap("enabled.chat.filters"), (name, error) ->
@@ -109,7 +105,6 @@ public class GlobalChat implements Listener {
     /// Checks if a player is allowed to use colors
     /// @param player The player to check
     /// @return whether the given player is allowed to use colors in chat
-    ///
     private boolean canUseColors(Player player) {
         // Colors allowed at all?
         if (!config.isEnabled("chat.colors")) return false;
@@ -124,7 +119,6 @@ public class GlobalChat implements Listener {
     /// @param player The player to message if the message is not allowed
     /// @return whether the message is not allowed to be sent
     ///         (`true` - don't send, `false` - do send)
-    ///
     public boolean notAllowed(String message, Player player) {
         Matcher matcher;
 

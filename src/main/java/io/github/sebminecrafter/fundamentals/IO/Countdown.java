@@ -22,12 +22,11 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 public class Countdown {
     /// The current seconds left on the countdown
     private int seconds;
-    /// The {@link BukkitTask} instance for the countdown
+    /// The [BukkitTask] instance for the countdown
     private BukkitTask task;
 
     /// Creates a new countdown instance
     /// @param seconds The amount of seconds this countdown should last for
-    ///
     public Countdown(int seconds) {
         this.seconds = seconds;
     }
@@ -36,7 +35,6 @@ public class Countdown {
     /// @param eachTime A function to run each tick of the timer
     /// @param onComplete A function to run when the countdown completes.
     ///                  It should accept an integer and return nothing.
-    ///
     public void start(Function<Integer, Void> eachTime, Runnable onComplete) {
         task = Bukkit.getScheduler().runTaskTimer(Main.getPlugin(Main.class), () -> {
             try {

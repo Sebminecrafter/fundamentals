@@ -28,19 +28,16 @@ public class Welcome implements FundamentalCommand, Listener {
 
     /// Who has welcomed each newcomer, so the same welcomer can't welcome the same newcomer again.
     /// A newcomer is removed when they quit, since they are no longer new after that.
-    ///
     private final Map<UUID, Set<UUID>> welcomedBy = new HashMap<>();
 
     /// Creates a new `/welcome` command handler.
     /// @param plugin the plugin instance
-    ///
     public Welcome(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
     /// Remove player from `.welcomedBy` on quit
-    /// @param event The {@link PlayerQuitEvent}
-    ///
+    /// @param event The [PlayerQuitEvent]
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         welcomedBy.remove(event.getPlayer().getUniqueId());

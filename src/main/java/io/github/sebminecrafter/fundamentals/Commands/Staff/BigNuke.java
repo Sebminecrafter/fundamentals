@@ -92,12 +92,11 @@ public class BigNuke implements FundamentalCommand {
     }
 
     /// Adds a point to `points` based on given parameters
-    /// @param points A {@link HashSet} to add the location to
+    /// @param points A [HashSet] to add the location to
     /// @param world The world for the location
     /// @param origin The origin location (middle of circle)
     /// @param dx Distance in the x direction
     /// @param dz Distance in the z direction
-    ///
     private void addCirclePoint(Set<Location> points, World world, Location origin, int dx, int dz) {
         points.add(new Location(world,
                 Math.round(origin.getX()) + dx,

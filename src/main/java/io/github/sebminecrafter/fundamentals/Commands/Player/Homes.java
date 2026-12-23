@@ -29,14 +29,13 @@ import static io.github.sebminecrafter.fundamentals.Main.*;
 
 /// Handles the Fundamentals `/homes` command.
 public class Homes implements FundamentalCommand, Listener {
-    /// The {@link JsonLocationStorage} instance
+    /// The [JsonLocationStorage] instance
     private JsonLocationStorage storage = null;
-    /// A map of player UUIDs to {@link PlayerLocations} instances
+    /// A map of player UUIDs to [PlayerLocations] instances
     private final Map<UUID, PlayerLocations> cache = new HashMap<>();
 
     /// Creates a new `/homes` command handler.
     /// @param plugin the plugin instance
-    ///
     public Homes(JavaPlugin plugin) {
         Path folder = Path.of(plugin.getDataFolder().toString(), "homes");
 
@@ -182,8 +181,7 @@ public class Homes implements FundamentalCommand, Listener {
     }
 
     /// Loads player homes on join
-    /// @param event The {@link PlayerJoinEvent}
-    ///
+    /// @param event The [PlayerJoinEvent]
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
@@ -193,8 +191,7 @@ public class Homes implements FundamentalCommand, Listener {
     }
 
     /// Clear player homes from cache on quit
-    /// @param event The {@link PlayerQuitEvent}
-    ///
+    /// @param event The [PlayerQuitEvent]
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
@@ -204,10 +201,9 @@ public class Homes implements FundamentalCommand, Listener {
         logger.log("Saved homes for player " + player.getName());
     }
 
-    /// Loads homes for a given player's {@link UUID}
-    /// @param uuid The {@link UUID} of the player
-    /// @return The loaded {@link PlayerLocations} instance
-    ///
+    /// Loads homes for a given player's [UUID]
+    /// @param uuid The [UUID] of the player
+    /// @return The loaded [PlayerLocations] instance
     private PlayerLocations loadHomes(UUID uuid) {
         try {
             PlayerLocations locations = storage.load(uuid);
@@ -220,8 +216,7 @@ public class Homes implements FundamentalCommand, Listener {
     }
 
     /// Saves a player's homes
-    /// @param uuid The {@link UUID} of the player
-    ///
+    /// @param uuid The [UUID] of the player
     private void saveHomes(UUID uuid) {
         PlayerLocations locations = cache.get(uuid);
         if (locations == null) return;
@@ -241,9 +236,8 @@ public class Homes implements FundamentalCommand, Listener {
     }
 
     /// Sends a countdown to the player via the action bar
-    /// @param p The {@link Player} to send the countdown to
+    /// @param p The [Player] to send the countdown to
     /// @param seconds The current count of seconds left in the countdown
-    ///
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

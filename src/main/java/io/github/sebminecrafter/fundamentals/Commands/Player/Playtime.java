@@ -54,7 +54,6 @@ public class Playtime implements FundamentalCommand {
     }
 
     /// Converts playtime ticks into the placeholders used by the command messages.
-    ///
     /// @param ticks the player's playtime in server ticks
     /// @return a helper containing component and total duration values
     private static PlaceholderHelper getHelperForTicks(long ticks) {

@@ -15,7 +15,6 @@ import static io.github.sebminecrafter.fundamentals.Main.lang;
 /// Handles the Fundamentals `/depth` command.
 public class Depth implements FundamentalCommand {
     /// Creates a new `/depth` command handler.
-    ///
     public Depth() {}
 
     @Override

@@ -54,10 +54,9 @@ public class Ignore implements FundamentalCommand {
     }
 
     /// Checks whether one player is currently ignoring another
-    /// @param player The {@link UUID} of the player to check
-    /// @param other The {@link UUID} of the other player, that they may be ignoring
+    /// @param player The [UUID] of the player to check
+    /// @param other The [UUID] of the other player, that they may be ignoring
     /// @return whether `player` is ignoring `other`
-    ///
     public boolean isIgnoring(UUID player, UUID other) {
         return playerDataStore.get(player).isIgnoring(other);
     }

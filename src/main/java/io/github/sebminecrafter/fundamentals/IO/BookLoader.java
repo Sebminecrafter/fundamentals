@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 import static io.github.sebminecrafter.fundamentals.Main.logger;
 
-/// Loads a text file for use as a book {@link ItemStack}
+/// Loads a text file for use as a book [ItemStack]
 public class BookLoader {
     /// The max length for a book page
     private final static int MAX_LENGTH = 1024;
@@ -33,7 +33,6 @@ public class BookLoader {
     /// @param file The file to load text from
     /// @param title A supplier for the title string
     /// @param author A supplier for the author string
-    ///
     public BookLoader(File file, Supplier<String> title, Supplier<String> author) {
         this.file = file;
         this.title = title;
@@ -46,9 +45,8 @@ public class BookLoader {
         loadBook();
     }
 
-    /// Gets the current book as an {@link ItemStack}
-    /// @return an {@link ItemStack} of the book
-    ///
+    /// Gets the current book as an [ItemStack]
+    /// @return an [ItemStack] of the book
     public ItemStack getBook() {
         return currentBook;
     }

@@ -26,7 +26,6 @@ public class Commands implements CommandExecutor, TabCompleter {
 
     /// Creates a new {@code Commands} instance
     /// @param plugin The plugin instance to register events and commands to
-    ///
     public Commands(Main plugin) {
         // Staff commands
         commands.put("broadcast", new Broadcast());
@@ -109,8 +108,7 @@ public class Commands implements CommandExecutor, TabCompleter {
 
     /// Gets a command by its name
     /// @param commandName The name of the command to get
-    /// @return the {@link FundamentalCommand} or `null` if it wasn't found
-    ///
+    /// @return the [FundamentalCommand] or `null` if it wasn't found
     public FundamentalCommand getCommand(String commandName) {
         if (commands.containsKey(commandName)) {
             return commands.get(commandName);
@@ -119,9 +117,8 @@ public class Commands implements CommandExecutor, TabCompleter {
     }
 
     /// Sends a message only if it is non-null and not blank after stripping color codes.
-    /// @param sender The {@link CommandSender} to send the message to
+    /// @param sender The [CommandSender] to send the message to
     /// @param message The message to send
-    ///
     public static void safeSend(CommandSender sender, String message) {
         if (message == null || message.isBlank()) return;
         // Strip color codes and test for empty message

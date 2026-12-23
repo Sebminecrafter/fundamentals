@@ -115,8 +115,7 @@ public class GamemodeSimplifier implements FundamentalCommand {
 
     /// Takes an alias for a gamemode and gets the
     /// @param string The alias for the command (e.g. "s")
-    /// @return The {@link GameMode} for the given alias (e.g. `GameMode.SURVIVAL`)
-    ///
+    /// @return The [GameMode] for the given alias (e.g. `GameMode.SURVIVAL`)
     private GameMode switchGm(String string) {
         GameMode gamemode;
         switch (string.toLowerCase(Locale.ROOT)) {

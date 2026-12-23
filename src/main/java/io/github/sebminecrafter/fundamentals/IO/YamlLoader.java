@@ -25,7 +25,6 @@ public final class YamlLoader {
     }
 
     /// Loads a configuration, applies defaults, and migrates older schema versions.
-    ///
     /// @param plugin       the plugin providing the data folder and bundled defaults
     /// @param logger       the logger for load and migration messages
     /// @param resourceName the configuration resource name
@@ -113,7 +112,6 @@ public final class YamlLoader {
 
     /// Loads the default copy of `resourceName` in the jar, or `null` if it can't
     /// be read.
-    ///
     /// @param plugin       the plugin containing the default resource
     /// @param logger       the logger for resource-loading errors
     /// @param resourceName the resource name to load
@@ -137,7 +135,6 @@ public final class YamlLoader {
 
     /// Recursively applies missing defaults and moves obsolete values into the
     /// removed section.
-    ///
     /// @param configuration the user's existing configuration section
     /// @param defaults      the corresponding default configuration section
     private static void update(ConfigurationSection configuration, ConfigurationSection defaults) {

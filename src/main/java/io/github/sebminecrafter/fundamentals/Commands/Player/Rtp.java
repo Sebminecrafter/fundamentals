@@ -60,9 +60,7 @@ public class Rtp implements FundamentalCommand {
             Material.SWEET_BERRY_BUSH, Material.WITHER_ROSE, Material.POINTED_DRIPSTONE);
 
     /// Creates a new `/rtp` command handler.
-    ///
     /// @param plugin the plugin instance
-    ///
     public Rtp(JavaPlugin plugin) {
         this.plugin = plugin;
     }
@@ -171,7 +169,6 @@ public class Rtp implements FundamentalCommand {
     /// the config off the main thread.
     /// Completes with `null` if nothing was found, or exceptionally if the search
     /// itself failed.
-    ///
     /// @param world       the world to search
     /// @param originX     the center X coordinate of the search area
     /// @param originZ     the center Z coordinate of the search area
@@ -266,7 +263,6 @@ public class Rtp implements FundamentalCommand {
 
     /// A random distance between `noGo` (inclusive) and `range` (exclusive), in a
     /// random direction.
-    ///
     /// @param range the exclusive maximum distance
     /// @param noGo  the inclusive minimum distance
     /// @return a signed random offset within the configured distance bounds
@@ -278,7 +274,6 @@ public class Rtp implements FundamentalCommand {
 
     /// Finds a safe landing height in the Nether at the given horizontal
     /// coordinates.
-    ///
     /// @param world the Nether world to inspect
     /// @param x     the block X coordinate
     /// @param z     the block Z coordinate
@@ -298,7 +293,6 @@ public class Rtp implements FundamentalCommand {
     }
 
     /// Checks whether a world is excluded by the configured world list.
-    ///
     /// @param world the world to check
     /// @return {@code true} if random teleporting is disallowed in the world
     private boolean isWorldDisallowed(World world) {
@@ -310,10 +304,8 @@ public class Rtp implements FundamentalCommand {
     }
 
     /// Sends a countdown to the player via the action bar
-    ///
-    /// @param p       The {@link Player} to send the countdown to
+    /// @param p       The [Player] to send the countdown to
     /// @param seconds The current count of seconds left in the countdown
-    ///
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));

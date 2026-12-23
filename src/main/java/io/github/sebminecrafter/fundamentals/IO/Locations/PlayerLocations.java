@@ -14,7 +14,6 @@ public final class PlayerLocations {
     }
 
     /// Gets the map of named homes.
-    ///
     /// @return the mutable map of home names to locations
     public Map<String, Location> getHomes() {
         return homes;

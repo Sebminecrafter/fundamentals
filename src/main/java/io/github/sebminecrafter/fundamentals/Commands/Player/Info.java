@@ -14,12 +14,11 @@ import static io.github.sebminecrafter.fundamentals.Main.lang;
 
 /// Handles the Fundamentals `/info` command.
 public class Info implements FundamentalCommand {
-    /// The {@link BookLoader} instance for info
+    /// The [BookLoader] instance for info
     private final BookLoader bookLoader;
 
     /// Creates a new `/info` command handler.
     /// @param plugin the main plugin instance
-    ///
     public Info(JavaPlugin plugin) {
         File infoFile = new File(plugin.getDataFolder(), "info.txt");
         if (!infoFile.exists()) plugin.saveResource("info.txt", false);

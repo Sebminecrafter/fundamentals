@@ -23,14 +23,12 @@ import static io.github.sebminecrafter.fundamentals.Main.logger;
 
 /// `/god` toggles god mode (no damage/hunger).
 /// It is removed when the player leaves or the server restarts.
-///
 public class God implements FundamentalCommand, Listener {
-    /// A {@link Set} of players (UUIDs) who are currently in god mode
+    /// A [Set] of players (UUIDs) who are currently in god mode
     private final Set<UUID> godPlayers = new HashSet<>();
 
     /// Creates a new `/god` command handler.
     /// @param plugin the plugin instance
-    ///
     public God(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
@@ -77,9 +75,8 @@ public class God implements FundamentalCommand, Listener {
     }
 
     /// Prevents damage to players in god mode
-    /// @param event The {@link EntityDamageEvent}
-    ///
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    /// @param event The [EntityDamageEvent]
+        @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onDamage(EntityDamageEvent event) {
         if (event.getEntity() instanceof Player player && godPlayers.contains(player.getUniqueId())) {
             event.setCancelled(true);
@@ -87,8 +84,7 @@ public class God implements FundamentalCommand, Listener {
     }
 
     /// Prevent hunger to players in god mode
-    /// @param event The {@link FoodLevelChangeEvent}
-    ///
+    /// @param event The [FoodLevelChangeEvent]
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onFoodChange(FoodLevelChangeEvent event) {
         // Eating is still allowed, only a drop in food level is blocked
@@ -99,8 +95,7 @@ public class God implements FundamentalCommand, Listener {
     }
 
     /// Clears god mode on player leave
-    /// @param event The {@link PlayerQuitEvent}
-    ///
+    /// @param event The [PlayerQuitEvent]
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         godPlayers.remove(event.getPlayer().getUniqueId());
