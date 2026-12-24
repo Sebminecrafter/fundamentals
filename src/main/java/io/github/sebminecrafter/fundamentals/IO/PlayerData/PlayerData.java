@@ -13,6 +13,8 @@ public final class PlayerData {
     private String lastName = "UNKNOWN";
     /// The last known IP of the player
     private String lastIP = "UNKNOWN";
+    /// Current nickname of player
+    private String nickname = null;
     // Toggles
     /// Whether the player currently has tp auto enabled
     private Boolean tpAuto = false;
@@ -50,6 +52,12 @@ public final class PlayerData {
         InetSocketAddress address = player.getAddress();
         if (address != null)
             lastIP = address.getAddress().getHostAddress();
+    }
+
+    /// Sets the player's nickname
+    /// @param name the new nickname to set
+    public synchronized void setNickname(String name) {
+        nickname = name;
     }
 
     // Toggles
@@ -99,6 +107,12 @@ public final class PlayerData {
     /// @return whether the player is currently muted
     public synchronized boolean isMuted() {
         return isMuted != null && isMuted;
+    }
+
+    /// Gets the current nickname for the player
+    /// @return the current nickname, or null if no nickname
+    public synchronized String getNickname() {
+        return nickname;
     }
 
     // Stuff related to ignoring players

@@ -31,7 +31,7 @@ None currently in development
 
 ### Staff features/commands
 
-- [ ] `/mute <player> [time]` mute a player
+- [X] `/mute <player> [time]` mute a player
 - [ ] `/tempban <player> <time> [reason]` tempban player
 - [ ] `/vanish` to become invisible to other players
 
@@ -39,7 +39,7 @@ None currently in development
 
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.
-- [ ] Nicknames (`/nick`, `/realname`, etc.)
+- [X] Nicknames (`/nick`, `/realname`, etc.)
 - [ ] Kits? - Feedback wanted
 - [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)
 - [ ] Simple custom commands system - Feedback wanted
