@@ -15,7 +15,7 @@ import static io.github.sebminecrafter.fundamentals.Main.lang;
 
 /// Shows a message to a player when they join
 public class Motd implements Listener {
-    /// Creates a new {@code Motd} instance and registers listeners
+    /// Creates a new `Motd` instance and registers listeners
     /// @param plugin The main plugin instance
     public Motd(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);

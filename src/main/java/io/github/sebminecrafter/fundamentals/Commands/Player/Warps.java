@@ -25,7 +25,7 @@ import static io.github.sebminecrafter.fundamentals.Main.*;
 
 /// Handles the Fundamentals `/warps` command.
 public class Warps implements FundamentalCommand {
-    /// Persistent warp storage, or {@code null} if loading failed.
+    /// Persistent warp storage, or `null` if loading failed.
     private WarpStorage storage;
     /// Warps currently available to commands.
     private final Map<String, Warp> warps = new HashMap<>();

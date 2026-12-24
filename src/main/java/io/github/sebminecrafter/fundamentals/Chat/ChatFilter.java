@@ -14,7 +14,7 @@ public final class ChatFilter {
     /// List of the filters
     private final List<Filter> filters;
 
-    /// Creates a new {@code ChatFilter} instance with the given filters
+    /// Creates a new `ChatFilter` instance with the given filters
     /// @param filters A [List] of [Filter] to match against
     private ChatFilter(List<Filter> filters) {
         this.filters = filters;
@@ -27,7 +27,7 @@ public final class ChatFilter {
     /// @param onInvalid called with the name and the description of the error for
     ///                  every regex that
     ///                  can't be compiled, that filter is skipped
-    /// @return A compiled {@code ChatFilter}
+    /// @return A compiled `ChatFilter`
     public static ChatFilter compile(Map<String, String> regexes, BiConsumer<String, String> onInvalid) {
         List<Filter> compiled = new ArrayList<>();
         for (Map.Entry<String, String> entry : regexes.entrySet()) {

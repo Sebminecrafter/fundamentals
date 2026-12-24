@@ -115,7 +115,7 @@ public final class YamlLoader {
     /// @param plugin       the plugin containing the default resource
     /// @param logger       the logger for resource-loading errors
     /// @param resourceName the resource name to load
-    /// @return the default configuration, or {@code null} when it cannot be loaded
+    /// @return the default configuration, or `null` when it cannot be loaded
     private static YamlConfiguration loadDefaults(JavaPlugin plugin, Logging logger, String resourceName) {
         try (InputStream stream = plugin.getResource(resourceName)) {
             if (stream == null) {

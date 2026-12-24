@@ -88,7 +88,7 @@ public class UpdateChecker {
     }
 
     /// Starts an asynchronous update check, optionally downloading the release.
-    /// @param sender  the sender to notify, or {@code null} to log messages
+    /// @param sender  the sender to notify, or `null` to log messages
     /// @param install whether to download and stage a compatible update
     private void run(CommandSender sender, boolean install) {
         String serverVersion = serverVersionFrom(Bukkit.getBukkitVersion());
@@ -120,7 +120,7 @@ public class UpdateChecker {
 
     /// Sends a message to the sender on the main thread, or logs it when no sender
     /// exists.
-    /// @param sender  the recipient, or {@code null} to log
+    /// @param sender  the recipient, or `null` to log
     /// @param level   the log level
     /// @param message the message to send or log
     private void send(CommandSender sender, Level level, String message) {
@@ -133,7 +133,7 @@ public class UpdateChecker {
 
     // lang key helpers
     /// Sends a localized message with no substitutions.
-    /// @param sender the recipient, or {@code null} to log
+    /// @param sender the recipient, or `null` to log
     /// @param level  the log level
     /// @param key    the language key
     private void sendKey(CommandSender sender, Level level, String key) {
@@ -141,7 +141,7 @@ public class UpdateChecker {
     }
 
     /// Sends a localized message with replacements.
-    /// @param sender       the recipient, or {@code null} to log
+    /// @param sender       the recipient, or `null` to log
     /// @param level        the log level
     /// @param key          the language key
     /// @param replacements placeholder values to substitute
@@ -151,7 +151,7 @@ public class UpdateChecker {
     }
 
     /// Sends a localized warning with replacements and literal values.
-    /// @param sender       the recipient, or {@code null} to log
+    /// @param sender       the recipient, or `null` to log
     /// @param key          the language key
     /// @param replacements placeholder values to substitute
     /// @param literals     literal values to substitute
@@ -162,7 +162,7 @@ public class UpdateChecker {
 
     /// Requests compatible releases and selects one newer than the installed
     /// version.
-    /// @param sender         the sender to notify, or {@code null} to log
+    /// @param sender         the sender to notify, or `null` to log
     /// @param serverVersion  the normalized Minecraft server version
     /// @param currentVersion the installed plugin version
     /// @param install        whether an available update should be downloaded
@@ -293,7 +293,7 @@ public class UpdateChecker {
     /// version.
     /// @param gameVersions  the release's game-version array
     /// @param serverVersion the server version to check
-    /// @return {@code true} if a listed valid version is compatible
+    /// @return `true` if a listed valid version is compatible
     static boolean supportsServer(JsonArray gameVersions, String serverVersion) {
         if (gameVersions == null) {
             return false;
@@ -317,7 +317,7 @@ public class UpdateChecker {
     /// Compares two supported Minecraft version strings.
     /// @param a the first version
     /// @param b the second version
-    /// @return a negative number, zero, or a positive number as {@code a} is older,
+    /// @return a negative number, zero, or a positive number as `a` is older,
     ///         equal, or newer
     static int compareVersion(String a, String b) {
         return Long.compare(
@@ -373,7 +373,7 @@ public class UpdateChecker {
     /// Checks whether one plugin version is newer than another.
     /// @param a the candidate version
     /// @param b the installed or comparison version
-    /// @return {@code true} if {@code a} is newer than {@code b}
+    /// @return `true` if `a` is newer than `b`
     /// @throws IllegalArgumentException if either version is invalid
     static boolean isNewerPluginVersion(String a, String b) {
         Matcher first = VERSION.matcher(a);
@@ -414,7 +414,7 @@ public class UpdateChecker {
     }
 
     /// Downloads and stages the primary jar for a release.
-    /// @param sender  the sender to notify, or {@code null} to log
+    /// @param sender  the sender to notify, or `null` to log
     /// @param version the selected Modrinth release object
     private void installUpdate(CommandSender sender, JsonObject version) {
         String versionNumber = version.get("version_number").getAsString();

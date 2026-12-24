@@ -32,7 +32,7 @@ public class Lang {
     /// Replaced as a whole when reloading and never changed after, so it can be read from other threads.
     private volatile YamlConfiguration config;
 
-    /// Creates a new {@code Lang} instance
+    /// Creates a new `Lang` instance
     /// @param plugin The main plugin instance
     public Lang(JavaPlugin plugin) {
         this.plugin = plugin;

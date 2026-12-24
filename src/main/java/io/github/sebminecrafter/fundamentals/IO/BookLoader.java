@@ -29,7 +29,7 @@ public class BookLoader {
     /// The current book item
     private ItemStack currentBook;
 
-    /// Constructs a new {@code BookLoader} with the given parameters
+    /// Constructs a new `BookLoader` with the given parameters
     /// @param file The file to load text from
     /// @param title A supplier for the title string
     /// @param author A supplier for the author string
@@ -39,7 +39,7 @@ public class BookLoader {
         this.author = author;
     }
 
-    /// Loads this {@code BookLoader} with its current values
+    /// Loads this `BookLoader` with its current values
     public void load() {
         loadText();
         loadBook();

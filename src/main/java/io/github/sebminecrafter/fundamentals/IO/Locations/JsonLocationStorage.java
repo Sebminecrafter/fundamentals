@@ -25,7 +25,7 @@ public class JsonLocationStorage implements LocationStorage {
             .setPrettyPrinting()
             .create();
 
-    /// Creates a new {@code JsonLocationStorage} instance for a given folder
+    /// Creates a new `JsonLocationStorage` instance for a given folder
     /// @param folder The folder for the location storage
     /// @throws IOException if creating the location directory fails
     public JsonLocationStorage(Path folder) throws IOException {

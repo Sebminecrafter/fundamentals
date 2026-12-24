@@ -49,7 +49,7 @@ public class ServerStat implements FundamentalCommand {
         return List.of();
     }
 
-    /// Formats a server TPS value, or returns {@code "?"} when it is unavailable.
+    /// Formats a server TPS value, or returns `?` when it is unavailable.
     /// @param i the TPS interval index
     /// @return the formatted TPS value or a question mark
     private static String tpsString(int i) {
@@ -71,7 +71,7 @@ public class ServerStat implements FundamentalCommand {
     }
 
     /// Reads TPS values from the server implementation when available.
-    /// @return the server TPS values, or {@code null} when they cannot be read
+    /// @return the server TPS values, or `null` when they cannot be read
     private static double[] getTPS() {
         try {
             // getTPS() sometimes exists, only on certain software though

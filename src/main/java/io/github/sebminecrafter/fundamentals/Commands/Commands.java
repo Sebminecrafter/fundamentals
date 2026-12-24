@@ -24,7 +24,7 @@ public class Commands implements CommandExecutor, TabCompleter {
     /// The commands map of command name to instance
     public final Map<String, FundamentalCommand> commands = new HashMap<>();
 
-    /// Creates a new {@code Commands} instance
+    /// Creates a new `Commands` instance
     /// @param plugin The plugin instance to register events and commands to
     public Commands(Main plugin) {
         // Staff commands

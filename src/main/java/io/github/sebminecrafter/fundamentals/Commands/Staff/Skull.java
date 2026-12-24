@@ -45,7 +45,7 @@ public class Skull implements FundamentalCommand {
 
     /// Fetches and updates a profile from Mojang's public profile endpoint.
     /// @param name the Minecraft username to look up
-    /// @return a future containing the updated profile, or {@code null} for a
+    /// @return a future containing the updated profile, or `null` for a
     ///         missing profile
     private CompletableFuture<PlayerProfile> fetchProfile(String name) {
         HttpRequest req = HttpRequest.newBuilder(URI.create(

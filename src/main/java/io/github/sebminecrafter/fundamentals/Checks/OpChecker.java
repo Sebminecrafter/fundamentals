@@ -89,7 +89,7 @@ public class OpChecker implements Listener {
 
     /// Identifies whether a command grants or revokes operator status.
     /// @param commandLine the command text to inspect
-    /// @return {@code "op"}, {@code "deop"}, or {@code null} for other commands
+    /// @return `op`, `deop`, or `null` for other commands
     static String opCommandType(String commandLine) {
         String cmd = commandLine.strip().toLowerCase(Locale.ROOT);
         if (cmd.startsWith("/"))

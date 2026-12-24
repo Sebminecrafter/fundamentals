@@ -28,7 +28,7 @@ public class GlobalChat implements Listener {
     /// Compiled from the config, replaced when the config is reloaded.
     private volatile ChatFilter filters;
 
-    /// Creates and registers listeners for a new {@code GlobalChat} instance
+    /// Creates and registers listeners for a new `GlobalChat` instance
     /// @param plugin The main plugin instance to register listeners to
     /// @param ignore The [Ignore] instance
     public GlobalChat(JavaPlugin plugin, Ignore ignore) {

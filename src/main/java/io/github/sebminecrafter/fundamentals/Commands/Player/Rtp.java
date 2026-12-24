@@ -175,7 +175,7 @@ public class Rtp implements FundamentalCommand {
     /// @param range       the maximum distance from the origin
     /// @param noGo        the minimum distance from the origin
     /// @param maxAttempts the maximum number of candidate locations to check
-    /// @return a future completed with a safe location, or {@code null} if none
+    /// @return a future completed with a safe location, or `null` if none
     ///         is found
     private CompletableFuture<Location> findSafeLocationAsync(World world, int originX, int originZ,
             int range, int noGo, int maxAttempts) {
@@ -277,7 +277,7 @@ public class Rtp implements FundamentalCommand {
     /// @param world the Nether world to inspect
     /// @param x     the block X coordinate
     /// @param z     the block Z coordinate
-    /// @return the floor height, or {@code -1} if no safe floor is found
+    /// @return the floor height, or `-1` if no safe floor is found
     private int findNetherY(World world, int x, int z) {
         for (int y = 118; y > 4; y--) {
             Material mat = world.getBlockAt(x, y, z).getType();
@@ -294,7 +294,7 @@ public class Rtp implements FundamentalCommand {
 
     /// Checks whether a world is excluded by the configured world list.
     /// @param world the world to check
-    /// @return {@code true} if random teleporting is disallowed in the world
+    /// @return `true` if random teleporting is disallowed in the world
     private boolean isWorldDisallowed(World world) {
         String namespacedKey = world.getKey().toString(); // "minecraft:overworld"
         String plainName = world.getName(); // "world"

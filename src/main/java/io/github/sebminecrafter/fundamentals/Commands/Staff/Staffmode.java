@@ -45,8 +45,8 @@ public class Staffmode implements Listener, FundamentalCommand {
     /// @param sender the command sender
     /// @param args   command arguments
     /// @param label  the command label used
-    /// @return {@code false} when the argument count is invalid;
-    ///         otherwise {@code true}
+    /// @return `false` when the argument count is invalid;
+    ///         otherwise `true`
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         Player wantsToTpTo = null;

@@ -63,7 +63,7 @@ public class TeleportCountdown {
     }
 
     /// Sets whether movement cancels the countdown.
-    /// @param cancelOnMove {@code true} to cancel when the player moves
+    /// @param cancelOnMove `true` to cancel when the player moves
     /// @return this countdown
     public TeleportCountdown cancelOnMove(boolean cancelOnMove) {
         this.cancelOnMove = cancelOnMove;
@@ -71,7 +71,7 @@ public class TeleportCountdown {
     }
 
     /// Sets whether damage cancels the countdown.
-    /// @param cancelOnDamage {@code true} to cancel when the player takes damage
+    /// @param cancelOnDamage `true` to cancel when the player takes damage
     /// @return this countdown
     public TeleportCountdown cancelOnDamage(boolean cancelOnDamage) {
         this.cancelOnDamage = cancelOnDamage;
@@ -122,7 +122,7 @@ public class TeleportCountdown {
 
     /// Checks whether the player has moved too far or taken damage since the last
     /// check.
-    /// @return {@code true} if movement or damage should cancel the countdown
+    /// @return `true` if movement or damage should cancel the countdown
     private boolean hasMovedOrTookDamage() {
         Location now = player.getLocation();
         boolean moved = cancelOnMove && (now.getWorld() != startLocation.getWorld()

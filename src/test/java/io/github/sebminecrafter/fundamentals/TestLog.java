@@ -6,7 +6,7 @@ public final class TestLog {
     }
 
     /// Logs that a test is running. Call it at the start of every test.
-    /// @param test what is being tested, like `"Logging: rotates a large file"`
+    /// @param test what is being tested, like `Logging: rotates a large file`
     public static void log(String test) {
         System.out.println("Running test: '" + test + "'");
     }

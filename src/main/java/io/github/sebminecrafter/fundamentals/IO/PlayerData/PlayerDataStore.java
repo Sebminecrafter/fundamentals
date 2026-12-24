@@ -57,7 +57,7 @@ public class PlayerDataStore implements Listener {
 
     /// Saves cached data for a player to disk.
     /// @param player the UUID of the player to save
-    /// @return {@code true} if saving succeeded or there was no cached data
+    /// @return `true` if saving succeeded or there was no cached data
     public boolean save(UUID player) {
         PlayerData data = cache.get(player);
         if (data == null)

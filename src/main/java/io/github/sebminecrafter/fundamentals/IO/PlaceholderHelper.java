@@ -14,7 +14,7 @@ public class PlaceholderHelper {
     /// The map of literals (untrusted)
     private final Map<String, String> literals;
 
-    /// Creates a new {@code PlaceholderHelper} instance
+    /// Creates a new `PlaceholderHelper` instance
     public PlaceholderHelper() {
         replace = new HashMap<>();
         literals = new HashMap<>();

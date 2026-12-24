@@ -23,7 +23,7 @@ public class FundamentalSounds {
 
     /// Plays `sound` (like `entity.player.teleport`) to the player. A blank sound plays nothing.
     /// @param receiver The [Player] to receive the sound
-    /// @param sound The sound key to play (e.g. `"block.note_block.bass"`)
+    /// @param sound The sound key to play (e.g. `block.note_block.bass`)
     /// @param volume The volume of the sound (e.g. `1.0f`)
     /// @param pitch The pitch of the sound (e.g. `1.0f`)
     public static void tryPlaySound(Player receiver, String sound, float volume, float pitch) {

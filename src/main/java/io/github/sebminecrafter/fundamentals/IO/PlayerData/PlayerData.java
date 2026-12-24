@@ -62,25 +62,25 @@ public final class PlayerData {
 
     // Toggles
     /// Enables or disables automatic teleport acceptance.
-    /// @param value {@code true} to enable automatic acceptance
+    /// @param value `true` to enable automatic acceptance
     public synchronized void setTpAuto(boolean value) {
         tpAuto = value;
     }
 
     /// Enables or disables incoming teleport requests.
-    /// @param value {@code true} to allow teleport requests
+    /// @param value `true` to allow teleport requests
     public synchronized void setTpToggle(boolean value) {
         tpToggle = value;
     }
 
     /// Enables or disables incoming private messages.
-    /// @param value {@code true} to allow private messages
+    /// @param value `true` to allow private messages
     public synchronized void setMsgToggle(boolean value) {
         msgToggle = value;
     }
 
     /// Sets whether the player is muted.
-    /// @param muted {@code true} to mark the player as muted
+    /// @param muted `true` to mark the player as muted
     public synchronized void setMuted(boolean muted) {
         isMuted = muted;
     }
@@ -119,7 +119,7 @@ public final class PlayerData {
 
     /// Checks whether this player ignores another player.
     /// @param other the UUID of the player to check
-    /// @return {@code true} if the player is ignoring {@code other}
+    /// @return `true` if the player is ignoring `other`
     public synchronized boolean isIgnoring(UUID other) {
         return ignored != null && ignored.contains(other);
     }

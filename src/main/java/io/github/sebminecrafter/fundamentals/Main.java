@@ -21,6 +21,8 @@ import org.bstats.bukkit.Metrics;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.logging.Logger;
+
 /// The main instance for Fundamentals
 public final class Main extends JavaPlugin {
     /// Plugin ID for bStats
@@ -53,16 +55,19 @@ public final class Main extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        Logger tempLogger = getLogger();
         // Startup message
-        getLogger().info("====================");
-        getLogger().info("Fundamentals");
-        getLogger().info("by Sebminecrafter");
-        getLogger().info("version " + getDescription().getVersion());
-        getLogger().info("====================");
+        tempLogger.info("""
+                Starting Fundamentals...
+                ====================
+                Fundamentals
+                 by Sebminecrafter
+                version VER
+                ====================""".replace("VER", getDescription().getVersion()));
 
         // Create folder if it doesn't exist
         if (getDataFolder().mkdirs()) {
-            getLogger().info("Plugin folder created.");
+            tempLogger.info("Plugin folder created.");
         }
 
         // Create objects
@@ -137,12 +142,12 @@ public final class Main extends JavaPlugin {
         if (offlinePlayerCache != null) offlinePlayerCache.close();
 
         if (logger != null) {
-            if (lang != null) logger.log(lang.getKey("stopped"));
             // Close logger
             logger.closeFileHandler();
+            if (lang != null) logger.log(lang.getKey("stopped"));
         }
 
-        // Null statics
+        // Null statics, tells GC to clear them
         logger = null;
         lang = null;
         config = null;

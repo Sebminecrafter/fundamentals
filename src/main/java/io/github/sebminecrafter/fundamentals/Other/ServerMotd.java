@@ -60,7 +60,7 @@ public class ServerMotd implements Listener {
 
         /// Gets the formatted value, refreshing it when the raw value changes.
         /// @param raw the unformatted configuration value
-        /// @return the formatted value, or {@code null} when the input is {@code null}
+        /// @return the formatted value, or `null` when the input is `null`
         String get(String raw) {
             Entry current = entry;
             if (current == null || !Objects.equals(current.raw(), raw)) {

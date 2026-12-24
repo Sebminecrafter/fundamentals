@@ -156,7 +156,7 @@ public class Tpa implements FundamentalCommand, Listener {
 
     /// Checks the player's teleport-request cooldown and sends its remaining time.
     /// @param player the player to check
-    /// @return {@code true} when the player is still on cooldown
+    /// @return `true` when the player is still on cooldown
     private boolean onCooldown(Player player) {
         int cooldown = config.getInt("tpa.cooldown");
         long remaining = Cooldowns.remainingSeconds("tpa", player.getUniqueId(), cooldown);
@@ -330,7 +330,7 @@ public class Tpa implements FundamentalCommand, Listener {
     /// Finds the key associated with a value in a UUID map.
     /// @param map   the map to search
     /// @param value the value to find
-    /// @return the matching key, or {@code null} if there is no match
+    /// @return the matching key, or `null` if there is no match
     private UUID findKeyByValue(HashMap<UUID, UUID> map, UUID value) {
         for (Map.Entry<UUID, UUID> entry : map.entrySet()) {
             if (entry.getValue().equals(value))
