@@ -478,6 +478,17 @@ staffcmds:
     staff: "&5Teleported you to spawn in &e%world%"
     log: "%player% teleported to spawn of world %world%."
 
+  # Vanish command, can use %player% and %target%
+  vanish:
+    enable:
+      self: "&5You are now invisible to others"
+      other: "&e&l%target%&5 is now invisible"
+      log: "%player% vanished %target%"
+    disable:
+      self: "&5You are now visible to others"
+      other: "&e&l%target%&5 is now visible"
+      log: "%player% un-vanished %target%"
+
 # Extra messages
 msgs:
   playeronly: "&cThis command can only be run by a player."
