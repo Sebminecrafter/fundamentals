@@ -7,7 +7,7 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 /// The configuration for messages for Fundamentals
 public class Lang {
     /// The main plugin instance
-    private final JavaPlugin plugin;
+    private final Plugin plugin;
     /// The [MiniMessage] instance for parsing colors
     private final MiniMessage miniMessage;
     /// The [LegacyComponentSerializer] instance for serializing colors
@@ -34,7 +34,7 @@ public class Lang {
 
     /// Creates a new `Lang` instance
     /// @param plugin The main plugin instance
-    public Lang(JavaPlugin plugin) {
+    public Lang(Plugin plugin) {
         this.plugin = plugin;
         loadConfig();
         this.miniMessage = MiniMessage.miniMessage(MiniMessage.Preset.NON_INTERACTABLE);

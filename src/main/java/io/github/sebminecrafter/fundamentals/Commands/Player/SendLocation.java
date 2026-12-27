@@ -30,7 +30,7 @@ public class SendLocation implements FundamentalCommand {
         if (args.length != 1) {
             return false;
         }
-        Player target = Bukkit.getPlayer(args[0]);
+        Player target = Bukkit.getPlayerExact(args[0]);
         if (target == null) {
             Commands.safeSend(sender, lang.getKey("msgs.offline"));
             return true;

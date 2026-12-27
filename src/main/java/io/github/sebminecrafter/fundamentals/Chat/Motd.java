@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
@@ -17,7 +17,7 @@ import static io.github.sebminecrafter.fundamentals.Main.lang;
 public class Motd implements Listener {
     /// Creates a new `Motd` instance and registers listeners
     /// @param plugin The main plugin instance
-    public Motd(JavaPlugin plugin) {
+    public Motd(Plugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 

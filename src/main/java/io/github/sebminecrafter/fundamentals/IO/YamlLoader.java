@@ -3,7 +3,7 @@ package io.github.sebminecrafter.fundamentals.IO;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.io.File;
 import java.io.IOException;
@@ -30,7 +30,7 @@ public final class YamlLoader {
     /// @param resourceName the configuration resource name
     /// @return the loaded configuration or a defaults-only fallback after a
     ///         parse error
-    public static YamlConfiguration load(JavaPlugin plugin, Logging logger, String resourceName) {
+    public static YamlConfiguration load(Plugin plugin, Logging logger, String resourceName) {
         File file = new File(plugin.getDataFolder() + File.separator + resourceName);
 
         if (!file.exists()) {
@@ -116,7 +116,7 @@ public final class YamlLoader {
     /// @param logger       the logger for resource-loading errors
     /// @param resourceName the resource name to load
     /// @return the default configuration, or `null` when it cannot be loaded
-    private static YamlConfiguration loadDefaults(JavaPlugin plugin, Logging logger, String resourceName) {
+    private static YamlConfiguration loadDefaults(Plugin plugin, Logging logger, String resourceName) {
         try (InputStream stream = plugin.getResource(resourceName)) {
             if (stream == null) {
                 logger.log(Level.SEVERE, "Default " + resourceName + " is missing from the plugin jar!");

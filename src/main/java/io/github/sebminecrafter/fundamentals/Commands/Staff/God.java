@@ -12,7 +12,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -29,7 +29,7 @@ public class God implements FundamentalCommand, Listener {
 
     /// Creates a new `/god` command handler.
     /// @param plugin the plugin instance
-    public God(JavaPlugin plugin) {
+    public God(Plugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 

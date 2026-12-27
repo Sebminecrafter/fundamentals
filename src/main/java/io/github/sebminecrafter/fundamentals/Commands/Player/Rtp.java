@@ -14,7 +14,7 @@ import org.bukkit.World;
 import org.bukkit.WorldBorder;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -29,7 +29,7 @@ import static io.github.sebminecrafter.fundamentals.Main.*;
 /// Handles the Fundamentals `/rtp` command.
 public class Rtp implements FundamentalCommand {
     /// Plugin instance used to schedule the location search and teleport countdown.
-    private final JavaPlugin plugin;
+    private final Plugin plugin;
     /// Aliases for the built-in dimension names.
     private static final Map<String, String> DIMENSION_ALIASES = new LinkedHashMap<>();
 
@@ -61,7 +61,7 @@ public class Rtp implements FundamentalCommand {
 
     /// Creates a new `/rtp` command handler.
     /// @param plugin the plugin instance
-    public Rtp(JavaPlugin plugin) {
+    public Rtp(Plugin plugin) {
         this.plugin = plugin;
     }
 

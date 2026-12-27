@@ -18,7 +18,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.util.Collections;
 import java.util.EnumSet;
@@ -44,7 +44,7 @@ public class Back implements FundamentalCommand, Listener {
     /// Creates a new instance of the `/back` command
     /// and its listeners
     /// @param plugin The plugin instance to register events to
-    public Back(JavaPlugin plugin) {
+    public Back(Plugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
         logger.log("Registered events for /back");
     }

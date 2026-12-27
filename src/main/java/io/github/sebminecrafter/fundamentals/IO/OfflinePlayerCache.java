@@ -8,7 +8,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.IllegalPluginAccessException;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.io.File;
@@ -31,7 +31,7 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
     /// The user cache file (Bukkit usercache.json)
     private final File userCacheFile;
     /// The main plugin instance
-    private final JavaPlugin plugin;
+    private final Plugin plugin;
     /// Cache map keeps track of recently queried offline players
     private volatile Map<String, UUID> cache = Map.of();
     /// Lock on usercache.json
@@ -43,7 +43,7 @@ public class OfflinePlayerCache implements Listener, AutoCloseable {
 
     /// Creates a new instance of OfflinePlayerCache and registers listeners
     /// @param plugin The main plugin instance
-    public OfflinePlayerCache(JavaPlugin plugin) {
+    public OfflinePlayerCache(Plugin plugin) {
         this.plugin = plugin;
         this.userCacheFile = new File(Bukkit.getWorldContainer(), "usercache.json");
 

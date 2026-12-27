@@ -7,7 +7,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import static io.github.sebminecrafter.fundamentals.Main.lang;
 
@@ -15,7 +15,7 @@ import static io.github.sebminecrafter.fundamentals.Main.lang;
 public class JoinsAndLeaves implements Listener {
     /// Creates and registers listeners for custom joins/leaves
     /// @param plugin The main plugin instance
-    public JoinsAndLeaves(JavaPlugin plugin) {
+    public JoinsAndLeaves(Plugin plugin) {
         // Register events
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }

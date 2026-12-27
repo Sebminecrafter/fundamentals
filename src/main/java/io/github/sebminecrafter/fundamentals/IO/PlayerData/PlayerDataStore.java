@@ -9,7 +9,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -40,7 +40,7 @@ public class PlayerDataStore implements Listener {
     /// Creates the player-data directory and registers join/quit listeners.
     /// @param plugin the plugin instance
     /// @throws IOException if the player-data directory cannot be created
-    public PlayerDataStore(JavaPlugin plugin) throws IOException {
+    public PlayerDataStore(Plugin plugin) throws IOException {
         this.folder = plugin.getDataFolder().toPath().resolve("playerdata");
         Files.createDirectories(folder);
         Bukkit.getPluginManager().registerEvents(this, plugin);

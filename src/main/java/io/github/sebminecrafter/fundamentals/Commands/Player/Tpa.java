@@ -13,7 +13,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
@@ -38,7 +38,7 @@ public class Tpa implements FundamentalCommand, Listener {
     /// Creates a new `/tpa` command handler.
     /// @param plugin the plugin instance
     /// @param ignore the ignore dependency
-    public Tpa(JavaPlugin plugin, Ignore ignore) {
+    public Tpa(Plugin plugin, Ignore ignore) {
         this.tparequests = new HashMap<>();
         this.tpahererequests = new HashMap<>();
         this.tpatasks = new HashMap<>();

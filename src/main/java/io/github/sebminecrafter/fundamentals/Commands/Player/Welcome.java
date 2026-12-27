@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -32,7 +32,7 @@ public class Welcome implements FundamentalCommand, Listener {
 
     /// Creates a new `/welcome` command handler.
     /// @param plugin the plugin instance
-    public Welcome(JavaPlugin plugin) {
+    public Welcome(Plugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 

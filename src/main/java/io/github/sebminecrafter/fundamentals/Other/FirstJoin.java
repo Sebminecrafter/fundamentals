@@ -5,7 +5,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.util.HashSet;
 import java.util.List;
@@ -22,7 +22,7 @@ public class FirstJoin implements Listener {
 
     /// Creates a new instance and registers events for first join commands
     /// @param plugin The main plugin instance
-    public FirstJoin(JavaPlugin plugin) {
+    public FirstJoin(Plugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
         logger.log("Registered events for first join commands");
     }

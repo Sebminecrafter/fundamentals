@@ -12,7 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerGameModeChangeEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -32,11 +32,11 @@ public class Staffmode implements Listener, FundamentalCommand {
     /// Locations to restore when staff mode ends.
     private final Map<UUID, Location> savedLocations = new HashMap<>();
     /// Plugin instance used to find online players during cleanup.
-    private final JavaPlugin plugin;
+    private final Plugin plugin;
 
     /// Creates the command handler and registers its listeners.
     /// @param plugin the plugin instance
-    public Staffmode(JavaPlugin plugin) {
+    public Staffmode(Plugin plugin) {
         this.plugin = plugin;
         Bukkit.getServer().getPluginManager().registerEvents(this, plugin);
     }

@@ -8,7 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.server.ServerCommandEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
@@ -29,7 +29,7 @@ public class OpChecker implements Listener {
     /// Creates the checker, registers event listeners, and starts periodic checks.
     /// @param plugin the plugin instance used to register listeners and
     ///               schedule checks
-    public OpChecker(JavaPlugin plugin) {
+    public OpChecker(Plugin plugin) {
         this.opStatus = new HashMap<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
             opStatus.put(player.getUniqueId(), player.isOp());

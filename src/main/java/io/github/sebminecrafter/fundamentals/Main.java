@@ -59,11 +59,11 @@ public final class Main extends JavaPlugin {
         // Startup message
         tempLogger.info("""
                 Starting Fundamentals...
-                ====================
-                Fundamentals
-                 by Sebminecrafter
-                version VER
-                ====================""".replace("VER", getDescription().getVersion()));
+                 ==============================
+                  Fundamentals
+                   by Sebminecrafter
+                  version VER
+                 ==============================""".replace("VER", getDescription().getVersion()));
 
         // Create folder if it doesn't exist
         if (getDataFolder().mkdirs()) {

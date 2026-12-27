@@ -13,7 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
@@ -31,7 +31,7 @@ public class Freeze implements FundamentalCommand, Listener {
 
     /// Creates a new `/freeze` command handler.
     /// @param plugin the main plugin instance
-    public Freeze(JavaPlugin plugin) {
+    public Freeze(Plugin plugin) {
         this.frozenPlayers = new HashMap<>();
 
         Bukkit.getPluginManager().registerEvents(this, plugin);

@@ -2,7 +2,7 @@ package io.github.sebminecrafter.fundamentals.IO;
 
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.io.File;
 import java.io.IOException;
@@ -22,11 +22,11 @@ public class Config {
     /// The config [File] instance
     private final File file;
     /// The main plugin instance
-    private final JavaPlugin plugin;
+    private final Plugin plugin;
 
     /// Creates a new config instance and loads it.
     /// @param plugin The main plugin instance
-    public Config(JavaPlugin plugin) {
+    public Config(Plugin plugin) {
         this.file = new File(plugin.getDataFolder() + File.separator + "config.yml");
         this.plugin = plugin;
         loadConfig();

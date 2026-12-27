@@ -5,7 +5,7 @@ import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.IO.BookLoader;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.io.*;
 import java.util.List;
@@ -19,7 +19,7 @@ public class Rules implements FundamentalCommand {
 
     /// Creates a new `/rules` command handler.
     /// @param plugin the plugin instance
-    public Rules(JavaPlugin plugin) {
+    public Rules(Plugin plugin) {
         File rulesFile = new File(plugin.getDataFolder(), "rules.txt");
         if (!rulesFile.exists()) plugin.saveResource("rules.txt", false);
 

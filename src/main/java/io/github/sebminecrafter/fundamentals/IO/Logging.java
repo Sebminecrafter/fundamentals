@@ -1,6 +1,6 @@
 package io.github.sebminecrafter.fundamentals.IO;
 
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NonNull;
 
 import java.io.File;
@@ -26,7 +26,7 @@ public class Logging {
 
     /// Creates a new Logging instance
     /// @param plugin The main plugin instance
-    public Logging(@NonNull JavaPlugin plugin) {
+    public Logging(@NonNull Plugin plugin) {
         logger = plugin.getLogger();
         secondaryLogger = Logger.getLogger("Fundamentals Logger");
         // This logger is only for the log file, the console already gets the message

@@ -11,7 +11,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.util.List;
 import java.util.Set;
@@ -35,7 +35,7 @@ public class Staffchat implements FundamentalCommand, Listener {
 
     /// Creates a new `/staffchat` command handler.
     /// @param plugin the plugin instance
-    public Staffchat(JavaPlugin plugin) {
+    public Staffchat(Plugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 

@@ -33,7 +33,8 @@ None currently in development
 
 - [X] `/mute <player> [time]` mute a player
 - [ ] `/tempban <player> <time> [reason]` tempban player
-- [ ] `/vanish` to become invisible to other players
+- [X] `/vanish` to become invisible to other players
+- [ ] `/fakeleave` and `/fakejoin`
 
 ### General features
 

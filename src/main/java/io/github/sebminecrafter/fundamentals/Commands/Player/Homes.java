@@ -18,7 +18,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -36,7 +36,7 @@ public class Homes implements FundamentalCommand, Listener {
 
     /// Creates a new `/homes` command handler.
     /// @param plugin the plugin instance
-    public Homes(JavaPlugin plugin) {
+    public Homes(Plugin plugin) {
         Path folder = Path.of(plugin.getDataFolder().toString(), "homes");
 
         try {

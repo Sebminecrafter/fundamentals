@@ -10,7 +10,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
-import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -27,7 +27,7 @@ public class Pausechat implements FundamentalCommand, Listener {
 
     /// Creates a new `/pausechat` command handler.
     /// @param plugin the plugin instance
-    public Pausechat(JavaPlugin plugin) {
+    public Pausechat(Plugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
