@@ -23,7 +23,7 @@ Each specific category is ordered from easiest to implement to hardest to implem
 
 ### Player features/commands
 
-- [ ] `/trade` to trade between players - Feedback wanted
+None currently in development
 
 ### Privileged Commands
 
@@ -40,13 +40,19 @@ None currently in development
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.
 - [X] Nicknames (`/nick`, `/realname`, etc.)
-- [ ] Kits? - Feedback wanted
 - [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)
-- [ ] Simple custom commands system - Feedback wanted
-- [ ] Mail commands + system
 - [ ] Teams (`/faction`(s) or `/group`(s))
 - [ ] Offline invsee/ecsee (hard to implement because of nbt data storage)
 - [ ] Vanish should hide player from tab-complete
+
+### Feedback wanted
+
+I would like feedback on these features, whether they should be added or not, etc.
+
+- [ ] Simple custom commands system
+- [ ] Mail commands + system
+- [ ] `/trade` to trade between players
+- [ ] Kits?
 
 ## Known Bugs (latest dev build)
 
