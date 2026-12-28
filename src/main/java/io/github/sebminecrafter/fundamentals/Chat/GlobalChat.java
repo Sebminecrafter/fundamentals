@@ -51,7 +51,7 @@ public class GlobalChat implements Listener {
 
     /// Handles chat events
     /// @param event The [AsyncPlayerChatEvent]
-    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.NORMAL)
     public void onChat(AsyncPlayerChatEvent event) {
         if (!config.isEnabled("chat.globalchat")) return;
 
@@ -120,6 +120,11 @@ public class GlobalChat implements Listener {
     /// @return whether the message is not allowed to be sent
     ///         (`true` - don't send, `false` - do send)
     public boolean notAllowed(String message, Player player) {
+        if (playerDataStore.get(player.getUniqueId()).isMuted()) {
+            Commands.safeSend(player, lang.getKey("msgs.muted"));
+            return true;
+        }
+
         Matcher matcher;
 
         matcher = urlRegex.matcher(message);

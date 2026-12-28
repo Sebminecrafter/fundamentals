@@ -212,7 +212,7 @@ commands:
     aliases: [ ]
   mute:
     description: "Mute a player"
-    usage: "Usage: /<command> <player> [time]"
+    usage: "Usage: /<command> <player>"
     permission: fundamentals.staff.mute
     aliases: [ ]
   tempban:

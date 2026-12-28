@@ -31,7 +31,6 @@ None currently in development
 
 ### Staff features/commands
 
-- [X] `/mute <player>` mute a player
 - [ ] `/tempban <player> <time> [reason]` to temporarily ban player
 - [ ] `/tempmute <player> <time>` to temporarily mute a player
 - [ ] `/fakeleave` and `/fakejoin`

@@ -57,6 +57,10 @@ public class Msg implements FundamentalCommand, Listener {
         if (args.length < 2) {
             return false;
         }
+        if (playerDataStore.get(player.getUniqueId()).isMuted()) {
+            Commands.safeSend(player, lang.getKey("msgs.muted"));
+            return true;
+        }
         StringBuilder message = new StringBuilder();
         for (int i=1;i<args.length;i++) {
             message.append(args[i]);

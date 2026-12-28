@@ -56,8 +56,7 @@ public class Pausechat implements FundamentalCommand, Listener {
         return true;
     }
 
-    // Lowest so that the chat is canceled before global chat and other plugins
-    // handle it
+    // Lowest so that the chat is canceled before global chat and other plugins handle it
     /// Cancels public chat while the pause is active, except for players with
     /// bypass permission.
     /// @param event the asynchronous chat event

@@ -489,6 +489,15 @@ staffcmds:
       other: "&e&l%target%&5 is now visible"
       log: "%player% un-vanished %target%"
 
+  # Mute command, can use %player% and %victim%
+  mute:
+    mute:
+      staff: "&5Muted &e&l%victim%&5!"
+      log: "%player% muted %victim%"
+    unmute:
+      staff: "&5Unmuted &e&l%victim%&5!"
+      log: "%player% unmuted %victim%"
+
 # Extra messages
 msgs:
   playeronly: "&cThis command can only be run by a player."
@@ -507,6 +516,7 @@ msgs:
   noperms: "&cYou don't have permission to do that."
   nullmeta: "&cThis item has invalid metadata, sorry!"
   no-item: "&cYou need to hold an item!"
+  muted: "&cYou are muted!"
 
 # Message of the day (sent to a player when they join)
 # Can use %player% and %time% placeholders
