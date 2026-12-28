@@ -50,7 +50,7 @@ public class Vanish implements FundamentalCommand, Listener {
             return true;
         }
 
-        boolean other = !target.equals(sender);
+        String key = target.equals(sender) ? "self" : "other";
 
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", sender.getName());
@@ -61,14 +61,14 @@ public class Vanish implements FundamentalCommand, Listener {
             for (Player player : Bukkit.getOnlinePlayers()) {
                 player.showPlayer(plugin, target);
             }
-            Commands.safeSend(sender, lang.getKey("staffcmds.vanish.disable." + (other ? "other" : "self"), helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.vanish.disable." + key, helper.getReplace()));
             logger.log(lang.getKey("staffcmds.vanish.disable.log", helper.getReplace()));
         } else {
             vanishedPlayers.add(target.getUniqueId());
             for (Player player : Bukkit.getOnlinePlayers()) {
                 player.hidePlayer(plugin, target);
             }
-            Commands.safeSend(sender, lang.getKey("staffcmds.vanish.enable." + (other ? "other" : "self"), helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.vanish.enable." + key, helper.getReplace()));
             logger.log(lang.getKey("staffcmds.vanish.enable.log", helper.getReplace()));
         }
 
