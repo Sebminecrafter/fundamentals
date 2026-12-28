@@ -31,9 +31,9 @@ None currently in development
 
 ### Staff features/commands
 
-- [X] `/mute <player> [time]` mute a player
-- [ ] `/tempban <player> <time> [reason]` tempban player
-- [X] `/vanish` to become invisible to other players
+- [X] `/mute <player>` mute a player
+- [ ] `/tempban <player> <time> [reason]` to temporarily ban player
+- [ ] `/tempmute <player> <time>` to temporarily mute a player
 - [ ] `/fakeleave` and `/fakejoin`
 
 ### General features
@@ -47,6 +47,7 @@ None currently in development
 - [ ] Mail commands + system
 - [ ] Teams (`/faction`(s) or `/group`(s))
 - [ ] Offline invsee/ecsee (hard to implement because of nbt data storage)
+- [ ] Vanish should hide player from tab-complete
 
 ## Known Bugs (latest dev build)
 
