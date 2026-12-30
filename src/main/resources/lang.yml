@@ -203,11 +203,14 @@ cmds:
   # Playtime command, can use %player%, %seconds%, %hours%, %minutes%, %days% (meant to be used together)
   # %total-seconds%, %total-minutes%, %total-hours% can be used at the end if you want to stop at a different unit
   # e.g. hours instead of days would be: %total-hours%h %minutes%m %seconds%s
+  # placeholder for %playtime% is used to prevent repeating the same format for multiple keys
   playtime:
     # When used on self (/playtime)
-    self: "&5Your playtime is &e%days%d %hours%h %minutes%m %seconds%s"
+    self: "&5Your playtime is &e%playtime%"
     # When used on another player (/playtime player)
-    other: "&d%player%&5's playtime is &e%days%d %hours%h %minutes%m %seconds%s"
+    other: "&d%player%&5's playtime is &e%playtime%"
+    # Placeholder for playtime in above and PAPI placeholder
+    placeholder: "%days%d %hours%h %minutes%m %seconds%s"
 
   # HelpOp command, can use %player% and %message%
   helpop: "&5[&dHelpOp&5] &b%player% >> %message%"
@@ -223,9 +226,23 @@ cmds:
     disable: "&5TpAuto is now off."
     received: "&5TpAuto accepted tp request!"
 
+  # TpToggle command, turns tp requests on/off
   tptoggle:
     enable: "&5Teleport requests are now enabled."
     disable: "&5Teleport requests are now disabled."
+
+  # Nickname command, can use %nickname% and %player%
+  nick:
+    player: "&5Changed nickname to &e%nickname%"
+    log: "%player%'s nickname was changed to %nickname%"
+  # Unnick command (removes nickname), can use %player%
+  unnick:
+    player: "&5Removed nickname"
+    log: "%player%'s nickname was removed."
+  # Realname command, can use %players% and %name%
+  realname:
+    success: "&5Players with the nickname '%name%': &e%players%"
+    fail: "&cNo players with that nickname"
 
 # Staff commands
 # Placeholders: %player%, and sometimes %victim% (Player might show up as "CONSOLE" in some cases)

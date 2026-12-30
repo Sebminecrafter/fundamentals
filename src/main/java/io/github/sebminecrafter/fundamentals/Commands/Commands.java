@@ -96,6 +96,9 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("msgtoggle", new MsgToggle());
         commands.put("tptoggle", new TpToggle());
         commands.put("tpauto", new TpAuto());
+        commands.put("nick", new Nick(plugin, Main.chat));
+        commands.put("unnick", new Unnick());
+        commands.put("realname", new Realname());
 
         // Privileged commands
         commands.put("workbench", new Workbench());

@@ -352,10 +352,15 @@ commands:
     permission: fundamentals.player.info
     aliases: [ ]
   nick:
-    description: "Set or remove a nickname"
-    usage: "Usage: /<command> [player] [nickname]"
-    permission: fundamentals.player.nick
-    aliases: [ ]
+    description: "Set a nickname"
+    usage: "Usage: /<command> <nickname> [player]"
+    permission: fundamentals.player.nick # staff perm: fundamentals.staff.nick-other
+    aliases: [ 'nickname' ]
+  unnick:
+    description: "Remove a nickname"
+    usage: "Usage: /<command> [player]"
+    permission: fundamentals.player.nick # staff perm: fundamentals.staff.nick-other
+    aliases: [ 'removenick', 'rmnick' ]
   realname:
     description: "Get a player's real name from a nickname"
     usage: "Usage: /<command> <nickname>"
@@ -452,6 +457,8 @@ permissions:
         description: "Rename an item"
       fundamentals.staff.more:
         description: "Get a full stack of an item"
+      fundamentals.staff.nick-other:
+        description: "Set or remove another player's nickname"
       fundamentals.staff.skull:
         description: "Get a player's skull"
       fundamentals.staff.getpos:
@@ -572,7 +579,7 @@ permissions:
       fundamentals.player.info:
         description: "View server information"
       fundamentals.player.nick:
-        description: "Set or clear a nickname"
+        description: "Set or remove your own nickname"
       fundamentals.player.realname:
         description: "Find a player's real name"
       fundamentals.player.chat.colors:

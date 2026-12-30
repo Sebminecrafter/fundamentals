@@ -42,7 +42,8 @@ enabled:
     afk: true # Mark yourself as AFK
     motd: true # Show the server MOTD
     info: true # Show server information
-    nick: true # Set or clear a nickname
+    nick: true # Set a nickname
+    unnick: true # Clear a nickname
     realname: true # Find a player's real name
     exit: true # Exit the game (kicks player that runs it or stops server if run by console)
 
@@ -242,6 +243,13 @@ motd:
 first-join-commands:
   - "/say %player% joined!"
   - "give %player% diamond"
+
+nick:
+  # Whether to change the name to follow the nickname in these areas
+  tab-list: true # Changes the name on the tab list
+  display: true # Changes the name in chat and some plugins
+  # The prefix to add before a nickname, can be blank
+  prefix: "~"
 
 # Do not change, used for updates
 version: 1
