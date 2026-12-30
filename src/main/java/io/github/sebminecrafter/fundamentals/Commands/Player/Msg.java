@@ -1,5 +1,6 @@
 package io.github.sebminecrafter.fundamentals.Commands.Player;
 
+import io.github.sebminecrafter.fundamentals.Chat.GlobalChat;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.Commands.Staff.Socialspy;
@@ -91,12 +92,13 @@ public class Msg implements FundamentalCommand, Listener {
         lastMessaged.put(receiver.getUniqueId(), player.getUniqueId());
         lastMessaged.put(player.getUniqueId(), receiver.getUniqueId());
 
-        Map<String, String> literals = Map.of("msg", Main.chat.formatPlayerText(player, message.toString().strip()));
-        Commands.safeSend(receiver, lang.getKey("cmds.msg.receive", helper, literals));
-        Commands.safeSend(sender, lang.getKey("cmds.msg.send", helper, literals));
-        logger.log(lang.getKey("cmds.msg.log", helper, literals));
+        helper.addLiteral("msg", GlobalChat.formatPlayerText(player, message.toString().strip()));
+
+        Commands.safeSend(receiver, lang.getKey("cmds.msg.receive", helper));
+        Commands.safeSend(sender, lang.getKey("cmds.msg.send", helper));
+        logger.log(lang.getKey("cmds.msg.log", helper));
         FundamentalSounds.tPSFCSimpler(receiver, "sounds.msg");
-        socialspy.sendToSpyingPlayers(lang.getKey("staffcmds.socialspy.msg", helper, literals));
+        socialspy.sendToSpyingPlayers(lang.getKey("staffcmds.socialspy.msg", helper));
         return true;
     }
 

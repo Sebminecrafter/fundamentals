@@ -77,7 +77,7 @@ public class GlobalChat implements Listener {
     /// @param player The player who sent the message
     /// @param message The message text
     /// @return The formatted message, as a [String]
-    public String formatPlayerText(Player player, String message) {
+    public static String formatPlayerText(Player player, String message) {
         String text;
         if (canUseColors(player)) {
             text = lang.formatColors(message);
@@ -104,7 +104,7 @@ public class GlobalChat implements Listener {
     /// Checks if a player is allowed to use colors
     /// @param player The player to check
     /// @return whether the given player is allowed to use colors in chat
-    private boolean canUseColors(Player player) {
+    private static boolean canUseColors(Player player) {
         // Colors allowed at all?
         if (!config.isEnabled("chat.colors")) return false;
         // Need a perm for it?
