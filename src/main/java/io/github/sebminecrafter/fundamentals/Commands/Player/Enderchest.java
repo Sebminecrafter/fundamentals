@@ -29,9 +29,9 @@ public class Enderchest implements FundamentalCommand {
         Player target;
         if (args.length == 0) {
             PlaceholderHelper helper = new PlaceholderHelper();
-            helper.add("player", p.getName());
-            logger.log(lang.getKey("staffcmds.enderchest.log.player", helper.getReplace()));
-            Commands.safeSend(p, lang.getKey("staffcmds.enderchest.message.player", helper.getReplace()));
+            helper.addLiteral("player", p.getName());
+            logger.log(lang.getKey("staffcmds.enderchest.log.player", helper));
+            Commands.safeSend(p, lang.getKey("staffcmds.enderchest.message.player", helper));
             target = p;
         } else {
             if (p.hasPermission("fundamentals.staff.enderchest")) {
@@ -41,10 +41,10 @@ public class Enderchest implements FundamentalCommand {
                     return true;
                 }
                 PlaceholderHelper helper = new PlaceholderHelper();
-                helper.add("player", p.getName());
-                helper.add("other", target.getName());
-                logger.log(lang.getKey("staffcmds.enderchest.log.staff", helper.getReplace()));
-                Commands.safeSend(p, lang.getKey("staffcmds.enderchest.message.staff", helper.getReplace()));
+                helper.addLiteral("player", p.getName());
+                helper.addLiteral("other", target.getName());
+                logger.log(lang.getKey("staffcmds.enderchest.log.staff", helper));
+                Commands.safeSend(p, lang.getKey("staffcmds.enderchest.message.staff", helper));
             } else {
                 Commands.safeSend(p, lang.getKey("msgs.noperms"));
                 return true;

@@ -39,8 +39,8 @@ public class Bottom implements FundamentalCommand {
         Location startLocation = target.getLocation().clone();
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("target", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("target", target.getName());
 
         Block block = null;
 
@@ -56,7 +56,7 @@ public class Bottom implements FundamentalCommand {
         }
 
         if (block == null) {
-            Commands.safeSend(sender, lang.getKey("staffcmds.bottom.fail", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.bottom.fail", helper));
             return true;
         }
 
@@ -65,8 +65,8 @@ public class Bottom implements FundamentalCommand {
         helper.add("z", Integer.toString(block.getZ()));
 
         target.teleport(block.getLocation());
-        logger.log(lang.getKey("staffcmds.bottom.log", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.bottom.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.bottom.log", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.bottom.staff", helper));
         return true;
     }
 }

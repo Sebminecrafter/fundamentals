@@ -88,7 +88,7 @@ public class Warps implements FundamentalCommand {
                 if (remaining > 0) {
                     PlaceholderHelper cooldownHelper = new PlaceholderHelper();
                     cooldownHelper.add("secs", Long.toString(remaining));
-                    Commands.safeSend(player, lang.getKey("msgs.cooldown", cooldownHelper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("msgs.cooldown", cooldownHelper));
                     return true;
                 }
                 Warp warp = warps.get(args[0]);
@@ -145,7 +145,7 @@ public class Warps implements FundamentalCommand {
                             ), player.getUniqueId()));
                     saveWarps();
                     Commands.safeSend(player, lang.getKey("cmds.warp.set", helper));
-                    helper.add("player", player.getName());
+                    helper.addLiteral("player", player.getName());
                     logger.log(lang.getKey("cmds.warp.setlog", helper));
                 }
             }
@@ -165,7 +165,7 @@ public class Warps implements FundamentalCommand {
                     warps.remove(args[0]);
                     saveWarps();
                     Commands.safeSend(player, lang.getKey("cmds.warp.deleted", helper));
-                    helper.add("player", player.getName());
+                    helper.addLiteral("player", player.getName());
                     logger.log(lang.getKey("cmds.warp.deletedlog", helper));
                 } else {
                     Commands.safeSend(player, lang.getKey("cmds.warp.missing", helper));
@@ -198,6 +198,6 @@ public class Warps implements FundamentalCommand {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));
         p.spigot().sendMessage(ChatMessageType.ACTION_BAR,
-                TextComponent.fromLegacy(lang.getKey("cmds.warp.countdown", countdownHelper.getReplace())));
+                TextComponent.fromLegacy(lang.getKey("cmds.warp.countdown", countdownHelper)));
     }
 }

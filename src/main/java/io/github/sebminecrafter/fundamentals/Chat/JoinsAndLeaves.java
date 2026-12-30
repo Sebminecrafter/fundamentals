@@ -27,12 +27,12 @@ public class JoinsAndLeaves implements Listener {
         Player player = event.getPlayer();
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
 
         if (player.hasPlayedBefore()) {
-            event.setJoinMessage(lang.getKey("chat.join", helper.getReplace()));
+            event.setJoinMessage(lang.getKey("chat.join", helper));
         } else {
-            event.setJoinMessage(lang.getKey("chat.firstjoin", helper.getReplace()));
+            event.setJoinMessage(lang.getKey("chat.firstjoin", helper));
         }
     }
 
@@ -43,8 +43,8 @@ public class JoinsAndLeaves implements Listener {
         Player player = event.getPlayer();
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
 
-        event.setQuitMessage(lang.getKey("chat.leave", helper.getReplace()));
+        event.setQuitMessage(lang.getKey("chat.leave", helper));
     }
 }

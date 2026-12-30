@@ -25,9 +25,9 @@ public class Suicide implements FundamentalCommand {
             return true;
         }
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
-        Commands.safeSend(player, lang.getKey("cmds.suicide.msg", helper.getReplace()));
-        logger.log(lang.getKey("cmds.suicide.log", helper.getReplace()));
+        helper.addLiteral("player", player.getName());
+        Commands.safeSend(player, lang.getKey("cmds.suicide.msg", helper));
+        logger.log(lang.getKey("cmds.suicide.log", helper));
         player.setHealth(0);
         return true;
     }

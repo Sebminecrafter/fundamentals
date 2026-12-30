@@ -54,10 +54,10 @@ public class Remove implements FundamentalCommand {
             count++;
         }
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
         helper.add("entities", Integer.toString(count));
-        logger.log(lang.getKey("staffcmds.remove.log", helper.getReplace()));
-        Commands.safeSend(player, lang.getKey("staffcmds.remove.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.remove.log", helper));
+        Commands.safeSend(player, lang.getKey("staffcmds.remove.staff", helper));
         return true;
     }
 

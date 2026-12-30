@@ -1,6 +1,6 @@
 package io.github.sebminecrafter.fundamentals.Commands.Player;
 
-import io.github.sebminecrafter.fundamentals.Chat.GlobalChat;
+import io.github.sebminecrafter.fundamentals.Chat.ChatFilter;
 import io.github.sebminecrafter.fundamentals.Commands.Commands;
 import io.github.sebminecrafter.fundamentals.Commands.FundamentalCommand;
 import io.github.sebminecrafter.fundamentals.IO.PlaceholderHelper;
@@ -15,20 +15,20 @@ import org.bukkit.plugin.Plugin;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.logging.Level;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
 /// `/nick` command sets a player's nickname
 public class Nick implements FundamentalCommand, Listener {
-    /// The chat instance for filtering nicknames
-    private final GlobalChat chat;
+    private final ChatFilter filters;
 
     /// Creates a new instance of the `/nick` command
     /// @param plugin The main plugin instance
-    /// @param globalChat the [GlobalChat] instance for filtering
-    public Nick(Plugin plugin, GlobalChat globalChat) {
+    public Nick(Plugin plugin) {
+        filters = ChatFilter.compile(config.getStringMap("enabled.chat.filters"), (filterName, error) ->
+                logger.log(Level.SEVERE, "Invalid chat filter '" + filterName + "' in enabled.chat.filters, skipping it: " + error));
         Bukkit.getPluginManager().registerEvents(this, plugin);
-        this.chat = globalChat;
     }
 
     @Override
@@ -52,19 +52,20 @@ public class Nick implements FundamentalCommand, Listener {
 
         String nickname = args[0].replaceAll("[^a-zA-Z_]", "_");
 
-        if (chat.notAllowed(nickname, player) || nickname.isBlank()) {
+        if (notAllowed(nickname) || nickname.isBlank()) {
+            Commands.safeSend(sender, lang.getKey("cmds.nick.not-allowed"));
             return true;
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
-        helper.add("nickname", nickname);
+        helper.addLiteral("player", player.getName());
+        helper.addLiteral("nickname", nickname);
 
         playerDataStore.get(player.getUniqueId()).setNickname(nickname);
         updateNickname(player);
 
-        Commands.safeSend(player, lang.getKey("cmds.nick.player", helper.getReplace()));
-        logger.log(lang.getKey("cmds.nick.log", helper.getReplace()));
+        Commands.safeSend(player, lang.getKey("cmds.nick.player", helper));
+        logger.log(lang.getKey("cmds.nick.log", helper));
 
         return true;
     }
@@ -97,5 +98,10 @@ public class Nick implements FundamentalCommand, Listener {
         if (config.getBoolean("nick.display")) player.setDisplayName(name);
         if (config.getBoolean("nick.tab-list")) player.setPlayerListName(name);
         player.setCustomName(name);
+    }
+
+    private boolean notAllowed(String name) {
+        return filters.firstMatch(name) != null
+                || filters.firstMatch(name.replace('_', ' ')) != null;
     }
 }

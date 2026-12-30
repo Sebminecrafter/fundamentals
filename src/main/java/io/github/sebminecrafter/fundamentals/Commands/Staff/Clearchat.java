@@ -40,13 +40,13 @@ public class Clearchat implements FundamentalCommand {
         }
         lines = Math.min(lines, maxLines);
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         helper.add("lines", Integer.toString(lines));
         for (int i = 0; i < lines; i++) {
             Bukkit.getOnlinePlayers().forEach(player -> player.sendMessage(""));
         }
-        logger.log(lang.getKey("staffcmds.clearchat.log", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.clearchat.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.clearchat.log", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.clearchat.staff", helper));
         return true;
     }
 

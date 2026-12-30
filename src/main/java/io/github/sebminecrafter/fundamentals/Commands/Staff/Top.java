@@ -39,19 +39,19 @@ public class Top implements FundamentalCommand {
         Block above_2 = block.getLocation().add(0, 2, 0).getBlock();
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("target", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("target", target.getName());
         helper.add("x", Integer.toString(above_1.getX()));
         helper.add("y", Integer.toString(above_1.getY()));
         helper.add("z", Integer.toString(above_1.getZ()));
 
         if (above_1.isPassable() && above_2.isPassable()) {
             target.teleport(above_1.getLocation());
-            logger.log(lang.getKey("staffcmds.top.log", helper.getReplace()));
-            Commands.safeSend(sender, lang.getKey("staffcmds.top.staff", helper.getReplace()));
+            logger.log(lang.getKey("staffcmds.top.log", helper));
+            Commands.safeSend(sender, lang.getKey("staffcmds.top.staff", helper));
             return true;
         }
-        Commands.safeSend(sender, lang.getKey("staffcmds.top.fail", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.top.fail", helper));
         return true;
     }
 }

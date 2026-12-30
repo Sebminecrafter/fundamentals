@@ -64,7 +64,7 @@ public class Back implements FundamentalCommand, Listener {
         if (remaining > 0) {
             PlaceholderHelper cooldownHelper = new PlaceholderHelper();
             cooldownHelper.add("secs", Long.toString(remaining));
-            Commands.safeSend(player, lang.getKey("msgs.cooldown", cooldownHelper.getReplace()));
+            Commands.safeSend(player, lang.getKey("msgs.cooldown", cooldownHelper));
             return true;
         }
 
@@ -81,11 +81,11 @@ public class Back implements FundamentalCommand, Listener {
 
         int countdownTime = config.getInt("back.delay");
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
         helper.add("secs", Integer.toString(countdownTime));
 
         Cooldowns.start("back", player.getUniqueId(), cooldown);
-        Commands.safeSend(player, lang.getKey("cmds.back.teleporting", helper.getReplace()));
+        Commands.safeSend(player, lang.getKey("cmds.back.teleporting", helper));
         new TeleportCountdown(player, previous, countdownTime).start(
                 seconds -> sendCountdownActionBar(player, seconds),
                 () -> Commands.safeSend(player, lang.getKey("msgs.tpcancelled"))
@@ -165,6 +165,6 @@ public class Back implements FundamentalCommand, Listener {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));
         p.spigot().sendMessage(ChatMessageType.ACTION_BAR,
-                TextComponent.fromLegacy(lang.getKey("cmds.back.countdown", countdownHelper.getReplace())));
+                TextComponent.fromLegacy(lang.getKey("cmds.back.countdown", countdownHelper)));
     }
 }

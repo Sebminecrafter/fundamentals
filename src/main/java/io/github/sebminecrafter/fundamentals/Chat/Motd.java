@@ -33,9 +33,9 @@ public class Motd implements Listener {
     /// @param sender The [CommandSender] to send the message to
     public static void message(CommandSender sender) {
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         helper.add("time", Time.now());
 
-        Commands.safeSend(sender, lang.getKey("motd", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("motd", helper));
     }
 }

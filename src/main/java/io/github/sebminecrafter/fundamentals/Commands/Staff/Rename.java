@@ -30,7 +30,7 @@ public class Rename implements FundamentalCommand {
 
         StringBuilder newNameBuilder = new StringBuilder();
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
 
         for (String part : args) {
             if (!newNameBuilder.isEmpty()) {
@@ -44,7 +44,7 @@ public class Rename implements FundamentalCommand {
         helper.add("name", newName);
         helper.add("item", item.getType().name());
         if (item.getType() == Material.AIR) {
-            Commands.safeSend(sender, lang.getKey("msgs.no-item", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("msgs.no-item", helper));
             return true;
         }
 
@@ -56,8 +56,8 @@ public class Rename implements FundamentalCommand {
 
         meta.setItemName(newName);
         item.setItemMeta(meta);
-        logger.log(lang.getKey("staffcmds.rename.log", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.rename.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.rename.log", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.rename.staff", helper));
 
         return true;
     }

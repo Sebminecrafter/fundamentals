@@ -68,19 +68,19 @@ public class Msg implements FundamentalCommand, Listener {
         }
         Player receiver = Bukkit.getPlayerExact(args[0]);
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         if (receiver == null) {
             helper.addLiteral("other", args[0]);
             Commands.safeSend(sender, lang.getKey("msgs.offline", helper));
             return true;
         }
-        helper.add("other", receiver.getName());
+        helper.addLiteral("other", receiver.getName());
         if (ignore.isIgnoring(receiver.getUniqueId(), player.getUniqueId())) {
             Commands.safeSend(sender, lang.getKey("msgs.ignored"));
             return true;
         }
         if (!playerDataStore.get(receiver.getUniqueId()).getMsgToggle()) {
-            Commands.safeSend(sender, lang.getKey("cmds.msg.toggled", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.msg.toggled", helper));
             return true;
         }
         if (Main.chat.notAllowed(message.toString(), player)) return true;
@@ -92,11 +92,11 @@ public class Msg implements FundamentalCommand, Listener {
         lastMessaged.put(player.getUniqueId(), receiver.getUniqueId());
 
         Map<String, String> literals = Map.of("msg", Main.chat.formatPlayerText(player, message.toString().strip()));
-        Commands.safeSend(receiver, lang.getKey("cmds.msg.receive", helper.getReplace(), literals));
-        Commands.safeSend(sender, lang.getKey("cmds.msg.send", helper.getReplace(), literals));
-        logger.log(lang.getKey("cmds.msg.log", helper.getReplace(), literals));
+        Commands.safeSend(receiver, lang.getKey("cmds.msg.receive", helper, literals));
+        Commands.safeSend(sender, lang.getKey("cmds.msg.send", helper, literals));
+        logger.log(lang.getKey("cmds.msg.log", helper, literals));
         FundamentalSounds.tPSFCSimpler(receiver, "sounds.msg");
-        socialspy.sendToSpyingPlayers(lang.getKey("staffcmds.socialspy.msg", helper.getReplace(), literals));
+        socialspy.sendToSpyingPlayers(lang.getKey("staffcmds.socialspy.msg", helper, literals));
         return true;
     }
 

@@ -84,7 +84,7 @@ public class OpChecker implements Listener {
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("cmd", cmd);
 
-        logger.logBoth(lang.getKey("ops.console." + type, helper.getReplace()));
+        logger.logBoth(lang.getKey("ops.console." + type, helper));
     }
 
     /// Identifies whether a command grants or revokes operator status.
@@ -110,11 +110,11 @@ public class OpChecker implements Listener {
             boolean previous = opStatus.getOrDefault(player.getUniqueId(), current);
             if (current != previous) {
                 PlaceholderHelper helper = new PlaceholderHelper();
-                helper.add("player", player.getName());
+                helper.addLiteral("player", player.getName());
                 if (current) {
-                    logger.logBoth(Level.WARNING, lang.getKey("ops.detect.op", helper.getReplace()));
+                    logger.logBoth(Level.WARNING, lang.getKey("ops.detect.op", helper));
                 } else {
-                    logger.logBoth(Level.WARNING, lang.getKey("ops.detect.deop", helper.getReplace()));
+                    logger.logBoth(Level.WARNING, lang.getKey("ops.detect.deop", helper));
                 }
             }
             opStatus.put(player.getUniqueId(), current);

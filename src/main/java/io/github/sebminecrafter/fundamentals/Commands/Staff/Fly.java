@@ -36,19 +36,19 @@ public class Fly implements FundamentalCommand {
             return false;
         }
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
         if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {
-            Commands.safeSend(sender, lang.getKey("staffcmds.fly.gamemode", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.fly.gamemode", helper));
             return true;
         }
         if (player.getAllowFlight()) {
-            Commands.safeSend(player, lang.getKey("staffcmds.fly.exit.staff", helper.getReplace()));
-            logger.log(lang.getKey("staffcmds.fly.exit.log", helper.getReplace()));
+            Commands.safeSend(player, lang.getKey("staffcmds.fly.exit.staff", helper));
+            logger.log(lang.getKey("staffcmds.fly.exit.log", helper));
             player.setFlying(false);
             player.setAllowFlight(false);
         } else {
-            Commands.safeSend(player, lang.getKey("staffcmds.fly.enter.staff", helper.getReplace()));
-            logger.log(lang.getKey("staffcmds.fly.enter.log", helper.getReplace()));
+            Commands.safeSend(player, lang.getKey("staffcmds.fly.enter.staff", helper));
+            logger.log(lang.getKey("staffcmds.fly.enter.log", helper));
             player.setAllowFlight(true);
             player.setFlying(true);
         }

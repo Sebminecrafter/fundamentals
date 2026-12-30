@@ -24,14 +24,14 @@ public class Broadcast implements FundamentalCommand {
         if (args.length < 1) return false;
         String message = String.join(" ", args);
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         helper.add("msg", message);
-        logger.logBoth(lang.getKey("staffcmds.broadcast.log", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.broadcast.staff", helper.getReplace()));
-        Bukkit.broadcastMessage(lang.getKey("staffcmds.broadcast.player", helper.getReplace()));
+        logger.logBoth(lang.getKey("staffcmds.broadcast.log", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.broadcast.staff", helper));
+        Bukkit.broadcastMessage(lang.getKey("staffcmds.broadcast.player", helper));
         for (Player player : Bukkit.getOnlinePlayers()) {
             FundamentalSounds.tPSFCSimpler(player, "sounds.broadcast");
-            player.sendTitle(lang.getKey("staffcmds.broadcast.player", helper.getReplace()), null, 20, 60, 20);
+            player.sendTitle(lang.getKey("staffcmds.broadcast.player", helper), null, 20, 60, 20);
         }
         return true;
     }

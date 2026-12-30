@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 
 import static io.github.sebminecrafter.fundamentals.Main.*;
 
+/// `/unnick` command removes a player's nickname
 public class Unnick implements FundamentalCommand {
     /// Creates a new instance of the `/unnick` command
     public Unnick() {
@@ -34,13 +35,13 @@ public class Unnick implements FundamentalCommand {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
 
         playerDataStore.get(player.getUniqueId()).setNickname(null);
         Nick.updateNickname(player);
 
-        Commands.safeSend(player, lang.getKey("cmds.unnick.player", helper.getReplace()));
-        logger.log(lang.getKey("cmds.unnick.log", helper.getReplace()));
+        Commands.safeSend(player, lang.getKey("cmds.unnick.player", helper));
+        logger.log(lang.getKey("cmds.unnick.log", helper));
 
         return true;
     }

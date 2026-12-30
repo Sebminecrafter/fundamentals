@@ -43,7 +43,7 @@ public class Seen implements FundamentalCommand {
         helper.add("player", args[0]);
         helper.add("time", time_string);
 
-        Commands.safeSend(sender, lang.getKey("cmds.seen", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("cmds.seen", helper));
 
         return true;
     }

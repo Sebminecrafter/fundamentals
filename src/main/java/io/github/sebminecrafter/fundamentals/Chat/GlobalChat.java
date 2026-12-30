@@ -12,7 +12,6 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
-import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.logging.Level;
 import java.util.regex.Pattern;
@@ -64,9 +63,9 @@ public class GlobalChat implements Listener {
 
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", player.getDisplayName());
+        helper.addLiteral("msg", formatPlayerText(player, message));
 
-        String formattedMessage = lang.getKey("chat.format", helper.getReplace(),
-                Map.of("msg", formatPlayerText(player, message)));
+        String formattedMessage = lang.getKey("chat.format", helper);
         logger.log(formattedMessage);
         for (Player p : new ArrayList<>(event.getRecipients())) {
             if (ignore.isIgnoring(p.getUniqueId(), player.getUniqueId())) continue;

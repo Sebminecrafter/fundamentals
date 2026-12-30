@@ -29,17 +29,17 @@ public class Mute implements FundamentalCommand {
         PlayerData targetData = playerDataStore.get(target.getUniqueId());
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("victim", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("victim", target.getName());
 
         if (targetData.isMuted()) {
             targetData.setMuted(false);
-            Commands.safeSend(sender, lang.getKey("staffcmds.mute.unmute.staff", helper.getReplace()));
-            logger.log(lang.getKey("staffcmds.mute.unmute.log", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.mute.unmute.staff", helper));
+            logger.log(lang.getKey("staffcmds.mute.unmute.log", helper));
         } else {
             targetData.setMuted(true);
-            Commands.safeSend(sender, lang.getKey("staffcmds.mute.mute.staff", helper.getReplace()));
-            logger.log(lang.getKey("staffcmds.mute.mute.log", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.mute.mute.staff", helper));
+            logger.log(lang.getKey("staffcmds.mute.mute.log", helper));
         }
 
         return true;

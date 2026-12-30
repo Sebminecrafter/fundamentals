@@ -29,7 +29,7 @@ public class Fundamentals implements FundamentalCommand {
             return false;
         }
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         switch (args[0].toLowerCase()) {
             case "reload" -> {
                 if (args.length != 1) {
@@ -40,9 +40,9 @@ public class Fundamentals implements FundamentalCommand {
                 chat.reload();
                 ((Rules) commands.getCommand("rules")).reload();
                 ((Info) commands.getCommand("info")).reload();
-                logger.log(lang.getKey("staffcmds.fundamentals.reload.log", helper.getReplace()));
-                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.reload.staff", helper.getReplace()));
-                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.reload.notice", helper.getReplace()));
+                logger.log(lang.getKey("staffcmds.fundamentals.reload.log", helper));
+                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.reload.staff", helper));
+                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.reload.notice", helper));
 
                 return true;
             }
@@ -62,12 +62,12 @@ public class Fundamentals implements FundamentalCommand {
                     return true;
                 }
                 if (config.isEnabled("cmds." + command)) {
-                    Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.enablecommand.state", helper.getReplace()));
+                    Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.enablecommand.state", helper));
                     return true;
                 }
                 config.setEnabled("cmds."+command, true);
-                logger.log(lang.getKey("staffcmds.fundamentals.enablecommand.log", helper.getReplace()));
-                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.enablecommand.staff", helper.getReplace()));
+                logger.log(lang.getKey("staffcmds.fundamentals.enablecommand.log", helper));
+                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.enablecommand.staff", helper));
                 return true;
             }
             case "disablecommand" -> {
@@ -86,12 +86,12 @@ public class Fundamentals implements FundamentalCommand {
                     return true;
                 }
                 if (!config.isEnabled("cmds." + command)) {
-                    Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.disablecommand.state", helper.getReplace()));
+                    Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.disablecommand.state", helper));
                     return true;
                 }
                 config.setEnabled("cmds."+command, false);
-                logger.log(lang.getKey("staffcmds.fundamentals.disablecommand.log", helper.getReplace()));
-                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.disablecommand.staff", helper.getReplace()));
+                logger.log(lang.getKey("staffcmds.fundamentals.disablecommand.log", helper));
+                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.disablecommand.staff", helper));
                 return true;
             }
             case "check" -> {

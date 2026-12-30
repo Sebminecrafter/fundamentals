@@ -29,7 +29,7 @@ public class Ping implements FundamentalCommand {
             }
             target = player;
             helper.add("ping", String.valueOf(target.getPing()));
-            Commands.safeSend(sender, lang.getKey("cmds.ping.self", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.ping.self", helper));
         } else { // Other ping
             target = Bukkit.getPlayerExact(args[0]);
             if (target == null) {
@@ -37,8 +37,8 @@ public class Ping implements FundamentalCommand {
                 return true;
             }
             helper.add("ping", String.valueOf(target.getPing()));
-            helper.add("player", target.getName());
-            Commands.safeSend(sender, lang.getKey("cmds.ping.other", helper.getReplace()));
+            helper.addLiteral("player", target.getName());
+            Commands.safeSend(sender, lang.getKey("cmds.ping.other", helper));
         }
         return true;
     }

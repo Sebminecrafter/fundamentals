@@ -34,12 +34,12 @@ public class BroadcastWorld implements FundamentalCommand {
         words.removeFirst();
         String message = String.join(" ", words);
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         helper.add("msg", message);
-        helper.add("world", world.getName());
-        logger.logBoth(lang.getKey("staffcmds.broadcastworld.log", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.broadcastworld.staff", helper.getReplace()));
-        String text = lang.getKey("staffcmds.broadcastworld.player", helper.getReplace());
+        helper.addLiteral("world", world.getName());
+        logger.logBoth(lang.getKey("staffcmds.broadcastworld.log", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.broadcastworld.staff", helper));
+        String text = lang.getKey("staffcmds.broadcastworld.player", helper);
         for (Player player : world.getPlayers()) {
             FundamentalSounds.tPSFCSimpler(player, "sounds.broadcastworld");
             Commands.safeSend(player, text);

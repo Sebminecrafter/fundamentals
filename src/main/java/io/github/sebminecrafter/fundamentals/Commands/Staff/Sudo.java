@@ -36,8 +36,8 @@ public class Sudo implements FundamentalCommand {
         if (!senderIsPrivileged && target != sender
                 && (target.isOp() || target.hasPermission("fundamentals.staff.sudo.exempt"))) {
             PlaceholderHelper exemptHelper = new PlaceholderHelper();
-            exemptHelper.add("victim", target.getName());
-            Commands.safeSend(sender, lang.getKey("staffcmds.sudo.exempt", exemptHelper.getReplace()));
+            exemptHelper.addLiteral("victim", target.getName());
+            Commands.safeSend(sender, lang.getKey("staffcmds.sudo.exempt", exemptHelper));
             return true;
         }
         boolean first = true;
@@ -54,12 +54,12 @@ public class Sudo implements FundamentalCommand {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("victim", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("victim", target.getName());
         helper.add("cmd", command.toString());
 
-        logger.log(lang.getKey("staffcmds.sudo.log", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.sudo.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.sudo.log", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.sudo.staff", helper));
         String toRun = command.toString();
         if (toRun.startsWith("/")) toRun = toRun.substring(1);
         Bukkit.dispatchCommand(target, toRun);

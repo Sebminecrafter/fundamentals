@@ -53,8 +53,8 @@ public class God implements FundamentalCommand, Listener {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("victim", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("victim", target.getName());
 
         // The key of the lang section to use, depending on the new state
         String state;
@@ -65,11 +65,11 @@ public class God implements FundamentalCommand, Listener {
             state = "enable";
         }
 
-        logger.log(lang.getKey("staffcmds.god.log." + state, helper.getReplace()));
-        Commands.safeSend(target, lang.getKey("staffcmds.god.player." + state, helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.god.log." + state, helper));
+        Commands.safeSend(target, lang.getKey("staffcmds.god.player." + state, helper));
         // Don't tell the sender twice when they toggled it on themselves
         if (target != sender) {
-            Commands.safeSend(sender, lang.getKey("staffcmds.god.staff." + state, helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.god.staff." + state, helper));
         }
         return true;
     }

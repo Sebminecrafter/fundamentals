@@ -46,10 +46,10 @@ public class Nuke implements FundamentalCommand {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         helper.add("targets", targetsStr.toString());
-        Commands.safeSend(sender, lang.getKey("staffcmds.nuke.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.nuke.log", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.nuke.staff", helper));
+        logger.log(lang.getKey("staffcmds.nuke.log", helper));
         for (Player p : targets) {
             Location loc = p.getLocation();
             World w = p.getWorld();
@@ -58,7 +58,7 @@ public class Nuke implements FundamentalCommand {
             loc.setY(newY);
 
             w.spawn(loc, TNTPrimed.class, false, tnt -> tnt.setFuseTicks(50));
-            Commands.safeSend(p, lang.getKey("staffcmds.nuke.message", helper.getReplace()));
+            Commands.safeSend(p, lang.getKey("staffcmds.nuke.message", helper));
         }
         return true;
     }

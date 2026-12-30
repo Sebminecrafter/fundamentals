@@ -36,11 +36,11 @@ public class Rest implements FundamentalCommand {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("target", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("target", target.getName());
 
-        Commands.safeSend(sender, lang.getKey("staffcmds.rest.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.rest.log", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.rest.staff", helper));
+        logger.log(lang.getKey("staffcmds.rest.log", helper));
 
         target.setStatistic(Statistic.TIME_SINCE_REST, 0);
         return true;

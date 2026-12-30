@@ -53,23 +53,23 @@ public class Vanish implements FundamentalCommand, Listener {
         String key = target.equals(sender) ? "self" : "other";
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("target", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("target", target.getName());
 
         if (vanishedPlayers.contains(target.getUniqueId())) {
             vanishedPlayers.remove(target.getUniqueId());
             for (Player player : Bukkit.getOnlinePlayers()) {
                 player.showPlayer(plugin, target);
             }
-            Commands.safeSend(sender, lang.getKey("staffcmds.vanish.disable." + key, helper.getReplace()));
-            logger.log(lang.getKey("staffcmds.vanish.disable.log", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.vanish.disable." + key, helper));
+            logger.log(lang.getKey("staffcmds.vanish.disable.log", helper));
         } else {
             vanishedPlayers.add(target.getUniqueId());
             for (Player player : Bukkit.getOnlinePlayers()) {
                 player.hidePlayer(plugin, target);
             }
-            Commands.safeSend(sender, lang.getKey("staffcmds.vanish.enable." + key, helper.getReplace()));
-            logger.log(lang.getKey("staffcmds.vanish.enable.log", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("staffcmds.vanish.enable." + key, helper));
+            logger.log(lang.getKey("staffcmds.vanish.enable.log", helper));
         }
 
         return true;

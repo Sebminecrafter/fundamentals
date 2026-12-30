@@ -39,7 +39,7 @@ public class ServerStat implements FundamentalCommand {
         helper.add("tps5m", tpsString(1));
         helper.add("tps15m", tpsString(2));
 
-        Commands.safeSend(sender, lang.getKey("staffcmds.serverstat", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.serverstat", helper));
 
         return true;
     }

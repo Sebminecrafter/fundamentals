@@ -46,14 +46,14 @@ public class Socialspy implements FundamentalCommand, Listener {
             return false;
         }
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
         if (spyingPlayers.contains(player.getUniqueId())) {
-            logger.log(lang.getKey("staffcmds.socialspy.disable.log", helper.getReplace()));
-            Commands.safeSend(player, lang.getKey("staffcmds.socialspy.disable.staff", helper.getReplace()));
+            logger.log(lang.getKey("staffcmds.socialspy.disable.log", helper));
+            Commands.safeSend(player, lang.getKey("staffcmds.socialspy.disable.staff", helper));
             spyingPlayers.remove(player.getUniqueId());
         } else {
-            logger.log(lang.getKey("staffcmds.socialspy.enable.log", helper.getReplace()));
-            Commands.safeSend(player, lang.getKey("staffcmds.socialspy.enable.staff", helper.getReplace()));
+            logger.log(lang.getKey("staffcmds.socialspy.enable.log", helper));
+            Commands.safeSend(player, lang.getKey("staffcmds.socialspy.enable.staff", helper));
             spyingPlayers.add(player.getUniqueId());
         }
         return true;

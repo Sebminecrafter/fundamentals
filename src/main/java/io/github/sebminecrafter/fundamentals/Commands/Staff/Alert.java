@@ -24,7 +24,7 @@ public class Alert implements FundamentalCommand {
         if (args.length < 1) return false;
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         helper.addLiteral("msg", String.join(" ", args));
 
         logger.log(lang.getKey("staffcmds.alert.log", helper));

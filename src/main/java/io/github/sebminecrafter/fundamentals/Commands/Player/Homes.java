@@ -101,7 +101,7 @@ public class Homes implements FundamentalCommand, Listener {
                 if (remaining > 0) {
                     PlaceholderHelper cooldownHelper = new PlaceholderHelper();
                     cooldownHelper.add("secs", Long.toString(remaining));
-                    Commands.safeSend(player, lang.getKey("msgs.cooldown", cooldownHelper.getReplace()));
+                    Commands.safeSend(player, lang.getKey("msgs.cooldown", cooldownHelper));
                     return true;
                 }
                 Location home = homes.get(args[0]);
@@ -149,7 +149,7 @@ public class Homes implements FundamentalCommand, Listener {
                     ));
                     saveHomes(player.getUniqueId());
                     Commands.safeSend(player, lang.getKey("cmds.home.set", helper));
-                    helper.add("player", player.getName());
+                    helper.addLiteral("player", player.getName());
                     logger.log(lang.getKey("cmds.home.setlog", helper));
                 }
             }
@@ -162,7 +162,7 @@ public class Homes implements FundamentalCommand, Listener {
                     homes.remove(args[0]);
                     saveHomes(player.getUniqueId());
                     Commands.safeSend(player, lang.getKey("cmds.home.deleted", helper));
-                    helper.add("player", player.getName());
+                    helper.addLiteral("player", player.getName());
                     logger.log(lang.getKey("cmds.home.deletedlog", helper));
                 } else {
                     Commands.safeSend(player, lang.getKey("cmds.home.missing", helper));
@@ -241,6 +241,6 @@ public class Homes implements FundamentalCommand, Listener {
     private void sendCountdownActionBar(Player p, int seconds) {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));
-        p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(lang.getKey("cmds.home.countdown", countdownHelper.getReplace())));
+        p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy(lang.getKey("cmds.home.countdown", countdownHelper)));
     }
 }

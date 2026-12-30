@@ -39,10 +39,10 @@ public class Smite implements FundamentalCommand {
         }
         target.getWorld().strikeLightning(loc);
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("target", target.getName());
-        Commands.safeSend(sender, lang.getKey("staffcmds.smite.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.smite.log", helper.getReplace()));
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("target", target.getName());
+        Commands.safeSend(sender, lang.getKey("staffcmds.smite.staff", helper));
+        logger.log(lang.getKey("staffcmds.smite.log", helper));
         return true;
     }
 }

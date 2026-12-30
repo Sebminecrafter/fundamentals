@@ -29,7 +29,7 @@ public class Staffmsg implements FundamentalCommand {
         }
         Player receiver = Bukkit.getPlayerExact(args[0]);
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         helper.addLiteral("victim", args[0]);
         helper.add("msg", message.toString());
         if (receiver == null) {

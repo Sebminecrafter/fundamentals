@@ -33,11 +33,11 @@ public class World implements FundamentalCommand {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
-        helper.add("world", world.getName());
+        helper.addLiteral("player", player.getName());
+        helper.addLiteral("world", world.getName());
 
-        logger.log(lang.getKey("staffcmds.world.log", helper.getReplace()));
-        Commands.safeSend(player, lang.getKey("staffcmds.world.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.world.log", helper));
+        Commands.safeSend(player, lang.getKey("staffcmds.world.staff", helper));
 
         player.teleport(world.getSpawnLocation());
         return true;

@@ -67,10 +67,10 @@ public class Welcome implements FundamentalCommand, Listener {
             return true;
         }
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("other", player.getName());
-        logger.log(lang.getKey("cmds.welcome.log", helper.getReplace()));
-        Bukkit.broadcastMessage(lang.getKey("cmds.welcome.send", helper.getReplace()));
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("other", player.getName());
+        logger.log(lang.getKey("cmds.welcome.log", helper));
+        Bukkit.broadcastMessage(lang.getKey("cmds.welcome.send", helper));
         return true;
     }
 }

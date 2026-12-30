@@ -54,23 +54,23 @@ public class Freeze implements FundamentalCommand, Listener {
         UUID uuid = target.getUniqueId();
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("victim", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("victim", target.getName());
 
         if (frozenPlayers.remove(uuid) != null) {
             // Unfreeze
 
-            logger.log(lang.getKey("staffcmds.freeze.log.stop", helper.getReplace()));
-            Commands.safeSend(sender, lang.getKey("staffcmds.freeze.staff.stop", helper.getReplace()));
-            Commands.safeSend(target, lang.getKey("staffcmds.freeze.player.stop", helper.getReplace()));
+            logger.log(lang.getKey("staffcmds.freeze.log.stop", helper));
+            Commands.safeSend(sender, lang.getKey("staffcmds.freeze.staff.stop", helper));
+            Commands.safeSend(target, lang.getKey("staffcmds.freeze.player.stop", helper));
         } else {
             // Freeze
             frozenPlayers.put(uuid, target.getLocation().clone());
             sendMsg(target);
 
-            logger.log(lang.getKey("staffcmds.freeze.log.start", helper.getReplace()));
-            Commands.safeSend(sender, lang.getKey("staffcmds.freeze.staff.start", helper.getReplace()));
-            Commands.safeSend(target, lang.getKey("staffcmds.freeze.player.start", helper.getReplace()));
+            logger.log(lang.getKey("staffcmds.freeze.log.start", helper));
+            Commands.safeSend(sender, lang.getKey("staffcmds.freeze.staff.start", helper));
+            Commands.safeSend(target, lang.getKey("staffcmds.freeze.player.start", helper));
         }
         return true;
     }

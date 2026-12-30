@@ -41,7 +41,7 @@ public class Depth implements FundamentalCommand {
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("depth", Integer.toString(depth));
 
-        Commands.safeSend(sender, lang.getKey("cmds.depth", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("cmds.depth", helper));
         return true;
     }
 

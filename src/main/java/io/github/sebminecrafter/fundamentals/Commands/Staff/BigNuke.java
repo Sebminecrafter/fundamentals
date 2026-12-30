@@ -45,10 +45,10 @@ public class BigNuke implements FundamentalCommand {
         target = p;
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("target", target.getName());
-        Commands.safeSend(sender, lang.getKey("staffcmds.bignuke.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.bignuke.log", helper.getReplace()));
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("target", target.getName());
+        Commands.safeSend(sender, lang.getKey("staffcmds.bignuke.staff", helper));
+        logger.log(lang.getKey("staffcmds.bignuke.log", helper));
 
         World world = target.getWorld();
         Location loc = target.getLocation();

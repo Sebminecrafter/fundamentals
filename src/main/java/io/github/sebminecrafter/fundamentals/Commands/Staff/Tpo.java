@@ -29,19 +29,19 @@ public class Tpo implements FundamentalCommand {
         Optional<OfflinePlayer> targetOptional = offlinePlayerCache.getOfflinePlayer(args[0]);
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", executor.getName());
+        helper.addLiteral("player", executor.getName());
 
         if (targetOptional.isEmpty()) {
-            Commands.safeSend(sender, lang.getKey("msgs.playernotfound", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("msgs.playernotfound", helper));
             return true;
         }
 
         OfflinePlayer target = targetOptional.get();
 
-        helper.add("victim", target.getName());
+        helper.addLiteral("victim", target.getName());
         Location targetLocation = target.getLocation();
         if (targetLocation == null) {
-            Commands.safeSend(sender, lang.getKey("msgs.playernotfound", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("msgs.playernotfound", helper));
             return true;
         }
         // prevent unloaded world
@@ -50,8 +50,8 @@ public class Tpo implements FundamentalCommand {
             return true;
         }
         executor.teleport(targetLocation);
-        Commands.safeSend(sender, lang.getKey("staffcmds.tpo.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.tpo.log", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.tpo.staff", helper));
+        logger.log(lang.getKey("staffcmds.tpo.log", helper));
         return true;
     }
 }

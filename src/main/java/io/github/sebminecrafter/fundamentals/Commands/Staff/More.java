@@ -48,15 +48,15 @@ public class More implements FundamentalCommand {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
         helper.add("item", item.getType().name());
         helper.add("amount", Integer.toString(item.getAmount()));
         helper.add("newamount", Integer.toString(amount));
 
         item.setAmount(amount);
 
-        logger.log(lang.getKey("staffcmds.more.log", helper.getReplace()));
-        Commands.safeSend(player, lang.getKey("staffcmds.more.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.more.log", helper));
+        Commands.safeSend(player, lang.getKey("staffcmds.more.staff", helper));
 
         return true;
     }

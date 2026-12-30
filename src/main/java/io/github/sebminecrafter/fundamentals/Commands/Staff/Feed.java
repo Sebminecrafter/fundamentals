@@ -33,10 +33,10 @@ public class Feed implements FundamentalCommand {
         }
         player.setFoodLevel(20);
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("victim", player.getName());
-        Commands.safeSend(sender, lang.getKey("staffcmds.feed.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.feed.log", helper.getReplace()));
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("victim", player.getName());
+        Commands.safeSend(sender, lang.getKey("staffcmds.feed.staff", helper));
+        logger.log(lang.getKey("staffcmds.feed.log", helper));
         return true;
     }
 }

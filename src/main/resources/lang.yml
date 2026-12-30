@@ -235,6 +235,7 @@ cmds:
   nick:
     player: "&5Changed nickname to &e%nickname%"
     log: "%player%'s nickname was changed to %nickname%"
+    not-allowed: "&cYou can't use that nickname!" # no placeholders here
   # Unnick command (removes nickname), can use %player%
   unnick:
     player: "&5Removed nickname"

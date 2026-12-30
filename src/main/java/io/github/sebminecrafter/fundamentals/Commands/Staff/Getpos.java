@@ -30,14 +30,14 @@ public class Getpos implements FundamentalCommand {
         String y = Double.toString(location.getY());
         String z = Double.toString(location.getZ());
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("victim", player.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("victim", player.getName());
         helper.add("x", x);
         helper.add("y", y);
         helper.add("z", z);
         helper.add("world", world);
 
-        Commands.safeSend(sender, lang.getKey("staffcmds.getpos", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.getpos", helper));
         return true;
     }
 }

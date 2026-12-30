@@ -165,7 +165,7 @@ public class Tpa implements FundamentalCommand, Listener {
 
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("secs", Long.toString(remaining));
-        Commands.safeSend(player, lang.getKey("msgs.cooldown", helper.getReplace()));
+        Commands.safeSend(player, lang.getKey("msgs.cooldown", helper));
         return true;
     }
 
@@ -174,24 +174,24 @@ public class Tpa implements FundamentalCommand, Listener {
     /// @param receiver the player asked to teleport
     private void sendTpRequest(Player sender, Player receiver) {
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("other", receiver.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("other", receiver.getName());
         PlayerData data = playerDataStore.get(receiver.getUniqueId());
         if (data != null && !data.getTpToggle()) {
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.toggled", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.toggled", helper));
             return;
         }
         if (tparequests.containsValue(sender.getUniqueId()) ||
                 tpahererequests.containsValue(sender.getUniqueId())) {
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.multiple", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.multiple", helper));
         } else {
             Cooldowns.start("tpa", sender.getUniqueId(), config.getInt("tpa.cooldown"));
             supersedeIncomingRequests(receiver);
             tparequests.put(receiver.getUniqueId(), sender.getUniqueId());
-            logger.log(lang.getKey("cmds.tpa.request.tpa.log", helper.getReplace()));
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.request.tpa.sent", helper.getReplace()));
+            logger.log(lang.getKey("cmds.tpa.request.tpa.log", helper));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.request.tpa.sent", helper));
             FundamentalSounds.tPSFCSimpler(receiver, "sounds.tpa-receive");
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.request.tpa.receive", helper.getReplace()));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.request.tpa.receive", helper));
 
             if (data != null && data.getTpAuto()) {
                 acceptTpRequest(receiver);
@@ -209,24 +209,24 @@ public class Tpa implements FundamentalCommand, Listener {
     /// @param receiver the player asked to teleport
     private void sendTpHereRequest(Player sender, Player receiver) {
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("other", receiver.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("other", receiver.getName());
         PlayerData data = playerDataStore.get(receiver.getUniqueId());
         if (data != null && !data.getTpToggle()) {
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.toggled", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.toggled", helper));
             return;
         }
         if (tparequests.containsValue(sender.getUniqueId()) ||
                 tpahererequests.containsValue(sender.getUniqueId())) {
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.multiple", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.multiple", helper));
         } else {
             Cooldowns.start("tpa", sender.getUniqueId(), config.getInt("tpa.cooldown"));
             supersedeIncomingRequests(receiver);
             tpahererequests.put(receiver.getUniqueId(), sender.getUniqueId());
-            logger.log(lang.getKey("cmds.tpa.request.tpahere.log", helper.getReplace()));
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.request.tpahere.sent", helper.getReplace()));
+            logger.log(lang.getKey("cmds.tpa.request.tpahere.log", helper));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.request.tpahere.sent", helper));
             FundamentalSounds.tPSFCSimpler(receiver, "sounds.tpa-receive");
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.request.tpahere.receive", helper.getReplace()));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.request.tpahere.receive", helper));
 
             BukkitTask task = Bukkit.getScheduler().runTaskLater(Main.getPlugin(Main.class),
                     () -> expireTpHereRequest(receiver.getUniqueId(), sender.getUniqueId()),
@@ -248,15 +248,15 @@ public class Tpa implements FundamentalCommand, Listener {
         Player receiver = Bukkit.getPlayer(receiverUuid);
 
         if (sender != null)
-            helper.add("player", sender.getName());
+            helper.addLiteral("player", sender.getName());
         if (receiver != null)
-            helper.add("other", receiver.getName());
+            helper.addLiteral("other", receiver.getName());
 
-        logger.log(lang.getKey("cmds.tpa.expired.log", helper.getReplace()));
+        logger.log(lang.getKey("cmds.tpa.expired.log", helper));
         if (sender != null)
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.expired.sent", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.expired.sent", helper));
         if (receiver != null)
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.expired.receive", helper.getReplace()));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.expired.receive", helper));
 
         tparequests.remove(receiverUuid);
         tpatasks.remove(receiverUuid);
@@ -275,15 +275,15 @@ public class Tpa implements FundamentalCommand, Listener {
         Player receiver = Bukkit.getPlayer(receiverUuid);
 
         if (sender != null)
-            helper.add("player", sender.getName());
+            helper.addLiteral("player", sender.getName());
         if (receiver != null)
-            helper.add("other", receiver.getName());
+            helper.addLiteral("other", receiver.getName());
 
-        logger.log(lang.getKey("cmds.tpa.expired.log", helper.getReplace()));
+        logger.log(lang.getKey("cmds.tpa.expired.log", helper));
         if (sender != null)
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.expired.sent", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.expired.sent", helper));
         if (receiver != null)
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.expired.receive", helper.getReplace()));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.expired.receive", helper));
 
         tpahererequests.remove(receiverUuid);
         tpaheretasks.remove(receiverUuid);
@@ -293,7 +293,7 @@ public class Tpa implements FundamentalCommand, Listener {
     /// @param sender the player whose request should be cancelled
     private void removeTpRequest(Player sender) {
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
 
         UUID receiverUuid = findKeyByValue(tparequests, sender.getUniqueId());
         UUID hereReceiverUuid = findKeyByValue(tpahererequests, sender.getUniqueId());
@@ -301,24 +301,24 @@ public class Tpa implements FundamentalCommand, Listener {
         if (receiverUuid != null) {
             Player receiver = Bukkit.getPlayer(receiverUuid);
             if (receiver != null) {
-                helper.add("other", receiver.getName());
+                helper.addLiteral("other", receiver.getName());
             }
-            logger.log(lang.getKey("cmds.tpa.cancelled.log", helper.getReplace()));
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.cancelled.sent", helper.getReplace()));
+            logger.log(lang.getKey("cmds.tpa.cancelled.log", helper));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.cancelled.sent", helper));
             if (receiver != null) {
-                Commands.safeSend(receiver, lang.getKey("cmds.tpa.cancelled.receive", helper.getReplace()));
+                Commands.safeSend(receiver, lang.getKey("cmds.tpa.cancelled.receive", helper));
             }
             cancelTask(tpatasks, receiverUuid);
             tparequests.remove(receiverUuid);
         } else if (hereReceiverUuid != null) {
             Player receiver = Bukkit.getPlayer(hereReceiverUuid);
             if (receiver != null) {
-                helper.add("other", receiver.getName());
+                helper.addLiteral("other", receiver.getName());
             }
-            logger.log(lang.getKey("cmds.tpa.cancelled.log", helper.getReplace()));
-            Commands.safeSend(sender, lang.getKey("cmds.tpa.cancelled.sent", helper.getReplace()));
+            logger.log(lang.getKey("cmds.tpa.cancelled.log", helper));
+            Commands.safeSend(sender, lang.getKey("cmds.tpa.cancelled.sent", helper));
             if (receiver != null) {
-                Commands.safeSend(receiver, lang.getKey("cmds.tpa.cancelled.receive", helper.getReplace()));
+                Commands.safeSend(receiver, lang.getKey("cmds.tpa.cancelled.receive", helper));
             }
             cancelTask(tpaheretasks, hereReceiverUuid);
             tpahererequests.remove(hereReceiverUuid);
@@ -344,7 +344,7 @@ public class Tpa implements FundamentalCommand, Listener {
     private void acceptTpRequest(Player receiver) {
         PlaceholderHelper helper = new PlaceholderHelper();
         int countdownTime = config.getInt("tpa.delay");
-        helper.add("player", receiver.getName());
+        helper.addLiteral("player", receiver.getName());
         helper.add("secs", Integer.toString(countdownTime));
 
         if (tparequests.containsKey(receiver.getUniqueId())) {
@@ -355,13 +355,13 @@ public class Tpa implements FundamentalCommand, Listener {
                 tparequests.remove(receiver.getUniqueId());
                 return;
             }
-            helper.add("other", requester.getName());
-            logger.log(lang.getKey("cmds.tpa.accepted.log", helper.getReplace()));
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.accepted.sent", helper.getReplace()));
-            Commands.safeSend(requester, lang.getKey("cmds.tpa.accepted.receive", helper.getReplace()));
+            helper.addLiteral("other", requester.getName());
+            logger.log(lang.getKey("cmds.tpa.accepted.log", helper));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.accepted.sent", helper));
+            Commands.safeSend(requester, lang.getKey("cmds.tpa.accepted.receive", helper));
             cancelTask(tpatasks, receiver.getUniqueId());
             tparequests.remove(receiver.getUniqueId());
-            Commands.safeSend(requester, lang.getKey("cmds.tpa.teleporting", helper.getReplace()));
+            Commands.safeSend(requester, lang.getKey("cmds.tpa.teleporting", helper));
             TeleportCountdown teleportCountdown = new TeleportCountdown(requester, receiver.getLocation(),
                     countdownTime);
             teleportCountdown.start(seconds -> sendCountdownActionBar(requester, seconds),
@@ -374,13 +374,13 @@ public class Tpa implements FundamentalCommand, Listener {
                 tpahererequests.remove(receiver.getUniqueId());
                 return;
             }
-            helper.add("other", requester.getName());
-            logger.log(lang.getKey("cmds.tpa.accepted.log", helper.getReplace()));
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.accepted.sent", helper.getReplace()));
-            Commands.safeSend(requester, lang.getKey("cmds.tpa.accepted.receive", helper.getReplace()));
+            helper.addLiteral("other", requester.getName());
+            logger.log(lang.getKey("cmds.tpa.accepted.log", helper));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.accepted.sent", helper));
+            Commands.safeSend(requester, lang.getKey("cmds.tpa.accepted.receive", helper));
             cancelTask(tpaheretasks, receiver.getUniqueId());
             tpahererequests.remove(receiver.getUniqueId());
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.teleporting", helper.getReplace()));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.teleporting", helper));
             TeleportCountdown teleportCountdown = new TeleportCountdown(receiver, requester.getLocation(),
                     countdownTime);
             teleportCountdown.start(seconds -> sendCountdownActionBar(receiver, seconds),
@@ -395,28 +395,28 @@ public class Tpa implements FundamentalCommand, Listener {
     /// @param receiver the player denying the request
     private void denyTpRequest(Player receiver) {
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", receiver.getName());
+        helper.addLiteral("player", receiver.getName());
         if (tparequests.containsKey(receiver.getUniqueId())) {
             Player requester = Bukkit.getPlayer(tparequests.get(receiver.getUniqueId()));
             if (requester != null) {
-                helper.add("other", requester.getName());
+                helper.addLiteral("other", requester.getName());
             }
-            logger.log(lang.getKey("cmds.tpa.denied.log", helper.getReplace()));
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.denied.sent", helper.getReplace()));
+            logger.log(lang.getKey("cmds.tpa.denied.log", helper));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.denied.sent", helper));
             if (requester != null) {
-                Commands.safeSend(requester, lang.getKey("cmds.tpa.denied.receive", helper.getReplace()));
+                Commands.safeSend(requester, lang.getKey("cmds.tpa.denied.receive", helper));
             }
             cancelTask(tpatasks, receiver.getUniqueId());
             tparequests.remove(receiver.getUniqueId());
         } else if (tpahererequests.containsKey(receiver.getUniqueId())) {
             Player requester = Bukkit.getPlayer(tpahererequests.get(receiver.getUniqueId()));
             if (requester != null) {
-                helper.add("other", requester.getName());
+                helper.addLiteral("other", requester.getName());
             }
-            logger.log(lang.getKey("cmds.tpa.denied.log", helper.getReplace()));
-            Commands.safeSend(receiver, lang.getKey("cmds.tpa.denied.sent", helper.getReplace()));
+            logger.log(lang.getKey("cmds.tpa.denied.log", helper));
+            Commands.safeSend(receiver, lang.getKey("cmds.tpa.denied.sent", helper));
             if (requester != null) {
-                Commands.safeSend(requester, lang.getKey("cmds.tpa.denied.receive", helper.getReplace()));
+                Commands.safeSend(requester, lang.getKey("cmds.tpa.denied.receive", helper));
             }
             cancelTask(tpaheretasks, receiver.getUniqueId());
             tpahererequests.remove(receiver.getUniqueId());
@@ -440,8 +440,8 @@ public class Tpa implements FundamentalCommand, Listener {
             if (old == null)
                 continue;
             PlaceholderHelper helper = new PlaceholderHelper();
-            helper.add("other", receiver.getName());
-            Commands.safeSend(old, lang.getKey("cmds.tpa.replaced", helper.getReplace()));
+            helper.addLiteral("other", receiver.getName());
+            Commands.safeSend(old, lang.getKey("cmds.tpa.replaced", helper));
         }
     }
 
@@ -461,6 +461,6 @@ public class Tpa implements FundamentalCommand, Listener {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));
         p.spigot().sendMessage(ChatMessageType.ACTION_BAR,
-                TextComponent.fromLegacy(lang.getKey("cmds.tpa.countdown", countdownHelper.getReplace())));
+                TextComponent.fromLegacy(lang.getKey("cmds.tpa.countdown", countdownHelper)));
     }
 }

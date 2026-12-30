@@ -46,10 +46,10 @@ public class Pausechat implements FundamentalCommand, Listener {
         String state = nowPaused ? "pause" : "resume";
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
 
-        logger.log(lang.getKey("staffcmds.pausechat.log." + state, helper.getReplace()));
-        String announcement = lang.getKey("staffcmds.pausechat.broadcast." + state, helper.getReplace());
+        logger.log(lang.getKey("staffcmds.pausechat.log." + state, helper));
+        String announcement = lang.getKey("staffcmds.pausechat.broadcast." + state, helper);
         for (Player player : Bukkit.getOnlinePlayers()) {
             Commands.safeSend(player, announcement);
         }

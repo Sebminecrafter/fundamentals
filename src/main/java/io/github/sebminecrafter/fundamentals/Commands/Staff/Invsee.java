@@ -38,12 +38,12 @@ public class Invsee implements FundamentalCommand {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", executor.getName());
-        helper.add("victim", player.getName());
+        helper.addLiteral("player", executor.getName());
+        helper.addLiteral("victim", player.getName());
 
         executor.openInventory(player.getInventory());
-        logger.log(lang.getKey("staffcmds.invsee.log", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.invsee.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.invsee.log", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.invsee.staff", helper));
 
         return true;
     }

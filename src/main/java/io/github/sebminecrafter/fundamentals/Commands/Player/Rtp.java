@@ -76,14 +76,14 @@ public class Rtp implements FundamentalCommand {
         if (remaining > 0) {
             PlaceholderHelper cooldownHelper = new PlaceholderHelper();
             cooldownHelper.add("secs", Long.toString(remaining));
-            Commands.safeSend(player, lang.getKey("msgs.cooldown", cooldownHelper.getReplace()));
+            Commands.safeSend(player, lang.getKey("msgs.cooldown", cooldownHelper));
             return true;
         }
 
         int countdownTime = config.getInt("rtp.delay");
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
         helper.add("secs", Integer.toString(countdownTime));
 
         World targetWorld;
@@ -91,23 +91,23 @@ public class Rtp implements FundamentalCommand {
             return false;
         } else if (args.length == 1) {
             if (!config.getBoolean("rtp.allow-others")) {
-                Commands.safeSend(sender, lang.getKey("cmds.rtp.in-world-not-allowed", helper.getReplace()));
+                Commands.safeSend(sender, lang.getKey("cmds.rtp.in-world-not-allowed", helper));
                 return true;
             }
             String input = args[0].toLowerCase(Locale.ROOT);
             String canonical = DIMENSION_ALIASES.getOrDefault(input, input);
             targetWorld = Bukkit.getWorld(canonical);
             if (targetWorld == null) {
-                Commands.safeSend(sender, lang.getKey("msgs.invalid", helper.getReplace()));
+                Commands.safeSend(sender, lang.getKey("msgs.invalid", helper));
                 return true;
             } else if (isWorldDisallowed(targetWorld)) {
-                Commands.safeSend(sender, lang.getKey("cmds.rtp.other-world-not-allowed", helper.getReplace()));
+                Commands.safeSend(sender, lang.getKey("cmds.rtp.other-world-not-allowed", helper));
                 return true;
             }
         } else {
             targetWorld = player.getWorld();
             if (isWorldDisallowed(targetWorld)) {
-                Commands.safeSend(sender, lang.getKey("cmds.rtp.in-world-not-allowed", helper.getReplace()));
+                Commands.safeSend(sender, lang.getKey("cmds.rtp.in-world-not-allowed", helper));
                 return true;
             }
         }
@@ -128,7 +128,7 @@ public class Rtp implements FundamentalCommand {
         if (range <= noGo) {
             logger.log(Level.WARNING, "/rtp: the search range (" + range + ") must be larger than rtp.no-go ("
                     + noGo + "). Check rtp.max, rtp.no-go and the world border of '" + targetWorld.getName() + "'.");
-            Commands.safeSend(sender, lang.getKey("cmds.rtp.no-safe-location", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.rtp.no-safe-location", helper));
             return true;
         }
 
@@ -140,10 +140,10 @@ public class Rtp implements FundamentalCommand {
                 })
                 .thenAccept(randomLocation -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (randomLocation == null) {
-                        Commands.safeSend(sender, lang.getKey("cmds.rtp.no-safe-location", helper.getReplace()));
+                        Commands.safeSend(sender, lang.getKey("cmds.rtp.no-safe-location", helper));
                         return;
                     }
-                    Commands.safeSend(sender, lang.getKey("cmds.rtp.teleporting", helper.getReplace()));
+                    Commands.safeSend(sender, lang.getKey("cmds.rtp.teleporting", helper));
                     TeleportCountdown teleportCountdown = new TeleportCountdown(player, randomLocation, countdownTime);
                     teleportCountdown.start(
                             seconds -> sendCountdownActionBar(player, seconds),
@@ -222,7 +222,7 @@ public class Rtp implements FundamentalCommand {
 
                         PlaceholderHelper helper = new PlaceholderHelper();
                         helper.add("attempts", Integer.toString(attemptNum));
-                        logger.log(lang.getKey("cmds.rtp.log.found", helper.getReplace()));
+                        logger.log(lang.getKey("cmds.rtp.log.found", helper));
                         candidateFuture.complete(new Location(world, x + 0.5, y + 1, z + 0.5));
                     });
 
@@ -250,7 +250,7 @@ public class Rtp implements FundamentalCommand {
 
                 PlaceholderHelper helper = new PlaceholderHelper();
                 helper.add("attempts", Integer.toString(maxAttempts));
-                logger.log(lang.getKey("cmds.rtp.log.failed", helper.getReplace()));
+                logger.log(lang.getKey("cmds.rtp.log.failed", helper));
                 result.complete(null);
             } catch (RuntimeException e) {
                 // For example, the plugin was disabled while searching
@@ -310,6 +310,6 @@ public class Rtp implements FundamentalCommand {
         PlaceholderHelper countdownHelper = new PlaceholderHelper();
         countdownHelper.add("secs", String.valueOf(seconds));
         p.spigot().sendMessage(ChatMessageType.ACTION_BAR,
-                TextComponent.fromLegacy(lang.getKey("cmds.rtp.countdown", countdownHelper.getReplace())));
+                TextComponent.fromLegacy(lang.getKey("cmds.rtp.countdown", countdownHelper)));
     }
 }

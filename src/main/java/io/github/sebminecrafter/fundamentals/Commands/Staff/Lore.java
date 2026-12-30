@@ -30,7 +30,7 @@ public class Lore implements FundamentalCommand {
 
         StringBuilder loreBuilder = new StringBuilder();
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
 
         for (String part : args) {
             if (!loreBuilder.isEmpty()) {
@@ -44,7 +44,7 @@ public class Lore implements FundamentalCommand {
         helper.add("lore", newLore);
         helper.add("item", item.getType().name());
         if (item.getType() == Material.AIR) {
-            Commands.safeSend(sender, lang.getKey("msgs.no-item", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("msgs.no-item", helper));
             return true;
         }
 
@@ -56,8 +56,8 @@ public class Lore implements FundamentalCommand {
 
         meta.setLore(List.of(newLore));
         item.setItemMeta(meta);
-        logger.log(lang.getKey("staffcmds.lore.log", helper.getReplace()));
-        Commands.safeSend(sender, lang.getKey("staffcmds.lore.staff", helper.getReplace()));
+        logger.log(lang.getKey("staffcmds.lore.log", helper));
+        Commands.safeSend(sender, lang.getKey("staffcmds.lore.staff", helper));
 
         return true;
     }

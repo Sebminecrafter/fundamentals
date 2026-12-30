@@ -26,9 +26,9 @@ public class Playtime implements FundamentalCommand {
     public boolean execute(CommandSender sender, String[] args, String label) {
         if (args.length == 0 && sender instanceof Player player) {
             PlaceholderHelper helper = getHelperForTicks(player.getStatistic(Statistic.PLAY_ONE_MINUTE));
-            helper.add("player", player.getName());
+            helper.addLiteral("player", player.getName());
 
-            Commands.safeSend(player, lang.getKey("cmds.playtime.self", helper.getReplace()));
+            Commands.safeSend(player, lang.getKey("cmds.playtime.self", helper));
 
             return true;
         } else if (args.length == 1) {
@@ -44,10 +44,10 @@ public class Playtime implements FundamentalCommand {
             OfflinePlayer player = target.get();
 
             PlaceholderHelper helper = getHelperForTicks(target.get().getStatistic(Statistic.PLAY_ONE_MINUTE));
-            helper.add("player", player.getName());
+            helper.addLiteral("player", player.getName());
             helper.add("playtime", playtime(helper));
 
-            Commands.safeSend(sender, lang.getKey("cmds.playtime.other", helper.getReplace()));
+            Commands.safeSend(sender, lang.getKey("cmds.playtime.other", helper));
 
             return true;
         }
@@ -93,6 +93,6 @@ public class Playtime implements FundamentalCommand {
     /// @param helper the [PlaceholderHelper] with `seconds`, `minutes`, `hours`, `days`, `total-seconds`, `total-minutes`, and `total-hours`
     /// @return The playtime formatted as specified in lang.yml
     private static String playtime(PlaceholderHelper helper) {
-        return lang.getKey("cmds.playtime.placeholder", helper.getReplace());
+        return lang.getKey("cmds.playtime.placeholder", helper);
     }
 }

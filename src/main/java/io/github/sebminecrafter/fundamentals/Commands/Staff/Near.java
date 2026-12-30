@@ -56,12 +56,12 @@ public class Near implements FundamentalCommand {
                 .toList();
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
+        helper.addLiteral("player", sender.getName());
         helper.add("count", Integer.toString(players.size()));
         helper.add("players", String.join(", ", players));
 
-        Commands.safeSend(sender, lang.getKey("staffcmds.near.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.near.log", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.near.staff", helper));
+        logger.log(lang.getKey("staffcmds.near.log", helper));
 
         return true;
     }

@@ -35,11 +35,11 @@ public class Extinguish implements FundamentalCommand {
         }
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", sender.getName());
-        helper.add("target", target.getName());
+        helper.addLiteral("player", sender.getName());
+        helper.addLiteral("target", target.getName());
 
-        Commands.safeSend(sender, lang.getKey("staffcmds.extinguish.staff", helper.getReplace()));
-        logger.log(lang.getKey("staffcmds.extinguish.log", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.extinguish.staff", helper));
+        logger.log(lang.getKey("staffcmds.extinguish.log", helper));
 
         target.setFireTicks(0);
 

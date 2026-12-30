@@ -83,7 +83,7 @@ public class Skull implements FundamentalCommand {
         Main plugin = Main.getPlugin(Main.class);
 
         PlaceholderHelper helper = new PlaceholderHelper();
-        helper.add("player", player.getName());
+        helper.addLiteral("player", player.getName());
         helper.addLiteral("target", args[0]);
 
         fetchProfile(args[0]).thenAccept(updated -> Bukkit.getScheduler().runTask(plugin, () -> {

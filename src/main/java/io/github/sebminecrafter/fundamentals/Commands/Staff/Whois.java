@@ -40,11 +40,11 @@ public class Whois implements FundamentalCommand {
                 loc.getBlockZ() + ", in world: " +
                 target.getWorld().getName();
 
-        helper.add("target", playerData.getName());
+        helper.addLiteral("target", playerData.getName());
         helper.add("ip", playerData.getIP());
         helper.add("pos", position);
 
-        Commands.safeSend(sender, lang.getKey("staffcmds.whois", helper.getReplace()));
+        Commands.safeSend(sender, lang.getKey("staffcmds.whois", helper));
 
         return true;
     }

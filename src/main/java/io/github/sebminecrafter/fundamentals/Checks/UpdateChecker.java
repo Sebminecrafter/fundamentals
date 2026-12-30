@@ -226,7 +226,7 @@ public class UpdateChecker {
                 helper.add("new", latestVersion);
                 helper.add("url", "https://modrinth.com/plugin/" + projectId);
 
-                sendKey(sender, Level.WARNING, "update-checker.found", helper.getReplace());
+                sendKey(sender, Level.WARNING, "update-checker.found", helper);
                 // Only hint at /fundamentals update when we're not already downloading
                 if (!install) {
                     sendKey(sender, Level.WARNING, "update-checker.hint");
