@@ -31,7 +31,7 @@ public class Fundamentals implements FundamentalCommand {
         PlaceholderHelper helper = new PlaceholderHelper();
         helper.add("player", sender.getName());
         switch (args[0].toLowerCase()) {
-            case "reloadconfig" -> {
+            case "reload" -> {
                 if (args.length != 1) {
                     return false;
                 }
@@ -40,9 +40,9 @@ public class Fundamentals implements FundamentalCommand {
                 chat.reload();
                 ((Rules) commands.getCommand("rules")).reload();
                 ((Info) commands.getCommand("info")).reload();
-                logger.log(lang.getKey("staffcmds.fundamentals.reloadconfig.log", helper.getReplace()));
-                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.reloadconfig.staff", helper.getReplace()));
-                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.reloadconfig.notice", helper.getReplace()));
+                logger.log(lang.getKey("staffcmds.fundamentals.reload.log", helper.getReplace()));
+                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.reload.staff", helper.getReplace()));
+                Commands.safeSend(sender, lang.getKey("staffcmds.fundamentals.reload.notice", helper.getReplace()));
 
                 return true;
             }
@@ -123,7 +123,7 @@ public class Fundamentals implements FundamentalCommand {
     public List<String> tabComplete(CommandSender sender, String[] args) {
         if (args.length == 1) {
             String partial = args[0].toLowerCase();
-            return Stream.of("reloadconfig", "enablecommand", "disablecommand", "help", "check", "update")
+            return Stream.of("reload", "enablecommand", "disablecommand", "help", "check", "update")
                     .filter(s -> s.startsWith(partial))
                     .collect(Collectors.toList());
         }

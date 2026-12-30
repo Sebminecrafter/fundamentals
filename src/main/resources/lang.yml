@@ -339,7 +339,7 @@ staffcmds:
       staff: "&5Opened &d%other%&5's enderchest!"
   # Fundamentals command
   fundamentals:
-    reloadconfig:
+    reload:
       log: "%player% reloaded fundamentals config!"
       staff: "&5Reloading fundamentals config..."
       notice: "&eSome changes may not take effect until a server restart."
