@@ -5,13 +5,13 @@ version: ${project.version}
 
 main: io.github.sebminecrafter.fundamentals.Main
 api-version: '1.21'
-load: STARTUP
+load: POSTWORLD
 
 authors: [ "Sebminecrafter" ]
 website: "https://github.com/Sebminecrafter/Fundamentals"
 
 softdepend:
-  - "PlaceholderAPI"
+  - PlaceholderAPI
 
 commands:
   # Staff commands

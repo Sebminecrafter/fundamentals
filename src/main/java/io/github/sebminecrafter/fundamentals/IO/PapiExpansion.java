@@ -41,12 +41,19 @@ public class PapiExpansion extends PlaceholderExpansion {
     }
 
     @Override
+    public boolean canRegister() {
+        return true;
+    }
+
+    @Override
     public @Nullable String onPlaceholderRequest(Player player, @NotNull String params) {
         return switch (params.toLowerCase()) {
             case "version" -> getVersion();
             case "nickname" -> {
                 if (player == null) yield null;
-                yield playerDataStore.get(player.getUniqueId()).getNickname();
+                String name = playerDataStore.get(player.getUniqueId()).getNickname();
+                if (name == null) yield player.getName();
+                yield name;
             }
             case "playtime" -> {
                 if (player == null) yield null;

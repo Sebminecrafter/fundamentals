@@ -19,6 +19,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /// The main instance for Fundamentals
@@ -114,8 +115,15 @@ public final class Main extends JavaPlugin {
         }
 
         // Register PlaceholderAPI expansion
-        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) { //
-            new PapiExpansion(this).register();
+        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            PapiExpansion expansion = new PapiExpansion(this);
+
+            boolean registered = expansion.register();
+
+            if (registered) logger.log("PlaceholderAPI expansion registered");
+            else logger.log(Level.WARNING, "PlaceholderAPI expansion did not register!");
+        } else {
+            logger.log("PlaceholderAPI is not installed/enabled.");
         }
 
         // Register bStats metrics
