@@ -27,7 +27,7 @@ None currently in development
 
 ### Privileged Commands
 
-None currently in development
+- [ ] `/fart`
 
 ### Staff features/commands
 
@@ -42,13 +42,16 @@ None currently in development
 - [X] Nicknames (`/nick`, `/realname`, etc.)
 - [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)
 - [ ] Teams (`/faction`(s) or `/group`(s))
+- [ ] Global messages on timer
 - [ ] Offline invsee/ecsee (hard to implement because of nbt data storage)
 - [ ] Vanish should hide player from tab-complete
+- [ ] Option to hide `/plugins`
 
 ### Feedback wanted
 
 I would like feedback on these features, whether they should be added or not, etc.
 
+- [ ] Auto emojis in chat? (like ":smile:")
 - [ ] Simple custom commands system
 - [ ] Mail commands + system
 - [ ] `/trade` to trade between players
