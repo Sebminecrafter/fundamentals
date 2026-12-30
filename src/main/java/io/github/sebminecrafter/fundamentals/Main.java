@@ -9,15 +9,13 @@ import io.github.sebminecrafter.fundamentals.Commands.Staff.Freeze;
 import io.github.sebminecrafter.fundamentals.Commands.Staff.Skull;
 import io.github.sebminecrafter.fundamentals.Commands.Player.Ignore;
 import io.github.sebminecrafter.fundamentals.Commands.Staff.Staffmode;
-import io.github.sebminecrafter.fundamentals.IO.Config;
-import io.github.sebminecrafter.fundamentals.IO.Lang;
-import io.github.sebminecrafter.fundamentals.IO.Logging;
-import io.github.sebminecrafter.fundamentals.IO.OfflinePlayerCache;
+import io.github.sebminecrafter.fundamentals.IO.*;
 import io.github.sebminecrafter.fundamentals.IO.PlayerData.PlayerDataStore;
 import io.github.sebminecrafter.fundamentals.Checks.UpdateChecker;
 import io.github.sebminecrafter.fundamentals.Other.FirstJoin;
 import io.github.sebminecrafter.fundamentals.Other.ServerMotd;
 import org.bstats.bukkit.Metrics;
+import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -113,6 +111,11 @@ public final class Main extends JavaPlugin {
         // Register first join commands listener if enabled
         if (config.isEnabled("first-join-commands")) {
             new FirstJoin(this);
+        }
+
+        // Register PlaceholderAPI expansion
+        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) { //
+            new PapiExpansion(this).register();
         }
 
         // Register bStats metrics

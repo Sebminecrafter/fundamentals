@@ -42,6 +42,7 @@ nav = [
   { "Reference" = [
     "reference/commands.md",
     "reference/permissions.md",
+    "reference/placeholders.md",
     { "Configuration" = [
       "reference/configuration/index.md",
       "reference/configuration/enabled.md",

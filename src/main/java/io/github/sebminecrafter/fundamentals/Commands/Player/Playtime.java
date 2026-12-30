@@ -45,6 +45,7 @@ public class Playtime implements FundamentalCommand {
 
             PlaceholderHelper helper = getHelperForTicks(target.get().getStatistic(Statistic.PLAY_ONE_MINUTE));
             helper.add("player", player.getName());
+            helper.add("playtime", playtime(helper));
 
             Commands.safeSend(sender, lang.getKey("cmds.playtime.other", helper.getReplace()));
 
@@ -71,5 +72,27 @@ public class Playtime implements FundamentalCommand {
         helper.add("total-hours", Long.toString(duration.toHours()));
 
         return helper;
+    }
+
+    /// Gets the playtime of a player and formats it based on the placeholder format in lang.yml
+    /// @param player The player to get the playtime of
+    /// @return The playtime formatted as specified in lang.yml
+    public static String playtime(Player player) {
+        return playtime(player.getStatistic(Statistic.PLAY_ONE_MINUTE));
+    }
+
+    /// Gets the playtime of a player based on `ticks` using the placeholder format in lang.yml
+    /// @param ticks the player's playtime in server ticks
+    /// @return The playtime formatted as specified in lang.yml
+    private static String playtime(long ticks) {
+        PlaceholderHelper helper = getHelperForTicks(ticks);
+        return playtime(helper);
+    }
+
+    /// Gets the playtime of a player based on placeholders using the placeholder format in lang.yml
+    /// @param helper the [PlaceholderHelper] with `seconds`, `minutes`, `hours`, `days`, `total-seconds`, `total-minutes`, and `total-hours`
+    /// @return The playtime formatted as specified in lang.yml
+    private static String playtime(PlaceholderHelper helper) {
+        return lang.getKey("cmds.playtime.placeholder", helper.getReplace());
     }
 }

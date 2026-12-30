@@ -39,7 +39,6 @@ None currently in development
 
 - [ ] `/afk` + AFK detection -
   marks players as AFK, configurable time, option to announce AFK, etc.
-- [X] Nicknames (`/nick`, `/realname`, etc.)
 - [ ] Better target selectors (`@a`, `@s`, `x y z`, `~ ~ ~`, etc.)
 - [ ] Teams (`/faction`(s) or `/group`(s))
 - [ ] Global messages on timer
