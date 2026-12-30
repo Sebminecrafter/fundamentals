@@ -72,7 +72,7 @@ public class Nick implements FundamentalCommand, Listener {
 
     @Override
     public List<String> tabComplete(CommandSender sender, String[] args) {
-        if (args.length == 1) {
+        if (args.length < 3) {
             return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
         }
         return Collections.emptyList();
@@ -91,9 +91,14 @@ public class Nick implements FundamentalCommand, Listener {
         PlayerData data = playerDataStore.get(player.getUniqueId());
         String nickname = data.getNickname();
 
-        String name = nickname.replaceAll("[^a-zA-Z_]", "_");
-        if (name.isBlank()) name = null;
-        if (name != null) name += config.getString("nick.prefix");
+        String name = nickname;
+        if (name != null) {
+            name = nickname.replaceAll("[^a-zA-Z_]", "_");
+            if (name.isBlank()) name = null;
+            if (name != null) {
+                name = config.getString("nick.prefix") + name;
+            }
+        }
 
         if (config.getBoolean("nick.display")) player.setDisplayName(name);
         if (config.getBoolean("nick.tab-list")) player.setPlayerListName(name);

@@ -18,14 +18,14 @@ public class Unnick implements FundamentalCommand {
     @Override
     public boolean execute(CommandSender sender, String[] args, String label) {
         Player player;
-        if (args.length == 1 && (sender instanceof Player p)) {
+        if (args.length == 0 && (sender instanceof Player p)) {
             player = p;
-        } else if (args.length == 2) {
+        } else if (args.length == 1) {
             if (!sender.hasPermission("fundamentals.staff.nick-other")) {
                 Commands.safeSend(sender, lang.getKey("msgs.noperms"));
                 return true;
             }
-            player = Bukkit.getPlayerExact(args[1]);
+            player = Bukkit.getPlayerExact(args[0]);
         } else {
             return false;
         }
