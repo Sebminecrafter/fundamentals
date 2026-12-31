@@ -38,3 +38,23 @@ jobs:
           prerelease: ${{ contains(inputs.version, 'SNAPSHOT') }}
           generate_release_notes: true
           files: target/*.jar
+
+      - name: Publish to Modrinth
+        uses: Kir-Antipov/mc-publish@v3
+        with:
+          modrinth-id: lsW2OnOJ # Fundamentals Modrinth project id
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+
+          files: target/*.jar
+
+          name: ${{ inputs.version }}
+          version: ${{ inputs.version }}
+          version-type: ${{ contains(inputs.version, 'SNAPSHOT') && 'beta' || 'release' }}
+
+          loaders: |
+            bukkit
+            spigot
+            paper
+            purpur
+          game-versions: |
+            >=1.21.3
