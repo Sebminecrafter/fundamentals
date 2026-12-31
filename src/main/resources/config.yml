@@ -88,6 +88,7 @@ enabled:
     serverstat: true # Check uptime and performance stats
     mute: true # Mute players
     tempban: true # Temporarily ban players
+    fake: true # Fake join/leave messages
 
     # Privileged commands
     workbench: true # Open a crafting table from anywhere
