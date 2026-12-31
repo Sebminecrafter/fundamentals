@@ -21,6 +21,7 @@ import static io.github.sebminecrafter.fundamentals.Main.*;
 
 /// `/nick` command sets a player's nickname
 public class Nick implements FundamentalCommand, Listener {
+    /// The filters
     private final ChatFilter filters;
 
     /// Creates a new instance of the `/nick` command
@@ -105,6 +106,9 @@ public class Nick implements FundamentalCommand, Listener {
         player.setCustomName(name);
     }
 
+    /// Checks if a nickname violates the text filters
+    /// @param name The nickname to check
+    /// @return Whether it violates the filters
     private boolean notAllowed(String name) {
         return filters.firstMatch(name) != null
                 || filters.firstMatch(name.replace('_', ' ')) != null;
