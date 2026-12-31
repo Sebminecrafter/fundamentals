@@ -516,6 +516,16 @@ staffcmds:
       staff: "&5Unmuted &e&l%victim%&5!"
       log: "%player% unmuted %victim%"
 
+  # Fake leave/join messages, can use %player%
+  # if customjl is enabled, Fundamentals will use that, ignoring this.
+  fake:
+    join:
+      broadcast: "&e%player% joined the game"
+      log: "%player% fake joined"
+    leave:
+      broadcast: "&e%player% left the game"
+      log: "%player% fake left"
+
 # Extra messages
 msgs:
   playeronly: "&cThis command can only be run by a player."

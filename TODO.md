@@ -33,7 +33,6 @@ None currently in development
 
 - [ ] `/tempban <player> <time> [reason]` to temporarily ban player
 - [ ] `/tempmute <player> <time>` to temporarily mute a player
-- [ ] `/fakeleave` and `/fakejoin`
 
 ### General features
 

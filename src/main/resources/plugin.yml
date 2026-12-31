@@ -225,6 +225,11 @@ commands:
     usage: "/<command> [player]"
     permission: fundamentals.staff.rest
     aliases: [ ]
+  fake:
+    description: "Send a fake join or leave message to all online players"
+    usage: "/<command> [join/leave] [player]"
+    permission: fundamentals.staff.fake
+    aliases: [ ]
   # Player commands
   msg:
     description: "Message a player"
@@ -517,6 +522,8 @@ permissions:
         description: "Cannot be targeted by /sudo from non-ops"
       fundamentals.staff.helper:
         description: "Recieves messages from /helpop"
+      fundamentals.staff.fake:
+        description: "Use the /fake command"
   # Not child permission on purpose
   fundamentals.staff.sudo:
     description: "WARNING: ALLOWS HIGHER PRIVILEGE EXECUTION OF COMMANDS. Run a command as another player"

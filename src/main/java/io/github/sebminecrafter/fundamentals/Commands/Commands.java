@@ -66,6 +66,7 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("world", new World());
         commands.put("vanish", new Vanish(plugin));
         commands.put("mute", new Mute());
+        commands.put("fake", new Fake());
 
         // Player commands
         commands.put("ignore", new Ignore());
