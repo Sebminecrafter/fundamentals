@@ -27,7 +27,7 @@ None currently in development
 
 ### Privileged Commands
 
-- [ ] `/fart`
+None currently in development
 
 ### Staff features/commands
 

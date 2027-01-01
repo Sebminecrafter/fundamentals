@@ -236,14 +236,23 @@ cmds:
     player: "&5Changed nickname to &e%nickname%"
     log: "%player%'s nickname was changed to %nickname%"
     not-allowed: "&cYou can't use that nickname!" # no placeholders here
+
   # Unnick command (removes nickname), can use %player%
   unnick:
     player: "&5Removed nickname"
     log: "%player%'s nickname was removed."
+
   # Realname command, can use %players% and %name%
   realname:
     success: "&5Players with the nickname '%name%': &e%players%"
     fail: "&cNo players with that nickname"
+
+  # Fart command, can use %player%
+  fart:
+    # Sent to the player who runs the command
+    player: "&5You let it rip!"
+    # Message broadcast to all players near the player who farted
+    others: "&e&l%player%&5 let it rip!"
 
 # Staff commands
 # Placeholders: %player%, and sometimes %victim% (Player might show up as "CONSOLE" in some cases)

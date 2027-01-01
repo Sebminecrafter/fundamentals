@@ -417,6 +417,11 @@ commands:
     usage: "Usage: /<command> [item/hand] [player]"
     permission: fundamentals.privileged.hat
     aliases: [ ]
+  fart:
+    description: "Let it rip"
+    usage: "Usage: /<command>"
+    permission: fundamentals.privileged.fart
+    aliases: [ "toot" ]
 
 default-permission: op
 permissions:
@@ -613,3 +618,5 @@ permissions:
         description: "Use a cartography table from anywhere"
       fundamentals.privileged.hat:
         description: "Place an item on your head"
+      fundamentals.privileged.fart:
+        description: "Lets you fart"

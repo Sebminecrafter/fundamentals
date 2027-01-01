@@ -110,6 +110,7 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("anvil", new Anvil());
         commands.put("cartographytable", new CartographyTable());
         commands.put("hat", new Hat());
+        commands.put("fart", new Fart());
     }
 
     /// Gets a command by its name

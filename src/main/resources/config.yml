@@ -100,6 +100,7 @@ enabled:
     cartographytable: true # Open a cartography table from anywhere
     rest: true # Sleep without a bed
     hat: true # Place an item on your head
+    fart: true # Allows you to fart
 
   chat:
     # Enable global chat, custom joins/leaves, and custom death messages
@@ -251,6 +252,9 @@ nick:
   display: true # Changes the name in chat and some plugins
   # The prefix to add before a nickname, can be blank
   prefix: "~"
+
+# The distance of how far people will receive a message from the player who farts
+fart-distance: 14
 
 # Do not change, used for updates
 version: 1
