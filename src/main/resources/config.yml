@@ -46,6 +46,7 @@ enabled:
     unnick: true # Clear a nickname
     realname: true # Find a player's real name
     exit: true # Exit the game (kicks player that runs it or stops server if run by console)
+    igt: true # Tells the current in-game time
 
     # Staff commands
     broadcast: true # Broadcast a message to everyone

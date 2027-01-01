@@ -254,6 +254,11 @@ cmds:
     # Message broadcast to all players near the player who farted
     others: "&e&l%player%&5 let it rip!"
 
+  # In-game time command, can use placeholders: %ticks% or %minutes%
+  # or for 12-hour: %hours%, %ampm% or for 24-hour: %24hours%
+  # This is the in game time, not the actual time.
+  igt: "&5The time is &e&l%hours%:%minutes% %ampm%"
+
 # Staff commands
 # Placeholders: %player%, and sometimes %victim% (Player might show up as "CONSOLE" in some cases)
 staffcmds:

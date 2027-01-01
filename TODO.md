@@ -54,7 +54,7 @@ I would like feedback on these features, whether they should be added or not, et
 - [ ] Mail commands + system
 - [ ] `/trade` to trade between players
 - [ ] Kits?
-- [ ] Custom content (RP)?
+- [ ] Custom content (resource pack)?
 - [ ] Bot detector?
 - [ ] Quests/tracks?
 - [ ] Locking crafting recipes?

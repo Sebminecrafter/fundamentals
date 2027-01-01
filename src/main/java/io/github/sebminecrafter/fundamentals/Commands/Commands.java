@@ -100,6 +100,7 @@ public class Commands implements CommandExecutor, TabCompleter {
         commands.put("nick", new Nick(plugin));
         commands.put("unnick", new Unnick());
         commands.put("realname", new Realname());
+        commands.put("igt", new Igt());
 
         // Privileged commands
         commands.put("workbench", new Workbench());
